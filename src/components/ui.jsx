@@ -96,3 +96,27 @@ export function LazyMount({ minH = 400, children }) {
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { setOn(true); io.disconnect() } }, { rootMargin: '300px 0px' }); io.observe(el); return () => io.disconnect() }, [on])
   return <div ref={ref} style={on ? undefined : { minHeight: minH }}>{on && children}</div>
 }
+/* Segmented control: the Home filter chips (Chip + shared amethyst pill) as an accessible tablist */
+export function Segmented({ label, tabs, value, onChange, group, className = '' }) {
+  const keys = e => { const i = tabs.findIndex(t => t[0] === value), n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!n) return
+    e.preventDefault(); const t = tabs[(i + n + tabs.length) % tabs.length][0]; onChange(t); requestAnimationFrame(() => document.getElementById(`${group}-tab-${t}`)?.focus()) }
+  const ref = useRef(null)
+  useEffect(() => { const el = document.getElementById(`${group}-tab-${value}`), box = ref.current; if (el && box && box.scrollWidth > box.clientWidth) box.scrollTo({ left: el.offsetLeft - box.clientWidth / 2 + el.offsetWidth / 2, behavior: 'smooth' }) }, [value])
+  return <motion.div ref={ref} variants={rise} role="tablist" aria-label={label} onKeyDown={keys} className={`flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 py-1 ${className}`}>
+    {tabs.map(([k, t]) => <Chip key={k} group={group} active={value === k} onClick={() => onChange(k)} role="tab" id={`${group}-tab-${k}`} aria-selected={value === k} aria-controls={`${group}-panel`} tabIndex={value === k ? 0 : -1}>{t}</Chip>)}
+  </motion.div>
+}
+/* the panel under a Segmented control: soft cross-fade + rise, like the onboarding steps */
+export const Pane = ({ group, k, children }) => <AnimatePresence mode="wait" initial={false}>
+  <motion.div key={k} id={`${group}-panel`} role="tabpanel" aria-labelledby={`${group}-tab-${k}`} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ type: 'spring', stiffness: 260, damping: 26 }}>
+    <motion.div variants={stagger} initial="hidden" animate="show">{children}</motion.div></motion.div>
+</AnimatePresence>
+/* a row card that opens a sheet: same as Profile's link rows (IconMark + text + amethyst arrow) */
+export const EntryCard = ({ icon, tint = TINT.lav, title, sub, onClick, right, className = '' }) => <motion.button variants={rise} whileTap={{ scale: .98 }} onClick={onClick} aria-haspopup="dialog" className={`block w-full text-left ${className}`}>
+  <span className="glass rounded-3xl p-4 flex items-center gap-3"><IconMark tint={tint}>{icon}</IconMark><span className="flex-1 min-w-0"><span className="block font-bold text-plum text-sm">{title}</span>{sub && <span className="block text-[12px] text-muted leading-snug">{sub}</span>}</span>
+    {right}<span className="w-11 h-11 rounded-full bg-amethyst text-white grid place-items-center shadow-md shadow-violet-300 shrink-0"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></span></span>
+</motion.button>
+/* "See all" toggle in the SectionHeader action style */
+export const MoreButton = ({ open, onClick, more, less = 'Show less', controls }) => <motion.button variants={rise} whileTap={{ scale: .96 }} onClick={onClick} aria-expanded={open} aria-controls={controls}
+  className="mt-2 mx-auto flex items-center gap-1.5 h-11 px-5 rounded-full glass text-[13px] font-semibold text-plum">{open ? less : more}
+  <motion.svg animate={{ rotate: open ? 180 : 0 }} width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="m6 9 6 6 6-6"/></motion.svg></motion.button>

@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Play, Pause, SkipBack, SkipForward, Check, Flame, Thermometer, Droplet, Footprints, Moon, Wind, AlertCircle, Info } from 'lucide-react'
 import { px, PX } from '../data'
-import { Card, SectionHeader, Chip, Clock, Tag, LazyMount, TINT, stagger, rise } from '../components/ui'
+import { Card, SectionHeader, Chip, Clock, Tag, LazyMount, TINT, stagger, rise, Segmented, Pane, EntryCard } from '../components/ui'
+import SoftSheet from '../components/SoftSheet'
 import BreastExam from '../components/BreastExam'
 import PeriodEd from '../components/PeriodEd'
 import BodyLiteracy from '../components/BodyLiteracy'
@@ -25,30 +26,35 @@ const FLAGS = [
 
 export default function Relief() {
   const name = useName()
-  const [sym, setSym] = useState('Cramps')
+  const [sym, setSym] = useState('Cramps'); const [view, setView] = useState('relief'); const [doc, setDoc] = useState(false)
+  useEffect(() => { const h = () => setDoc(true); addEventListener('sf-doctor', h); return () => removeEventListener('sf-doctor', h) }, [])
   return (<motion.div variants={stagger} initial="hidden" animate="show">
     <header><p className="text-xs text-muted">Care for you, {name}</p>
-      <h1 className="text-[28px] font-extrabold text-plum tracking-tight leading-tight">How are you feeling?</h1>
-      <p className="text-sm text-muted">Tap what hurts. We’ll pick what helps right now.</p></header>
-    <motion.div variants={rise} role="radiogroup" aria-label="How are you feeling" className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 py-3">
-      {SYMPTOMS.map(k => <Chip key={k} active={sym === k} onClick={() => setSym(k)}>{k}</Chip>)}
-    </motion.div>
+      <h1 className="text-[28px] font-extrabold text-plum tracking-tight leading-tight">Your care</h1>
+      <p className="text-sm text-muted">Relief when you need it, and kind lessons when you’re curious.</p></header>
+    <Segmented label="Care sections" group="care" tabs={[['relief', 'Relief'], ['learn', 'Learn'], ['breast', 'Breast check']]} value={view} onChange={setView} className="mt-3" />
+    <div className="mt-1"><Pane group="care" k={view}>
+      {view === 'relief' && <>
+        <SectionHeader title="How are you feeling?" sub="Tap what hurts. We’ll pick what helps right now." />
+        <div role="radiogroup" aria-label="How are you feeling" className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 pb-3">
+          {SYMPTOMS.map(k => <Chip key={k} group="sym" active={sym === k} onClick={() => setSym(k)} role="radio" aria-checked={sym === k}>{k}</Chip>)}
+        </div>
+        <ReliefGuide key={sym} sym={sym} />
+      </>}
+      {view === 'learn' && <PeriodEd />}
+      {view === 'breast' && <><BreastExam /><BodyLiteracy /></>}
+    </Pane></div>
 
-    <SectionHeader title="Relief for you now" sub="Step by step. Swipe through, or start the 15-minute session." />
-    <ReliefGuide key={sym} sym={sym} />
+    <SectionHeader title="When to see a doctor" />
+    <EntryCard tint={TINT.pink} icon={<AlertCircle size={22} className="text-[#C2416B]" />} title="Gentle signs it’s worth a call" sub={`${FLAGS.length} signs, from very heavy bleeding to a new breast change`} onClick={() => setDoc(true)} />
 
-    <LazyMount minH={600}>
-      <PeriodEd />
-      <BreastExam />
-      <BodyLiteracy />
+    <p className="flex gap-1.5 text-[11px] text-muted mt-4 px-1 leading-relaxed"><Info size={13} className="shrink-0 mt-0.5" />Softflow offers gentle education, not medical advice or diagnosis. Self-exams don’t replace clinical exams or screening. Please talk to your healthcare provider about what’s right for you.</p>
 
-      <div id="doctor" className="scroll-mt-4" /><SectionHeader title="When to see a doctor" sub="Gentle signs it’s worth a call. You know your body best." />
+    <SoftSheet open={doc} onClose={() => setDoc(false)} title="When to see a doctor" sub="Gentle signs it’s worth a call. You know your body best." done="Thank you">
       <Card className="p-4">
         <ul className="space-y-2.5">{FLAGS.map(f => <li key={f} className="flex gap-3 text-[13px] text-plum leading-snug"><AlertCircle size={16} className="text-[#C2416B] shrink-0 mt-0.5" />{f}</li>)}</ul>
         <p className="text-[12px] text-muted mt-3 pt-3 border-t border-white">If pain is sudden and severe, or you feel very unwell, please seek urgent care.</p>
       </Card>
-
-      <p className="flex gap-1.5 text-[11px] text-muted mt-4 px-1 leading-relaxed"><Info size={13} className="shrink-0 mt-0.5" />Softflow offers gentle education, not medical advice or diagnosis. Self-exams don’t replace clinical exams or screening. Please talk to your healthcare provider about what’s right for you.</p>
-    </LazyMount>
+    </SoftSheet>
   </motion.div>)
 }

@@ -1,4 +1,5 @@
 import { isNative, saveFileNative } from '../native'
+import { normalize } from '../cycle'
 import { useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Download, Upload, CloudOff } from 'lucide-react'
@@ -18,7 +19,10 @@ export function makeBackup() {
 export function validate(obj) {
   if (!obj || obj.app !== 'softflow' || typeof obj.data !== 'object' || !obj.data) throw new Error('This doesn’t look like a Softflow backup.')
   const data = {}; for (const [k, v] of Object.entries(obj.data)) if (k.startsWith('sf-') && typeof v === 'string') data[k] = v
-  if (data['sf-cycle']) { const c = JSON.parse(data['sf-cycle']); if (!Array.isArray(c.periods || []) || !Array.isArray(c.ovulations || [])) throw new Error('The cycle data in this file is damaged.') }
+  if (data['sf-cycle']) { let c; try { c = JSON.parse(data['sf-cycle']) } catch { throw new Error('The cycle data in this file is damaged.') }
+    if (!c || typeof c !== 'object' || !Array.isArray(c.periods || []) || !Array.isArray(c.ovulations || [])) throw new Error('The cycle data in this file is damaged.')
+    // fill in missing lists (symptoms, signs) and drop entries without a valid date
+    data['sf-cycle'] = JSON.stringify(normalize(c)) }
   if (!Object.keys(data).length) throw new Error('This backup is empty.')
   return data
 }
@@ -29,7 +33,7 @@ export function restore(data, mode) {
     if (k === 'sf-cycle' && localStorage.getItem(k)) {
       const a = JSON.parse(localStorage.getItem(k)), b = JSON.parse(v)
       const merged = { ...a, periods: uniq([...(a.periods || []), ...(b.periods || [])], p => p.start), ovulations: uniq([...(a.ovulations || []), ...(b.ovulations || [])], o => o.date), signs: { ...(b.signs || {}), ...(a.signs || {}) } }
-      localStorage.setItem(k, JSON.stringify(merged))
+      localStorage.setItem(k, JSON.stringify(normalize(merged)))
     } else if (localStorage.getItem(k) == null) localStorage.setItem(k, v)
   }
 }

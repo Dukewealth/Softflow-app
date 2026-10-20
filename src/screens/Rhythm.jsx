@@ -1,10 +1,11 @@
 import { useMemo, useState, useRef, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Heart } from 'lucide-react'
+import { Heart, GraduationCap, History } from 'lucide-react'
 import { PHASES, RHYTHM_HERO } from '../data'
 import { memo } from 'react'
-import { useSvgId, Card, SectionHeader, PhotoCard, StatTile, Disclosure, LazyMount, Tag, TINT, stagger, rise } from '../components/ui'
-import OvulationJourney from '../components/OvulationJourney'
+import { useSvgId, Card, SectionHeader, PhotoCard, StatTile, Disclosure, LazyMount, Tag, TINT, stagger, rise, Segmented, Pane, EntryCard } from '../components/ui'
+import { useJourney, JourneyPanel, AcademyCards, BadgeGrid, JourneyToast, LESSON_COUNT, BADGE_COUNT } from '../components/OvulationJourney'
+import SoftSheet from '../components/SoftSheet'
 import { useName, useCycle, addDays, fmt, parseKey } from '../cycle'
 import { LogActions, LogsList, CycleCalendarCard } from '../components/LogSheets'
 const hist6 = cy => cy.lens.length ? cy.lens.slice(-6).map((v, k, a) => [fmt(parseKey(cy.periods[cy.periods.length - a.length - 1 + k].start), { month: 'short' }), v]) : [['May', 29], ['Jun', 27], ['Jul', 28], ['Aug', 30], ['Sep', 28], ['Oct', 28]]
@@ -82,7 +83,7 @@ export default function Rhythm({ active }) {
   const today = useMemo(() => new Date(), []), start = cy.start
   const dateOf = n => addDays(start, n - 1)
   const [sel, setSelRaw] = useState(cy.day);
-  useEffect(() => { setSelRaw(cy.day) }, [cy.day, cy.len, cy.start.getTime()]); const setSel = useCallback(v => setSelRaw(v), []); const [hist, setHist] = useState(false)
+  useEffect(() => { setSelRaw(cy.day) }, [cy.day, cy.len, cy.start.getTime()]); const setSel = useCallback(v => setSelRaw(v), []); const [view, setView] = useState('calendar'); const [sheet, setSheet] = useState(null); const j = useJourney(cy.ov)
   const ribbon = useRef(null), seasons = useRef(null)
   useEffect(() => { const r = ribbon.current, b = r?.querySelector(`[data-d="${sel}"]`); if (r && b && r.offsetParent) r.scrollTo({ left: b.offsetLeft - r.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' }) }, [sel])
   useEffect(() => { const el = seasons.current?.querySelector(`[data-season="${PHASES[phaseOf(sel)].name}"]`); if (el && seasons.current) seasons.current.scrollTo({ left: el.offsetLeft - seasons.current.offsetLeft - 16, behavior: 'smooth' }) }, [phaseOf(sel)])
@@ -95,7 +96,8 @@ export default function Rhythm({ active }) {
   return (<motion.div variants={stagger} initial="hidden" animate="show">
     <header><p className="text-xs text-muted">{today.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</p>
       <h1 className="text-[28px] font-extrabold text-plum tracking-tight leading-tight">Your cycle, {name}</h1>
-      <p className="text-sm text-muted">Every season of you is beautiful.</p></header>
+      <div className="flex items-center justify-between gap-2"><p className="text-sm text-muted">Every season of you is beautiful.</p>
+        <motion.button whileTap={{ scale: .94 }} onClick={() => setSheet('badges')} aria-haspopup="dialog" className="shrink-0 h-11 px-3.5 rounded-full glass text-[12px] font-bold text-plum flex items-center gap-1"><span aria-hidden>🌸</span> {j.badges.length}/{BADGE_COUNT}<span className="sr-only"> badges collected, open your badge shelf</span></motion.button></div></header>
 
     <motion.div variants={rise} ref={ribbon} className="flex gap-2 overflow-x-auto no-scrollbar mt-4 -mx-4 px-4 py-1">
       {DAYS.map(n => { const on = n === sel, c = PHASES[phaseOf(n)], dt = dateOf(n)
@@ -115,7 +117,17 @@ export default function Rhythm({ active }) {
     </Card>
     <LogActions className="mt-3" />
 
-    <SectionHeader title="Today for you" />
+    <SectionHeader title="Explore your cycle" sub={view === 'calendar' ? 'Tap any day for details, swipe for other months.' : `Following Day ${sel}. Drag the ring or tap a date above.`} />
+    <Segmented label="Explore your cycle" group="explore" tabs={[['calendar', 'Calendar'], ['seasons', 'Seasons'], ['fertile', 'Fertile'], ['journey', 'Journey']]} value={view} onChange={setView} />
+    <div className="mt-3"><Pane group="explore" k={view}>
+      {view === 'calendar' && <CycleCalendarCard />}
+      {view === 'seasons' && <>
+    <div ref={el => { seasons.current = el; if (el && !el.dataset.init) { el.dataset.init = 1; const c = el.querySelector(`[data-season="${PHASES[phaseOf(sel)].name}"]`); if (c) el.scrollLeft = c.offsetLeft - el.offsetLeft - 16 } }} className="flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-pl-4 -mx-4 px-4 pt-1 pb-2">
+      {PHASES.map((p2, i) => <SeasonCard key={p2.name} i={i} p={p2} here={phaseOf(sel) === i} onPick={() => { const [a, b] = range(i); setSel(a + Math.floor((b - a) / 2)) }} />)}
+    </div>
+    <div className="flex items-center gap-4 text-[11px] text-muted px-1 mt-1"><span className="flex items-center gap-1.5"><span className="w-4 h-[2px] bg-[#F4A6C0]" />Estrogen</span><span className="flex items-center gap-1.5"><span className="w-4 border-t-2 border-dashed border-amethyst" />Progesterone</span></div>
+      </>}
+      {view === 'fertile' && <>
     <motion.div variants={stagger} className="grid grid-cols-2 gap-2">
       <StatTile tint={TINT.pink} className="h-[132px] items-start" value={level[0]} label={<>chance of pregnancy {isToday ? 'today' : `on Day ${sel}`} · {level[1].toLowerCase()}</>}
         visual={<svg width="96" height="54" viewBox="0 0 140 78" className="-mt-1"><path d="M6 72 A64 64 0 0 1 134 72" stroke="#fff" strokeWidth="12" fill="none" strokeLinecap="round" />
@@ -123,21 +135,7 @@ export default function Rhythm({ active }) {
       <StatTile tint={TINT.lav} className="h-[132px]" value={cy.late && isToday ? `${cy.late} days late` : `${toPeriod} day${toPeriod === 1 ? '' : 's'}`} label={`${isToday ? 'until your period' : `from Day ${sel}`} · around ${fmt(cy.nextPeriod)}`}
         visual={<div className="grid grid-cols-7 gap-1 w-full">{DAYS.map(d => <span key={d} className="h-2 rounded-full" style={{ background: d <= sel ? '#8B5CF6' : '#fff', opacity: d <= sel ? .35 + .65 * (d / sel) : 1 }} />)}</div>} />
     </motion.div>
-
-    <SectionHeader title="Your cycle calendar" sub="Tap any day for details, swipe for other months." />
-    <CycleCalendarCard />
-
-    <LazyMount minH={900}><OvulationJourney sel={sel} ov={OV} len={CYCLE} /></LazyMount>
-
-    <LazyMount minH={700}>
-
-    <SectionHeader title="Your four inner seasons" sub="Your hormones move like the seasons. Swipe to meet each one, tap to jump there." />
-    <div ref={el => { seasons.current = el; if (el && !el.dataset.init) { el.dataset.init = 1; const c = el.querySelector(`[data-season="${PHASES[phaseOf(sel)].name}"]`); if (c) el.scrollLeft = c.offsetLeft - el.offsetLeft - 16 } }} className="flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-pl-4 -mx-4 px-4 pt-1 pb-2">
-      {PHASES.map((p2, i) => <SeasonCard key={p2.name} i={i} p={p2} here={phaseOf(sel) === i} onPick={() => { const [a, b] = range(i); setSel(a + Math.floor((b - a) / 2)) }} />)}
-    </div>
-    <div className="flex items-center gap-4 text-[11px] text-muted px-1 mt-1"><span className="flex items-center gap-1.5"><span className="w-4 h-[2px] bg-[#F4A6C0]" />Estrogen</span><span className="flex items-center gap-1.5"><span className="w-4 border-t-2 border-dashed border-amethyst" />Progesterone</span></div>
-
-    <SectionHeader title="Your fertile window" />
+        <div className="mt-2">
     <Card className="p-4">
       <svg viewBox={`-6 0 ${W + 12} ${H + 16}`} className="w-full" role="img" aria-label="Chance of pregnancy across your cycle">
         <defs><linearGradient id={fwId} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#F4A6C0" stopOpacity=".45" /><stop offset="1" stopColor="#C4B5FD" stopOpacity="0" /></linearGradient></defs>
@@ -151,21 +149,36 @@ export default function Rhythm({ active }) {
       </svg>
       <p className="text-[12px] text-muted mt-2 leading-relaxed">The few days before and including ovulation (🌼, {cy.ovConfirmed ? 'logged' : 'estimated'} Day {OV}) are when pregnancy is most likely. Even on the best day the chance per cycle is about 1 in 3 — and every body is different.</p>
     </Card>
+        </div>
+      </>}
+      {view === 'journey' && <JourneyPanel j={j} sel={sel} ov={OV} len={CYCLE} />}
+    </Pane></div>
 
-    <Disclosure className="mt-3" title="Cycle history" sub={cy.lens.length ? `Your last ${Math.min(6, cy.lens.length)} cycle${cy.lens.length > 1 ? 's' : ''} · avg ${cy.len} days` : 'Sample cycles · log periods to see yours'} open={hist} setOpen={setHist}>
+    <SectionHeader title="Learn & look back" />
+    <div className="flex flex-col gap-2.5">
+      <EntryCard tint={TINT.pink} icon={<GraduationCap size={22} className="text-amethyst" />} title="Learn about ovulation" sub={`5 one-minute lessons with a tiny quiz · ${j.learned}/${LESSON_COUNT} learned`} onClick={() => setSheet('academy')} />
+      <EntryCard tint={TINT.sage} icon={<History size={22} className="text-amethyst" />} title="History & logs" sub={cy.lens.length ? `Your last ${Math.min(6, cy.lens.length)} cycle${cy.lens.length > 1 ? 's' : ''} · avg ${cy.len} days · edit any entry` : 'Sample cycles until you log · edit any entry'} onClick={() => setSheet('history')} />
+    </div>
+
+    <Card className="mt-3 p-4" style={{ background: TINT.sage + 'B3' }}>
+      <p className="text-[13px] font-bold text-plum">Every body has its own rhythm 💚</p>
+      <p className="text-[12px] text-plum/75 mt-1 leading-relaxed">Cycles anywhere from 21 to 35 days are normal, and yours may shift with stress, sleep, travel or age. These are gentle estimates from a 28-day pattern — not a form of contraception and not medical advice. If something feels off, your doctor is always there for you.</p>
+    </Card>
+
+    <SoftSheet open={sheet === 'academy'} onClose={() => setSheet(null)} title="Ovulation Academy" sub={`${j.learned} of ${LESSON_COUNT} learned · swipe through the lessons`}><AcademyCards j={j} /></SoftSheet>
+    <SoftSheet open={sheet === 'badges'} onClose={() => setSheet(null)} title="Your badge shelf" sub={`${j.badges.length} of ${BADGE_COUNT} collected · learn, log and guess to bloom more`}><BadgeGrid j={j} /></SoftSheet>
+    <SoftSheet open={sheet === 'history'} onClose={() => setSheet(null)} title="History & logs" sub="Your cycles and every entry, all in one place">
+      <p className="text-sm font-bold text-plum mt-1 mb-2">{cy.lens.length ? `Your last ${Math.min(6, cy.lens.length)} cycle${cy.lens.length > 1 ? 's' : ''} · avg ${cy.len} days` : 'Sample cycles · log periods to see yours'}</p>
+      <Card className="pt-4">
       <div className="relative flex items-end justify-between gap-2.5 h-[130px] px-4 pb-4">
         {hist6(cy).map(([m, v], k, arr) => <div key={m} className="flex-1 flex flex-col items-center gap-1 h-full justify-end">
           <span className="text-[10px] font-bold text-plum">{v}</span>
           <motion.div initial={{ height: 0 }} animate={{ height: `${(v - 20) / 12 * 100}%` }} transition={{ delay: k * .05 }} className={`w-full rounded-full ${k === arr.length - 1 ? 'bg-amethyst' : 'bg-lav'}`} />
           <span className="text-[10px] text-muted">{m}</span></div>)}
       </div>
-    </Disclosure>
-    <LogsList />
-
-    <Card className="mt-3 p-4" style={{ background: TINT.sage + 'B3' }}>
-      <p className="text-[13px] font-bold text-plum">Every body has its own rhythm 💚</p>
-      <p className="text-[12px] text-plum/75 mt-1 leading-relaxed">Cycles anywhere from 21 to 35 days are normal, and yours may shift with stress, sleep, travel or age. These are gentle estimates from a 28-day pattern — not a form of contraception and not medical advice. If something feels off, your doctor is always there for you.</p>
-    </Card>
-    </LazyMount>
+      </Card>
+      <div className="mt-3"><LogsList /></div>
+    </SoftSheet>
+    <JourneyToast j={j} />
   </motion.div>)
 }

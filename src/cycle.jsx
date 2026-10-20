@@ -13,7 +13,14 @@ export const SIGNS = [
   { k: 'lh', t: 'Positive LH test', d: 'Surge detected', pts: 3 },
   { k: 'libido', t: 'Feeling frisky', d: 'Desire naturally rises', pts: 1 },
 ]
-const load = () => { try { const s = JSON.parse(localStorage.getItem('sf-cycle')); if (s) return s } catch {}
+const arr = x => Array.isArray(x) ? x : []
+const isKey = x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x)
+// repair entries from older or hand-edited backups so a missing field can never blank a screen
+export const normalize = s => ({ ...s,
+  periods: arr(s?.periods).filter(p => p && isKey(p.start)).map((p, i) => ({ flow: 'Medium', note: '', ...p, id: p.id || `p${i}-${p.start}`, end: isKey(p.end) ? p.end : null, symptoms: arr(p.symptoms).filter(x => typeof x === 'string') })),
+  ovulations: arr(s?.ovulations).filter(o => o && isKey(o.date)).map((o, i) => ({ note: '', ...o, id: o.id || `o${i}-${o.date}`, signs: arr(o.signs).filter(x => typeof x === 'string') })),
+  signs: s?.signs && typeof s.signs === 'object' && !Array.isArray(s.signs) ? s.signs : {} })
+const load = () => { try { const s = JSON.parse(localStorage.getItem('sf-cycle')); if (s) return normalize(s) } catch {}
   let signs = {}; try { signs = JSON.parse(localStorage.getItem('sf-ov-logs')) || {} } catch {} // migrate the old sign logger
   return { periods: [], ovulations: [], signs } }
 const loadProfile = () => { let p = {}; try { p = JSON.parse(localStorage.getItem('sf-profile')) || {} } catch {}

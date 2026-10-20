@@ -61,11 +61,12 @@ export default function GrowBooks() {
   const [list, setList] = useList(); const [open, setOpen] = useState(null); const [reading, setReading] = useState(null); const [, tick] = useState(0)
   const saved = BOOKS.filter(b => list.includes(b.id))
   return <>
-    <SectionHeader title="Grow" sub="Books that help you understand yourself a little more." />
-    <Shelf items={BOOKS} onOpen={b => setOpen({ ...b, kind: 'book' })} badge={b => list.includes(b.id) && <span className="absolute top-2 right-2 w-7 h-7 rounded-full bg-amethyst text-white grid place-items-center" role="img" aria-label="Saved"><Check size={14} /></span>} />
+    <SectionHeader title="Grow" sub="Books that help you understand yourself, plus free classics to read right here." />
+    <Shelf items={[...CLASSICS.map(b => ({ ...b, kind: 'classic' })), ...BOOKS.map(b => ({ ...b, kind: 'book' }))]} onOpen={b => setOpen(b)} badge={b => b.kind === 'classic' ? <>
+      <Tag className="absolute left-2 top-2">Free to read</Tag>
+      {(() => { const p = readProgress(b.id); return p && <span className="absolute left-2 right-2 bottom-2 h-1.5 rounded-full bg-white/80 overflow-hidden"><span className="block h-full bg-amethyst" style={{ width: `${Math.max(4, p.pct * 100)}%` }} /></span> })()}</>
+      : list.includes(b.id) && <span className="absolute top-2 right-2 w-7 h-7 rounded-full bg-amethyst text-white grid place-items-center" role="img" aria-label="Saved"><Check size={14} /></span>} />
     {saved.length > 0 && <p className="text-[12px] text-muted mt-1 px-1">My list: {saved.map(b => b.t).join(' · ')}</p>}
-    <SectionHeader title="Free classics" sub="Timeless, uplifting and free. Read them right here." />
-    <Shelf items={CLASSICS} onOpen={b => setOpen({ ...b, kind: 'classic' })} badge={b => { const p = readProgress(b.id); return p && <span className="absolute left-2 right-2 bottom-2 h-1.5 rounded-full bg-white/80 overflow-hidden"><span className="block h-full bg-amethyst" style={{ width: `${Math.max(4, p.pct * 100)}%` }} /></span> }} />
     {createPortal(<><AnimatePresence>{open?.kind === 'book' && <BookSheet key="b" b={open} onClose={() => setOpen(null)} list={list} setList={setList} />}
       {open?.kind === 'classic' && <ClassicSheet key="c" b={open} onClose={() => setOpen(null)} onRead={() => { setReading(open); setOpen(null) }} />}</AnimatePresence>
     <AnimatePresence>{reading && <Suspense fallback={null}><Reader key="r" b={reading} onClose={() => { setReading(null); tick(x => x + 1) }} /></Suspense>}</AnimatePresence></>, document.body)}

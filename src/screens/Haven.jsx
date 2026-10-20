@@ -1,27 +1,24 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { SectionHeader, LazyMount, stagger } from '../components/ui'
+import { SectionHeader, LazyMount, stagger, Segmented, Pane } from '../components/ui'
 import { VinylPlayer, QuoteCard } from '../components/HavenMedia'
-import { MoodCheck, Breathe, Affirmations, EnergyPlan, FocusTimer, Habits } from '../components/HavenParts'
+import { MoodCheck, Breathe, Affirmations, FocusSection, Habits } from '../components/HavenParts'
 import GrowBooks from '../components/Books'
 import { useName } from '../cycle'
 
 export default function Haven() {
-  const name = useName()
+  const name = useName(); const [calm, setCalm] = useState('breathe')
   return (<motion.div variants={stagger} initial="hidden" animate="show">
     <header><p className="text-xs text-muted">Mind, focus and growth, {name}</p><h1 className="text-[28px] font-extrabold text-plum tracking-tight leading-tight">Your Haven</h1>
       <p className="text-sm text-muted">A soft place to feel, breathe and grow, in rhythm with your cycle.</p></header>
     <div className="mt-4"><MoodCheck /></div>
-    <SectionHeader title="Breathe" sub="Settle your body in about a minute." />
-    <Breathe />
-    <SectionHeader title="Soundscapes" />
-    <VinylPlayer />
-    <LazyMount minH={900}>
-      <SectionHeader title="Affirmations" sub="Kind words, said daily, become how you speak to yourself." />
-      <div className="flex flex-col gap-2.5"><QuoteCard /><Affirmations /></div>
-      <SectionHeader title="Plan with your energy" sub="Work with your cycle, not against it." />
-      <div className="flex flex-col gap-2.5"><EnergyPlan /><FocusTimer /></div>
+    <SectionHeader title="Calm" sub={calm === 'affirm' ? 'Kind words, said daily, become how you speak to yourself.' : calm === 'sounds' ? 'Let a soundscape hold you for a while.' : 'Settle your body in about a minute.'} />
+    <Segmented label="Calm" group="calm" tabs={[['breathe', 'Breathe'], ['sounds', 'Sounds'], ['affirm', 'Affirmations']]} value={calm} onChange={setCalm} />
+    <div className="mt-3"><Pane group="calm" k={calm}>{calm === 'breathe' ? <Breathe /> : calm === 'sounds' ? <VinylPlayer /> : <div className="flex flex-col gap-2.5"><QuoteCard /><Affirmations /></div>}</Pane></div>
+    <LazyMount minH={700}>
+      <SectionHeader title="Your day" sub="Tiny habits, a plan that fits your energy, and a focus timer." />
+      <FocusSection />
       <GrowBooks />
-      <div className="mt-3"><Habits /></div>
     </LazyMount>
   </motion.div>)
 }

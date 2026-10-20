@@ -121,7 +121,7 @@ export default function ReliefGuide({ sym }) {
     <div className="p-4 pt-2" style={{ background: g.tint + '99' }}>
       <div className="flex justify-center gap-0.5 -mt-2 mb-1">{Array.from({ length: N }, (_, n) => <button key={n} onClick={() => go(n)} aria-label={n === steps.length ? 'Red flags' : `Step ${n + 1}`} className="p-1.5"><span className={`block h-1.5 rounded-full transition-all ${n === i ? 'w-5 bg-amethyst' : n < steps.length && mine.includes(steps[n][0]) ? 'w-1.5 bg-amethyst/60' : 'w-1.5 bg-plum/25'}`} /></button>)}</div>
       {flagSlide ? <><ul className="space-y-2">{g.flags.map(f => <li key={f} className="flex gap-2.5 text-[13px] text-plum leading-snug"><AlertCircle size={16} className="text-[#C2416B] shrink-0 mt-0.5" />{f}</li>)}</ul>
-        <button onClick={() => document.getElementById('doctor')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} className="mt-2 min-h-[44px] text-xs font-bold text-amethyst">See all signs in “When to see a doctor” ↓</button></>
+        <button onClick={() => dispatchEvent(new Event('sf-doctor'))} className="mt-2 min-h-[44px] text-xs font-bold text-amethyst">See all signs in “When to see a doctor” ↓</button></>
         : <><div className="flex items-start justify-between gap-2"><h3 className="font-extrabold text-plum text-[16px] leading-tight">{s[1]}</h3><Clock>{s[3]} min</Clock></div>
           <p className="text-[13px] text-plum mt-1.5 leading-snug">{s[2]}</p>
           <button onClick={() => mode === 'step' && left ? setRun(r => !r) : startStep()} className="mt-2 min-h-[44px] px-3 rounded-full bg-white/80 border border-white text-plum text-xs font-bold flex items-center gap-1.5">

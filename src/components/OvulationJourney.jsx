@@ -37,12 +37,12 @@ function Badge({ b, on }) {
     <p className={`text-[10px] font-bold text-center leading-tight mt-1 ${on ? 'text-plum' : 'text-muted'}`}>{b.t}</p>
   </div>
 }
-export default function OvulationJourney({ sel, ov = 14, len = 28 }) {
-  const { signs: logs, toggleSign } = useCycle(); const name = useName()
+// shared journey state, lifted into Rhythm so the tabs, sheets and badge pill stay in sync
+export function useJourney(ov = 14) {
+  const { signs: logs, toggleSign } = useCycle()
   const [badges, setBadges] = useState(() => load('sf-badges', []))
   const [quiz, setQuiz] = useState({}); const [toast, setToast] = useState('')
-  const [openBadges, setOpenBadges] = useState(false); const [openPredict, setOpenPredict] = useState(false)
-  const [guess, setGuess] = useState(12); const [revealed, setRevealed] = useState(false)
+  const [guess, setGuess] = useState(12); const [revealed, setRevealed] = useState(false); const [openPredict, setOpenPredict] = useState(false)
   useEffect(() => save('sf-badges', badges), [badges])
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(''), 2200); return () => clearTimeout(t) }, [toast])
   const unlock = k => setBadges(b => { if (b.includes(k)) return b; setToast(`Badge unlocked: ${BADGES.find(x => x.k === k).t} 🌸`); return [...b, k] })
@@ -52,10 +52,16 @@ export default function OvulationJourney({ sel, ov = 14, len = 28 }) {
   useEffect(() => { if (Object.values(logs).some(v => v.length)) unlock('first'); if (streak >= 3) unlock('streak3') }, [logs, streak])
   const toggle = k => toggleSign(k, dayKey())
   const answer = (i, o) => { if (quiz[i] != null) return; setQuiz(q => ({ ...q, [i]: o })); if (o === LESSONS[i].a) unlock(`l${i}`) }
-  const diff = Math.abs(guess - ov), W0 = Math.max(1, ov - 5), PATH = Array.from({ length: 7 }, (_, i) => W0 + i)
+  return { badges, quiz, toast, guess, setGuess, revealed, setRevealed, openPredict, setOpenPredict, unlock, today, petals, streak, toggle, answer, learned: LESSONS.filter((_, i) => badges.includes(`l${i}`)).length }
+}
+export const LESSON_COUNT = LESSONS.length, BADGE_COUNT = BADGES.length
 
-  return <section aria-label="Ovulation Journey" data-shot="ovulation">
-    <SectionHeader title="Your ovulation journey" sub={`What is your body telling you today, ${name}?`} />
+// Journey tab: petals, fertile path, today's signs, the prediction game
+export function JourneyPanel({ j, sel, ov = 14, len = 28 }) {
+  const { today, petals, streak, toggle, guess, setGuess, revealed, setRevealed, openPredict, setOpenPredict, unlock } = j; const name = useName()
+  const diff = Math.abs(guess - ov), W0 = Math.max(1, ov - 5), PATH = Array.from({ length: 7 }, (_, i) => W0 + i)
+  return <section aria-label="Ovulation journey" data-shot="ovulation">
+    <p className="text-[13px] text-muted mb-3 px-1">What is your body telling you today, {name}?</p>
     <Card className="p-4">
       <div className="grid grid-cols-2 gap-2">
         <div className="rounded-2xl p-3" style={{ background: TINT.pink }}><p className="text-[15px] font-extrabold text-plum leading-none">🌸 {petals}</p><p className="text-[10px] text-muted mt-1">petals collected</p></div>
@@ -80,24 +86,7 @@ export default function OvulationJourney({ sel, ov = 14, len = 28 }) {
           </OptionPill> })}
       </div>
     </Card>
-
-    <SectionHeader title="Ovulation Academy" right={<span className="text-xs font-semibold text-muted">{LESSONS.filter((_, i) => badges.includes(`l${i}`)).length}/{LESSONS.length} learned</span>} />
-    <div className="flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-pl-4 -mx-4 px-4 pt-1 pb-2" data-shot="academy">
-      {LESSONS.map((l, i) => { const ans = quiz[i], right = ans === l.a
-        return <PhotoCard key={l.t} img={LESSON_IMG[i]} alt="Smiling woman" tint={[TINT.lav, TINT.pink, TINT.sage, TINT.sand, TINT.lav][i]} tag={`Lesson ${i + 1}`} meta="1 min" title={l.t}>
-          <p className="text-[12px] text-plum/75 mt-1 leading-snug">{l.b}</p>
-          <p className="text-[12px] font-bold text-plum mt-3">{l.q}</p>
-          <div className="flex flex-col gap-1.5 mt-1.5">{l.o.map((o, k) => { const picked = ans === k, correct = ans != null && k === l.a
-            return <OptionPill key={o} onClick={() => answer(i, k)} disabled={ans != null} tone={correct ? 'right' : picked ? 'wrong' : null} className={ans == null ? '!bg-white/80' : correct || picked ? '' : '!bg-white/50 opacity-70'}>
-              {correct && <Check size={14} className="text-amethyst" />}{o}</OptionPill> })}</div>
-          <AnimatePresence>{ans != null && <motion.p initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} className="text-[12px] mt-2 font-semibold text-plum">{right ? `💜 ${l.fb} Badge earned!` : `Almost, love. The answer is “${l.o[l.a]}”. ${l.fb}`}</motion.p>}</AnimatePresence>
-        </PhotoCard> })}
-    </div>
-
     <div className="flex flex-col gap-2.5 mt-3">
-      <Disclosure title="Your badge shelf" sub={`${badges.length} of ${BADGES.length} collected`} icon={<IconMark tint={TINT.pink}><Award size={22} className="text-amethyst" /></IconMark>} open={openBadges} setOpen={setOpenBadges}>
-        <div className="grid grid-cols-4 gap-y-3 justify-items-center px-3 pb-4">{BADGES.map(b => <Badge key={b.k} b={b} on={badges.includes(b.k)} />)}</div>
-      </Disclosure>
       <Disclosure title="Predict your ovulation day" sub="A playful guess, then see the estimate" icon={<IconMark tint={TINT.sage}><Target size={22} className="text-amethyst" /></IconMark>} open={openPredict} setOpen={setOpenPredict}>
         <div className="px-4 pb-4">
           <p className="text-[12px] text-muted">Your cycle is about {len} days. When do you think you ovulate?</p>
@@ -112,6 +101,25 @@ export default function OvulationJourney({ sel, ov = 14, len = 28 }) {
       </Disclosure>
     </div>
     <p className="text-[11px] text-muted mt-3 px-1 leading-relaxed">Learning your signs is about body literacy and love. It isn’t contraception or medical advice. Talk with your doctor about family planning.</p>
-    <AnimatePresence>{toast && <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }} className="fixed bottom-28 left-4 right-4 max-w-[398px] mx-auto glass !bg-white/95 text-plum font-bold text-xs rounded-full px-4 py-3 z-50 text-center">{toast}</motion.div>}</AnimatePresence>
   </section>
 }
+
+// Academy: the five lesson cards, as the same swipeable PhotoCards, inside a sheet
+export function AcademyCards({ j }) {
+  const { quiz, answer } = j
+  return <div className="flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-pl-5 -mx-5 px-5 pt-1 pb-2" data-shot="academy">
+      {LESSONS.map((l, i) => { const ans = quiz[i], right = ans === l.a
+        return <PhotoCard key={l.t} img={LESSON_IMG[i]} alt="Smiling woman" tint={[TINT.lav, TINT.pink, TINT.sage, TINT.sand, TINT.lav][i]} tag={`Lesson ${i + 1}`} meta="1 min" title={l.t}>
+          <p className="text-[12px] text-plum/75 mt-1 leading-snug">{l.b}</p>
+          <p className="text-[12px] font-bold text-plum mt-3">{l.q}</p>
+          <div className="flex flex-col gap-1.5 mt-1.5">{l.o.map((o, k) => { const picked = ans === k, correct = ans != null && k === l.a
+            return <OptionPill key={o} onClick={() => answer(i, k)} disabled={ans != null} tone={correct ? 'right' : picked ? 'wrong' : null} className={ans == null ? '!bg-white/80' : correct || picked ? '' : '!bg-white/50 opacity-70'}>
+              {correct && <Check size={14} className="text-amethyst" />}{o}</OptionPill> })}</div>
+          <AnimatePresence>{ans != null && <motion.p initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} className="text-[12px] mt-2 font-semibold text-plum">{right ? `💜 ${l.fb} Badge earned!` : `Almost, love. The answer is “${l.o[l.a]}”. ${l.fb}`}</motion.p>}</AnimatePresence>
+        </PhotoCard> })}
+  </div>
+}
+export const BadgeGrid = ({ j }) => <div className="grid grid-cols-4 gap-y-3 justify-items-center py-2">{BADGES.map(b => <Badge key={b.k} b={b} on={j.badges.includes(b.k)} />)}</div>
+export const JourneyToast = ({ j: { toast } }) => <>
+    <AnimatePresence>{toast && <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }} className="fixed bottom-28 left-4 right-4 max-w-[398px] mx-auto glass !bg-white/95 text-plum font-bold text-xs rounded-full px-4 py-3 z-50 text-center">{toast}</motion.div>}</AnimatePresence>
+</>

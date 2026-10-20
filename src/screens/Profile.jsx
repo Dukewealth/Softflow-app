@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Pencil, Check, Minus, Plus, CalendarHeart, Droplet, BellRing, BellPlus, HeartHandshake, ShieldCheck, Stethoscope, Image as ImageIcon, ArrowUpRight, LifeBuoy } from 'lucide-react'
-import { Card, SectionHeader, StatTile, IconMark, TINT, stagger, rise } from '../components/ui'
+import { Pencil, Check, Minus, Plus, CalendarHeart, Droplet, BellRing, BellPlus, HeartHandshake, ShieldCheck, Stethoscope, Image as ImageIcon, ArrowUpRight, LifeBuoy, DatabaseBackup } from 'lucide-react'
+import { Card, SectionHeader, StatTile, IconMark, Disclosure, TINT, stagger, rise } from '../components/ui'
 import { BackupData, RestoreData } from '../components/Backup'
 import { DeleteData } from '../components/DeleteData'
 import { useCycle, fmt, parseKey, SIGNS } from '../cycle'
@@ -38,7 +38,7 @@ export default function Profile({ go }) {
   const few = c.lens.length < 2
   const toggle = async (k, text) => { const next = !profile[k]; setProfile({ [k]: next }); if (!next) return say('Reminder turned off')
     const ok = await askNotify(); say(ok ? text : text + ' (shown in the app)') }
-  const photo = useAvatar()
+  const photo = useAvatar(); const [credits, setCredits] = useState(false); const [dataMore, setDataMore] = useState(false)
   const say = m => { setMsg(m); clearTimeout(say.t); say.t = setTimeout(() => setMsg(''), 2600) }
   return <motion.div variants={stagger} initial="hidden" animate="show">
     <header><div><p className="text-xs text-muted">Just for you</p><h1 className="text-[28px] font-extrabold text-plum tracking-tight leading-tight">Your profile</h1></div></header>
@@ -87,20 +87,20 @@ export default function Profile({ go }) {
     </div>
 
     <SectionHeader title="Your data" sub="Back it up, bring it back, or start fresh." />
-    <div id="backup" className="flex flex-col gap-2.5 scroll-mt-6"><BackupData /><RestoreData /><DeleteData /></div>
+    <div id="backup" className="flex flex-col gap-2.5 scroll-mt-6"><BackupData />
+      <Disclosure title="Restore or start fresh" sub="Bring back a backup file, or delete everything" icon={<IconMark tint={TINT.lav}><DatabaseBackup size={22} className="text-amethyst" /></IconMark>} open={dataMore} setOpen={setDataMore}>
+        <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-2.5 px-3 pb-3"><RestoreData /><DeleteData /></motion.div></Disclosure></div>
 
-    <SectionHeader title="Privacy" />
+    <SectionHeader title="Privacy & about" />
+    <div className="flex flex-col gap-2.5">
     <LinkRow to="/privacy" tint={TINT.sage} icon={<ShieldCheck size={22} className="text-[#15803D]" />} title="Your data stays on your phone" sub="No accounts, no tracking. Read the full privacy note." />
     <LinkRow to="/support" tint={TINT.lav} icon={<LifeBuoy size={22} className="text-amethyst" />} title="Help & support" sub="Quick answers, backups, reminders, and the terms of use" />
-
-    <SectionHeader title="About Softflow" />
-    <div className="flex flex-col gap-2.5">
       {!isNative && <InstallRow />}
       {isNative ? <motion.button variants={rise} whileTap={{ scale: .98 }} onClick={() => shareNative({ title: 'Softflow', text: 'A gentle cycle & wellness companion. Come join me 💜', url: 'https://softflow-olive.vercel.app' })} className="block w-full text-left"><Row tint={TINT.lav} icon={<img src="/icon-192.png" alt="" width="40" height="40" className="w-10 h-10 rounded-xl" />} title="Share Softflow with her" sub="Send it to the women you love" right={<span className="w-11 h-11 rounded-full bg-amethyst text-white grid place-items-center shadow-md shadow-violet-300 shrink-0"><ArrowUpRight size={16} /></span>} /></motion.button>
         : <LinkRow to="/install" tint={TINT.lav} icon={<img src="/icon-192.png" alt="" width="40" height="40" className="w-10 h-10 rounded-xl" />} title="Share Softflow with her" sub="Install on your home screen, or share the QR and steps for iPhone and Android" />}
-      <Row tint={TINT.sand} icon={<Stethoscope size={22} className="text-amethyst" />} title="Not medical advice" sub="Softflow is gentle education, not a diagnosis or contraception. Talk with your healthcare provider about your health." />
-      <Card className="p-4"><div className="flex gap-3"><IconMark tint={TINT.pink}><ImageIcon size={22} className="text-amethyst" /></IconMark>
-        <div className="flex-1 min-w-0"><p className="font-bold text-plum text-sm">Photo & illustration credits</p>
+      <Disclosure title="Medical note & credits" sub="Not medical advice · photos, drawings and sources" icon={<IconMark tint={TINT.pink}><ImageIcon size={22} className="text-amethyst" /></IconMark>} open={credits} setOpen={setCredits}>
+        <div className="px-4 pb-4">
+          <p className="text-[12px] text-plum leading-snug rounded-2xl p-3" style={{ background: TINT.sand }}><b>Not medical advice.</b> Softflow is gentle education, not a diagnosis or contraception. Talk with your healthcare provider about your health.</p>
           <ul className="text-[12px] text-muted leading-snug mt-1 space-y-1.5">
             <li>Lifestyle photos from <a href="https://unsplash.com/?utm_source=softflow&utm_medium=referral" target="_blank" rel="noopener" className="font-bold text-amethyst underline">Unsplash</a> (Unsplash License).</li>
             <li>Care photos from <a href="https://www.pexels.com" target="_blank" rel="noopener" className="font-bold text-amethyst underline">Pexels</a> (Pexels License): Sora Shimazaki, Kindel Media, RDNE Stock project, Andrea Piacquadio, Wagner Santos, Artem Podrez, Arina Krasnikova, Ketut Subiyanto.</li>
@@ -108,7 +108,9 @@ export default function Profile({ go }) {
             <li>Exam patterns: <a href="https://commons.wikimedia.org/wiki/File:Blausen_0144_BreastSelfExam_3Methods.png" target="_blank" rel="noopener" className="font-bold text-amethyst underline">Blausen Medical</a>, CC BY 3.0.</li>
             <li>Cycle diagram: <a href="https://commons.wikimedia.org/wiki/File:MenstrualCycle2_en.svg" target="_blank" rel="noopener" className="font-bold text-amethyst underline">Isometrik</a>, CC BY-SA 3.0. Period lesson photos: Letícia Alvares, Kaboompics, Anna Tarazevich, Alesia Kozik, Blue Bird, Andrea Piacquadio, Liza Summer, Cedric Fauntleroy. Haven photos: José Cango, Kaboompics (Pexels).</li>
             <li>Free classics from Standard Ebooks (CC0) and Project Gutenberg (public domain in the USA). Book covers from <a href="https://openlibrary.org" target="_blank" rel="noopener" className="font-bold text-amethyst underline">Open Library</a>. Health information is based on the NHS, ACOG, WHO, Mayo Clinic and the FDA.</li>
-          </ul><p className="text-[12px] text-muted mt-1.5">Thank you to every photographer and illustrator.</p></div></div></Card>
+          </ul><p className="text-[12px] text-muted mt-1.5">Thank you to every photographer and illustrator.</p>
+        </div>
+      </Disclosure>
       <p className="flex items-center justify-center gap-1.5 text-[12px] text-muted mt-1"><HeartHandshake size={14} />Softflow {pkg.version} · made with care</p>
     </div>
     <AnimatePresence>{msg && <motion.div role="status" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }} className="fixed bottom-28 left-4 right-4 max-w-[398px] mx-auto glass !bg-white/95 text-plum font-bold text-xs rounded-full px-4 py-3 z-50 text-center">{msg}</motion.div>}</AnimatePresence>
