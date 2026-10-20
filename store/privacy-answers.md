@@ -9,7 +9,7 @@ Verified by searching all of `src/` and `index.html` for URLs and `fetch(`:
 - Every other domain (nhs.uk, acog.org, mayoclinic.org, who.int, fda.gov, standardebooks.org, gutenberg.org, openlibrary.org, commons.wikimedia.org, unsplash.com, pexels.com) is a **link the user taps**; it opens in the in-app browser.
 - No analytics, crash reporting, ads SDKs, accounts or a backend. No user data is sent anywhere.
 - Storage: `localStorage` in the WebView (native: WKWebView / Android WebView) plus `UserDefaults` / SharedPreferences used internally by Capacitor and its plugins (declared in the privacy manifest).
-- Native permissions: notifications only. iOS has no other usage strings. Android: INTERNET, POST_NOTIFICATIONS, VIBRATE, RECEIVE_BOOT_COMPLETED, WAKE_LOCK (reminders survive reboot). SCHEDULE_EXACT_ALARM is removed explicitly.
+- Native permissions: notifications, plus camera/photos only when she adds a profile photo (the photo is shrunk and kept in local storage; never uploaded). iOS usage strings: NSCameraUsageDescription, NSPhotoLibraryUsageDescription. Android: INTERNET, POST_NOTIFICATIONS, CAMERA (optional feature), VIBRATE, RECEIVE_BOOT_COMPLETED, WAKE_LOCK (reminders survive reboot). SCHEDULE_EXACT_ALARM is removed explicitly.
 
 ## Apple: App Privacy ("nutrition label")
 - Do you or your third-party partners collect data from this app? **No** → **Data Not Collected**.

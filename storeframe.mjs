@@ -2,7 +2,7 @@ import { chromium } from 'playwright-core'
 import fs from 'fs'
 const R = 'store/screenshots/raw/', O = 'store/screenshots/'
 const SHOTS = [
-  ['1-home', 'Hi Cheensum,', 'your cycle, gently'],
+  ['1-home', 'Hi there,', 'your cycle, gently'],
   ['2-cycle', 'Know your day', 'phase, fertile window, next period'],
   ['3-learn', 'Your period,', 'explained kindly'],
   ['4-relief', 'Relief for', 'cramps, bloating & more'],

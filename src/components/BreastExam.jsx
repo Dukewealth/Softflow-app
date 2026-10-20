@@ -21,7 +21,7 @@ function Bloom() {
       <Heart size={14 + (i % 3) * 4} className="fill-[#F4A6C0] text-[#F4A6C0]" /></motion.span> })}</div>
 }
 export default function BreastExam() {
-  const { profile, setProfile } = useCycle(); const name = profile.name
+  const { profile, setProfile } = useCycle(); const name = profile.name || 'love'
   const [started, setStarted] = useState(false); const [i, setI] = useState(0); const [dir, setDir] = useState(1)
   const [done, setDoneRaw] = useState(() => { try { return JSON.parse(localStorage.getItem('sf-exam-done') || '[]') } catch { return [] } }); const setDone = f => setDoneRaw(d => { const n = typeof f === 'function' ? f(d) : f; localStorage.setItem('sf-exam-done', JSON.stringify(n)); return n });
   const [openList, setOpenList] = useState(false); const [openNormal, setOpenNormal] = useState(false); const [flip, setFlip] = useState(false)

@@ -1,6 +1,6 @@
 const u = (id, w = 600, h) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${Math.min(w, 600)}${h ? `&h=${h}` : ''}&q=70`
 export const ID = {
-  me: 'photo-1531123897727-8f129e1688ce', joy: 'photo-1508002366005-75a695ee2d17', denim: 'photo-1594744803329-e58b31de8bf5',
+  joy: 'photo-1508002366005-75a695ee2d17', denim: 'photo-1594744803329-e58b31de8bf5',
   white: 'photo-1611432579699-484f7990b127', warm: 'photo-1567532939604-b6b5b0db2604',
   office: 'photo-1573496359142-b8d87734a5a2', glasses: 'photo-1580489944761-15a19d654956',
   sunny: 'photo-1546961329-78bef0414d7c', mug: 'photo-1758273239900-2f0e2e051027',
@@ -16,7 +16,7 @@ export const PX = { cramps: 5938354, back: 7298685, tired: 5591897, bloat: 38077
   hBreath: 18208989, hFocus: 5908493, hGrow: 5237975 }
 export const px = (id, w = 600) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`
 export const IMG = {
-  me: u(ID.me, 120, 120), hero: u(ID.joy, 600), vinyl: u(ID.forest, 500), examIntro: u(ID.office, 600),
+  hero: u(ID.joy, 600), vinyl: u(ID.forest, 500), examIntro: u(ID.office, 600),
   avatars: [ID.curls, ID.denimCurls, ID.glasses].map(i => u(i, 80, 80)),
 }
 export const RITUALS = [

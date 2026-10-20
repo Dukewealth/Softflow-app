@@ -8,6 +8,7 @@ import { useCycle, fmt, parseKey, SIGNS } from '../cycle'
 import { IMG } from '../data'
 import pkg from '../../package.json'
 
+import { AvatarPicker, useAvatar, setAvatar } from '../avatar'
 import { InstallRow } from '../components/InstallKit'
 import { isNative, askNotifyNative, shareNative } from '../native'
 export const nav = to => { history.pushState({ sfIn: 1 }, '', to); dispatchEvent(new PopStateEvent('popstate')); scrollTo(0, 0) }
@@ -28,7 +29,7 @@ export async function askNotify() { if (isNative) { try { return await askNotify
 export default function Profile({ go }) {
   const { profile, setProfile, c, periods, ovulations, signs } = useCycle()
   const [editing, setEditing] = useState(false); const [draft, setDraft] = useState(profile.name); const [msg, setMsg] = useState('')
-  const saveName = () => { const n = draft.trim().replace(/\s+/g, ' ').slice(0, 24); if (n) setProfile({ name: n }); else setDraft(profile.name); setEditing(false) }
+  const saveName = () => { const n = draft.trim().replace(/\s+/g, ' ').slice(0, 24); if (n) { setProfile({ name: n }); try { localStorage.setItem('sf-name-set', '1') } catch {} } else setDraft(profile.name); setEditing(false) }
   const stats = useMemo(() => { let badges = []; try { badges = JSON.parse(localStorage.getItem('sf-badges') || '[]') } catch {}
     const days = new Set([...c.logged.keys(), ...ovulations.map(o => o.date), ...Object.keys(signs).filter(k => signs[k].length)])
     const petals = Object.values(signs).flat().reduce((a, k) => a + (SIGNS.find(s => s.k === k)?.pts || 0), 0) + badges.length * 5
@@ -37,22 +38,24 @@ export default function Profile({ go }) {
   const few = c.lens.length < 2
   const toggle = async (k, text) => { const next = !profile[k]; setProfile({ [k]: next }); if (!next) return say('Reminder turned off')
     const ok = await askNotify(); say(ok ? text : text + ' (shown in the app)') }
+  const photo = useAvatar()
   const say = m => { setMsg(m); clearTimeout(say.t); say.t = setTimeout(() => setMsg(''), 2600) }
   return <motion.div variants={stagger} initial="hidden" animate="show">
     <header><div><p className="text-xs text-muted">Just for you</p><h1 className="text-[28px] font-extrabold text-plum tracking-tight leading-tight">Your profile</h1></div></header>
 
     <Card className="p-4 mt-4 overflow-hidden relative" style={{ background: 'linear-gradient(135deg,#E4D8FFcc,#F5CFF0b3)' }}>
       <div className="flex items-center gap-4">
-        <img decoding="async" width="80" height="80" src={IMG.me} alt="" className="w-20 h-20 rounded-full object-cover ring-4 ring-white shadow-md shrink-0" />
+        <AvatarPicker compact size={80} onSay={say} />
         <div className="flex-1 min-w-0">
           <AnimatePresence mode="wait" initial={false}>
             {editing ? <motion.form key="e" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onSubmit={e => { e.preventDefault(); saveName() }} className="flex items-center gap-1.5">
               <input autoFocus value={draft} maxLength={24} onChange={e => setDraft(e.target.value)} onBlur={saveName} aria-label="Your name" className="min-w-0 flex-1 h-11 px-3.5 rounded-2xl bg-white/90 border border-white text-plum font-extrabold text-[17px] outline-none focus:ring-2 focus:ring-amethyst" />
               <button type="submit" onMouseDown={e => e.preventDefault()} aria-label="Save name" className="w-11 h-11 rounded-full bg-amethyst text-white grid place-items-center shrink-0"><Check size={18} /></button></motion.form>
-              : <motion.button key="v" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => { setDraft(profile.name); setEditing(true) }} aria-label={`Edit your name, ${profile.name}`} className="flex items-center gap-2 min-h-[44px] text-left">
-                <span className="text-[22px] font-extrabold text-plum leading-tight truncate">{profile.name}</span><span className="w-8 h-8 rounded-full bg-white/80 grid place-items-center text-amethyst shrink-0"><Pencil size={14} /></span></motion.button>}
+              : <motion.button key="v" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => { setDraft(profile.name); setEditing(true) }} aria-label={profile.name ? `Edit your name, ${profile.name}` : 'Add your name'} className="flex items-center gap-2 min-h-[44px] text-left">
+                <span className="text-[22px] font-extrabold text-plum leading-tight truncate">{profile.name || 'Add your name'}</span><span className="w-8 h-8 rounded-full bg-white/80 grid place-items-center text-amethyst shrink-0"><Pencil size={14} /></span></motion.button>}
           </AnimatePresence>
           <p className="text-[13px] text-muted leading-snug">Your space, your rhythm. Everything here stays with you 💜</p>
+          {photo && <button onClick={() => { setAvatar(''); say('Photo removed. Your initial is back.') }} className="text-[12px] font-bold text-amethyst underline underline-offset-2 min-h-[32px]">Remove photo</button>}
         </div>
       </div>
       <div className="grid grid-cols-3 gap-2 mt-4">

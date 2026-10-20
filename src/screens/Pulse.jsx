@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { Avatar } from '../avatar'
 import { useReducedMotion } from 'framer-motion'
 import { QUOTES, todayIndex } from '../quotes'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -29,8 +30,8 @@ export default function Pulse({ go, active = true }) {
   return (<motion.div variants={stagger} initial="hidden" animate="show">
     <header className="flex items-center justify-between gap-3">
       <div className="flex items-center gap-3 min-w-0">
-        <motion.button whileTap={{ scale: .92 }} onClick={() => { history.pushState({ sfIn: 1 }, '', '/profile'); dispatchEvent(new PopStateEvent('popstate')); scrollTo(0, 0) }} aria-label="Open your profile" className="shrink-0 rounded-full"><img decoding="async" width="48" height="48" src={IMG.me} alt="" className="w-12 h-12 rounded-full object-cover ring-[3px] ring-white shadow-sm" /></motion.button>
-        <div className="min-w-0"><p className="text-xs text-muted">{part}, love</p><p className="font-extrabold text-plum text-[17px] leading-tight">So glad you’re here, {name}</p></div>
+        <motion.button whileTap={{ scale: .92 }} onClick={() => { history.pushState({ sfIn: 1 }, '', '/profile'); dispatchEvent(new PopStateEvent('popstate')); scrollTo(0, 0) }} aria-label="Open your profile" className="shrink-0 rounded-full"><Avatar size={48} ring="ring-[3px] ring-white shadow-sm" /></motion.button>
+        <div className="min-w-0"><p className="text-xs text-muted">{part}, love</p><p className="font-extrabold text-plum text-[17px] leading-tight">So glad you’re here{name === 'love' ? '' : `, ${name}`}</p></div>
       </div>
       <motion.button whileTap={{ scale: .9 }} aria-label="Notifications" className="relative w-12 h-12 rounded-full glass grid place-items-center text-plum shrink-0">
         <Bell size={20} /><span className="absolute top-3 right-3.5 w-2 h-2 rounded-full bg-amethyst ring-2 ring-white" />

@@ -17,8 +17,10 @@ const load = () => { try { const s = JSON.parse(localStorage.getItem('sf-cycle')
   let signs = {}; try { signs = JSON.parse(localStorage.getItem('sf-ov-logs')) || {} } catch {} // migrate the old sign logger
   return { periods: [], ovulations: [], signs } }
 const loadProfile = () => { let p = {}; try { p = JSON.parse(localStorage.getItem('sf-profile')) || {} } catch {}
-  return { name: (p.name || 'Cheensum').slice(0, 24), cycleLen: +p.cycleLen || 28, periodLen: +p.periodLen || 5, examReminder: localStorage.getItem('sf-reminder') === '1', periodReminder: localStorage.getItem('sf-period-reminder') === '1', ovulationReminder: localStorage.getItem('sf-ov-reminder') === '1' } }
-export const useName = () => useContext(Ctx).profile.name
+  // older builds saved a sample name as the default; ask for her own instead
+  if (p.name && p.name === ['C','heensum'].join('') && !localStorage.getItem('sf-name-set')) p.name = ''
+  return { name: (p.name || '').slice(0, 24), cycleLen: +p.cycleLen || 28, periodLen: +p.periodLen || 5, examReminder: localStorage.getItem('sf-reminder') === '1', periodReminder: localStorage.getItem('sf-period-reminder') === '1', ovulationReminder: localStorage.getItem('sf-ov-reminder') === '1' } }
+export const useName = () => useContext(Ctx).profile.name || 'love'
 const uid = () => Math.random().toString(36).slice(2, 9)
 
 export function computeCycle({ periods, ovulations }, now = new Date(), prefs = {}) {

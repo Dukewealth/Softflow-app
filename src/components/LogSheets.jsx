@@ -59,7 +59,7 @@ function PeriodSheet({ entry, onClose }) {
     if (picking === 'end' && k >= f.start) { setF(x => ({ ...x, end: k === x.start ? null : k })); setPicking(null); if (k !== f.start) buzz(12) }
     else { setF(x => ({ ...x, start: k, end: null })); setPicking('end') } }
   const len = f.end ? diffDays(parseKey(f.end), parseKey(f.start)) + 1 : null
-  const save = once(() => { savePeriod(f); buzz(15); say(entry?.id ? 'Updated, love 💜' : `Logged, ${profile.name}. Be gentle with yourself today 💜`); onClose() })
+  const save = once(() => { savePeriod(f); buzz(15); say(entry?.id ? 'Updated, love 💜' : `Logged, ${profile.name || 'love'}. Be gentle with yourself today 💜`); onClose() })
   return <Sheet title={entry?.id ? 'Edit period' : 'Log period'} sub="Your logs make every prediction more yours." onClose={onClose}
     footer={<PrimaryButton onClick={save} className="w-full !h-14">{entry?.id ? 'Save changes' : 'Save period'}</PrimaryButton>}>
     <div className="flex items-center justify-between gap-2 mt-1">
@@ -91,7 +91,7 @@ function OvulationSheet({ entry, onClose }) {
   const [f, setF] = useState(() => ({ date: keyOf(), signs: [], temp: '', confidence: 'estimated', ...entry }))
   const [hint, setHint] = useState(''); const once = useOnce()
   const pts = f.signs.reduce((a, k) => a + (SIGNS.find(s => s.k === k)?.pts || 0), 0)
-  const save = once(() => { saveOvulation({ ...f, temp: f.temp.replace(',', '.') }); buzz(15); say(entry?.id ? "Updated, love 💜" : `Logged, ${profile.name}${pts ? ` · +${pts} petals 🌸` : ""} Your body is wise 💜`); onClose() })
+  const save = once(() => { saveOvulation({ ...f, temp: f.temp.replace(',', '.') }); buzz(15); say(entry?.id ? "Updated, love 💜" : `Logged, ${profile.name || 'love'}${pts ? ` · +${pts} petals 🌸` : ""} Your body is wise 💜`); onClose() })
   return <Sheet title={entry?.id ? 'Edit ovulation' : 'Log ovulation'} sub={c.sample ? 'Tell us what you noticed. Every sign helps.' : `Estimated around ${fmt(c.ovDate)} this cycle.`} onClose={onClose}
     footer={<PrimaryButton onClick={save} className="w-full !h-14">{entry?.id ? 'Save changes' : `Save ovulation${pts ? ` · +${pts} petals` : ''}`}</PrimaryButton>}>
     <Label>Date <span className="font-normal text-muted text-[12px] ml-1">{fmt(parseKey(f.date), { weekday: 'short', month: 'short', day: 'numeric' })}</span></Label>

@@ -6,6 +6,7 @@ import { LogoMark } from './Intro'
 import { Stepper, Toggle, askNotify } from '../screens/Profile'
 import { useCycle, keyOf, parseKey, addDays, fmt } from '../cycle'
 import { px, PX } from '../data'
+import { AvatarPicker } from '../avatar'
 
 // first run only: no logs yet and never onboarded
 export const needsOnboarding = () => { try { if (location.pathname !== '/' || localStorage.getItem('sf-onboarded')) return false
@@ -27,25 +28,32 @@ export default function Onboarding({ onDone }) {
   useEffect(() => { const vv = window.visualViewport; if (!vv) return; const h = () => setVh(vv.height < innerHeight - 80 ? vv.height : null); vv.addEventListener('resize', h); return () => vv.removeEventListener('resize', h) }, [])
   const [typing, setTyping] = useState(false)
   const kb = vh !== null || (typing && innerHeight < 720)
-  const [dateErr, setDateErr] = useState('')
+  const [dateErr, setDateErr] = useState(''); const [photoMsg, setPhotoMsg] = useState('')
   const pickDate = val => { if (!val) { setDateErr(''); return setF(x => ({ ...x, last: '' })) }
     if (val > today) return setDateErr('That date is in the future. Pick today or earlier.')
     if (val < min) return setDateErr('Pick a date in the last 3 months, or tap Not sure.')
     setDateErr(''); setF(x => ({ ...x, last: val, unsure: false })) }
   const finish = (save = true) => { if (leaving) return
     if (save) { const name = f.name.trim().replace(/\s+/g, ' ').slice(0, 24) || profile.name
+      if (name) try { localStorage.setItem('sf-name-set', '1') } catch {}
       setProfile({ name, cycleLen: f.cycleLen, periodLen: f.periodLen, examReminder: f.examReminder, periodReminder: f.periodReminder })
       if (f.last && !f.unsure) { const end = addDays(parseKey(f.last), f.periodLen - 1), today = new Date(); savePeriod({ start: f.last, end: keyOf(end > today ? today : end), flow: 'Medium', symptoms: [], note: '' }) } }
     try { localStorage.setItem('sf-onboarded', '1') } catch {}; setLeaving(true); setTimeout(onDone, reduce ? 200 : 460) }
   const toggle = async k => { const next = !f[k]; setF(x => ({ ...x, [k]: next })); if (next) await askNotify() }
   const v = { enter: d => reduce ? { opacity: 0 } : { opacity: 0, x: d * 48, filter: 'blur(6px)' }, show: { opacity: 1, x: 0, filter: 'blur(0px)' }, exit: d => reduce ? { opacity: 0 } : { opacity: 0, x: d * -48, filter: 'blur(6px)' } }
   const name = f.name.trim() || profile.name
+  const needName = i === 1 && !f.name.trim()
   const body = [
-    <><p className="text-xs font-semibold text-amethyst">Welcome to Softflow</p><h1 className="text-[28px] font-extrabold text-plum tracking-tight leading-tight mt-1">Hi {name}, we’re so glad you’re here</h1>
+    <><p className="text-xs font-semibold text-amethyst">Welcome to Softflow</p><h1 className="text-[28px] font-extrabold text-plum tracking-tight leading-tight mt-1">Hi, we’re so glad you’re here</h1>
       <p className="text-sm text-muted mt-2 leading-relaxed">A gentle companion for your cycle, your body and your heart. Four tiny questions and your space is ready.</p></>,
     <><h1 className="text-[28px] font-extrabold text-plum tracking-tight leading-tight">What should we call you?</h1><p className="text-sm text-muted mt-1">We’ll use it to greet you. Only you will see it.</p>
-      <label className="block mt-4"><span className="sr-only">Your name</span><input value={f.name} maxLength={24} autoComplete="given-name" onChange={e => setF(x => ({ ...x, name: e.target.value }))} enterKeyHint="next" onFocus={() => setTyping(true)} onBlur={() => setTimeout(() => setTyping(false), 350)} onKeyDown={e => e.key === 'Enter' && go(2)}
-        className="w-full h-14 px-5 rounded-2xl bg-white/90 border border-white text-plum font-extrabold text-[18px] outline-none focus:ring-2 focus:ring-amethyst shadow-sm" placeholder="Your name" /></label></>,
+      <label className="block mt-4"><span className="sr-only">Your name</span><input value={f.name} maxLength={24} autoComplete="given-name" onChange={e => setF(x => ({ ...x, name: e.target.value }))} enterKeyHint="next" onFocus={() => setTyping(true)} onBlur={() => setTimeout(() => setTyping(false), 350)} onKeyDown={e => e.key === 'Enter' && f.name.trim() && go(2)}
+        className="w-full h-14 px-5 rounded-2xl bg-white/90 border border-white text-plum font-extrabold text-[18px] outline-none focus:ring-2 focus:ring-amethyst shadow-sm" placeholder="Your name" /></label>
+      {!f.name.trim() && <p id="ob-need" className="text-[12px] text-muted mt-1.5 px-1">Type your name to continue. A nickname is perfect.</p>}
+      <p className="text-sm font-bold text-plum mt-5">Add a photo <span className="font-medium text-muted">(optional)</span></p>
+      <p className="text-[12px] text-muted mb-3">It becomes your Profile icon. It stays on this phone only.</p>
+      <Card className="p-4"><AvatarPicker size={84} name={f.name} onSay={setPhotoMsg} /></Card>
+      {photoMsg && <p role="status" className="text-[12px] text-muted mt-2 px-1">{photoMsg}</p>}</>,
     <><h1 className="text-[26px] font-extrabold text-plum tracking-tight leading-tight">When did your last period start?</h1><p className="text-sm text-muted mt-1">A rough date is perfect. You can change it any time in Cycle.</p>
       <div className="mt-3 flex gap-2"><label className="flex-1"><span className="sr-only">First day of your last period</span>
         <input type="date" value={f.last} min={min} max={today} aria-invalid={!!dateErr} onChange={e => pickDate(e.target.value)} className="w-full h-14 px-4 rounded-2xl bg-white/90 border border-white text-plum font-bold text-[15px] outline-none focus:ring-2 focus:ring-amethyst shadow-sm" /></label>
@@ -84,7 +92,7 @@ export default function Onboarding({ onDone }) {
           <motion.div key={i} custom={dir} variants={v} initial="enter" animate="show" exit="exit" transition={{ type: 'spring', stiffness: 260, damping: 30 }}>
             {done ? <div className="flex flex-col items-center text-center pt-[8svh]">
               <motion.div layoutId="ob-photo" className="glass rounded-[36px] p-4 shadow-lg shadow-violet-200"><LogoMark size={88} draw={!reduce} /></motion.div>
-              <h1 className="text-[28px] font-extrabold text-plum tracking-tight leading-tight mt-6">You’re all set, {name} 💜</h1>
+              <h1 className="text-[28px] font-extrabold text-plum tracking-tight leading-tight mt-6">You’re all set{name ? `, ${name}` : ''} 💜</h1>
               <p className="text-sm text-muted mt-2 max-w-[300px] leading-relaxed">{f.last ? `We’ve noted your period from ${fmt(parseKey(f.last))}. Your predictions grow kinder and smarter with every log.` : 'Log your period when it comes and your predictions will grow with you.'}</p>
             </div> : body[i]}
           </motion.div>
@@ -92,7 +100,7 @@ export default function Onboarding({ onDone }) {
       </div>
       <div className="sticky bottom-0 -mx-4 px-4 pt-3 mt-4 flex gap-2 bg-gradient-to-t from-base via-base to-base/0" style={{ paddingBottom: kb ? 12 : 'calc(1rem + env(safe-area-inset-bottom))' }}>
         {i > 0 && !done && <motion.button whileTap={{ scale: .96 }} onClick={() => go(i - 1)} className="h-14 px-6 rounded-full bg-white/80 border border-white text-plum font-bold text-sm">Back</motion.button>}
-        <PrimaryButton className="flex-1 !h-14 text-[15px]" onClick={() => done ? finish(true) : go(i + 1)}>{done ? 'Take me home' : i === 0 ? 'Let’s begin' : i === STEPS - 1 ? 'Finish' : 'Continue'}</PrimaryButton>
+        <PrimaryButton disabled={needName} aria-describedby={needName ? 'ob-need' : undefined} className="flex-1 !h-14 text-[15px]" onClick={() => done ? finish(true) : go(i + 1)}>{done ? 'Take me home' : i === 0 ? 'Let’s begin' : i === STEPS - 1 ? 'Finish' : 'Continue'}</PrimaryButton>
       </div>
     </div>
   </motion.div>

@@ -1,7 +1,7 @@
 # Softflow: getting into the App Store & Google Play
 
 App id / bundle id: **app.softflow.cycle** (you can still change it before the first upload: `capacitor.config.json` → `appId`, `android/app/build.gradle` → `applicationId`/`namespace`, and the Xcode target's Bundle Identifier).
-Version **1.0.0** (Android versionCode 1, iOS build 1).
+Version **1.0.1** (Android versionCode 2). Android minimum: **7.0 (API 24)**, the lowest Capacitor 8 supports.
 
 ## 0. Accounts (do these first, they take days)
 1. ☐ **Apple Developer Program**, $99/year: https://developer.apple.com/programs/enroll/ (individual, or organization; organization needs a D-U-N-S number).
@@ -25,7 +25,7 @@ Version **1.0.0** (Android versionCode 1, iOS build 1).
 URLs: privacy https://softflow-olive.vercel.app/privacy · support …/support · terms …/terms
 
 ## 2. Android / Google Play
-Builds (already made): `/workspace/softflow-builds/softflow-1.0.0-debug.apk` (sideload to test) and `softflow-1.0.0-release.aab` (upload this). targetSdk **36**, minSdk 24.
+Builds (already made): `/workspace/softflow-builds/softflow-1.0.1.apk` (release-signed v1+v2+v3, sideload to test; also at https://softflow-download.vercel.app), `softflow-1.0.1-debug.apk`, and `softflow-1.0.1-release.aab` (upload this). targetSdk **36**, minSdk 24 (Android 7.0).
 
 **Upload key:** `/home/box/secrets/softflow-upload.jks`, alias `upload`, password in `/home/box/secrets/softflow-keystore.txt`. It is not in git. **Back up both files somewhere safe** (a password manager plus an offline copy). If you lose the upload key you can ask Google to reset it, but it takes time.
 
@@ -55,7 +55,7 @@ Needs Node 22+ (Capacitor 8 CLI) and **JDK 21** (Capacitor 8's Gradle plugin nee
 4. In Xcode pick **Any iOS Device (arm64)** → **Product → Archive** → Organizer → **Distribute App → App Store Connect → Upload**.
 5. Wait for processing (~15 min). TestFlight → add yourself as an internal tester and install via the TestFlight app.
 6. App Store tab: paste the copy from `listing.md`, upload the 6.9" and 6.5" screenshots, set **Health & Fitness**, Age Rating (`age-rating.md`), **App Privacy → Data Not Collected** (`privacy-answers.md`), add the reviewer note, pick the build → **Submit for Review**.
-Already set up: display name Softflow; only the notification permission (asked in-app, no usage string needed); `ITSAppUsesNonExemptEncryption = false` (no export-compliance prompt); `PrivacyInfo.xcprivacy` (UserDefaults CA92.1, no tracking, no data collected); icons for all sizes and a launch screen matching the intro's first frame.
+Already set up: display name Softflow; camera/photo usage strings for the optional profile photo; `ITSAppUsesNonExemptEncryption = false` (no export-compliance prompt); `PrivacyInfo.xcprivacy` (UserDefaults CA92.1, no tracking, no data collected); icons for all sizes and a launch screen matching the intro's first frame.
 
 ## 4. iOS without a Mac (cloud)
 **Option A: GitHub Actions** (`store/ci/ios.yml`). The push token here can't write workflow files, so first copy it to `.github/workflows/ios.yml` in the GitHub web editor (Add file → Create new file), commit, then run it from the Actions tab:
