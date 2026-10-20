@@ -1,0 +1,37 @@
+import { chromium, devices } from 'playwright-core'
+const U = process.argv[2] || 'http://localhost:4173'
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] })
+const d = { ...devices['iPhone 14 Pro'] }; delete d.defaultBrowserType
+const R = (k, v) => console.log(k, JSON.stringify(v)); const errs = []
+const ctx = await b.newContext({ ...d, viewport: { width: 390, height: 844 }, timezoneId: 'America/Los_Angeles', recordVideo: { dir: '/tmp/vid2', size: { width: 390, height: 844 } } })
+await ctx.grantPermissions(['notifications'], { origin: U })
+const p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()))
+await p.goto(U + '/'); await p.waitForSelector('[aria-label="Welcome to Softflow"]')
+await p.waitForSelector('[aria-label="Welcome to Softflow"]', { state: 'detached', timeout: 5000 }); await p.waitForTimeout(900)
+const dlg = p.getByRole('dialog', { name: 'Welcome to Softflow setup' }); R('onboarding after intro', await dlg.isVisible())
+await p.screenshot({ path: 'shots/onboard-1-welcome.png' })
+await p.getByRole('button', { name: 'Let’s begin' }).tap(); await p.waitForTimeout(900)
+await p.getByLabel('Your name').fill('Ama'); await p.waitForTimeout(200); await p.screenshot({ path: 'shots/onboard-2-name.png' })
+await p.getByRole('button', { name: 'Continue' }).tap(); await p.waitForTimeout(900)
+const dt = new Date(); dt.setDate(dt.getDate() - 9); const k = dt.toLocaleDateString('en-CA')
+await p.getByLabel('First day of your last period').fill(k); await p.getByRole('button', { name: 'Longer cycle length' }).tap(); await p.waitForTimeout(300)
+await p.screenshot({ path: 'shots/onboard-3-cycle.png' })
+await p.getByRole('button', { name: 'Continue' }).tap(); await p.waitForTimeout(900)
+await p.getByRole('button', { name: /Period coming reminder/ }).tap(); await p.waitForTimeout(300); await p.screenshot({ path: 'shots/onboard-4-reminders.png' })
+await p.getByRole('button', { name: 'Finish' }).tap(); await p.waitForTimeout(1600); await p.screenshot({ path: 'shots/onboard-5-done.png' })
+await p.getByRole('button', { name: 'Take me home' }).tap(); await p.waitForTimeout(2000)
+R('home after', [await dlg.count(), await p.evaluate(() => { const e = document.querySelector('[aria-label="Welcome to Softflow setup"]'); return e && [getComputedStyle(e).opacity, e.style.cssText.slice(0,120)] }), await p.getByText('So glad you’re here, Ama').isVisible()])
+R('saved', await p.evaluate(() => ({ prof: JSON.parse(localStorage.getItem('sf-profile')), cyc: JSON.parse(localStorage.getItem('sf-cycle')).periods, ob: localStorage.getItem('sf-onboarded'), pr: localStorage.getItem('sf-period-reminder') })))
+await p.screenshot({ path: 'shots/onboard-6-home.png' })
+await p.reload(); await p.waitForTimeout(800); R('not again', await dlg.count() === 0)
+const vp = await p.video().path(); await ctx.close(); (await import('fs')).copyFileSync(vp, 'shots/onboard-flow.webm')
+// skip
+const c2 = await b.newContext({ ...d, viewport: { width: 390, height: 844 } }); await c2.addInitScript(() => sessionStorage.setItem('sf-intro', '1')); const p2 = await c2.newPage(); p2.on('pageerror', e => errs.push(e.message))
+await p2.goto(U + '/'); await p2.waitForTimeout(800); await p2.getByRole('button', { name: 'Skip' }).tap(); await p2.waitForTimeout(900)
+R('skip', [await p2.getByRole('dialog', { name: 'Welcome to Softflow setup' }).count(), await p2.evaluate(() => localStorage.getItem('sf-onboarded'))])
+// tap targets
+const c3 = await b.newContext({ ...d, viewport: { width: 360, height: 640 } }); await c3.addInitScript(() => sessionStorage.setItem('sf-intro', '1')); const p3 = await c3.newPage()
+await p3.goto(U + '/'); await p3.waitForTimeout(800); await p3.getByRole('button', { name: 'Let’s begin' }).tap(); await p3.waitForTimeout(700); await p3.getByRole('button', { name: 'Continue' }).tap(); await p3.waitForTimeout(800)
+R('360 small tap targets', await p3.evaluate(() => [...document.querySelectorAll('[role=dialog] button, [role=dialog] input')].map(e => e.getBoundingClientRect()).filter(r => r.width && (r.height < 40 || r.width < 40)).length))
+await p3.screenshot({ path: 'shots/onboard-3-cycle-360.png', fullPage: false })
+R('errors', errs); await b.close()

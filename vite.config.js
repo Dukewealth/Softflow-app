@@ -1,0 +1,36 @@
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import { VitePWA } from 'vite-plugin-pwa'
+export default defineConfig({
+  plugins: [react(), VitePWA({
+    registerType: 'autoUpdate',
+    includeAssets: ['icon-192.png','icon-512.png','apple-touch-icon.png','maskable-512.png'],
+    manifest: {
+      id: '/', name: 'Softflow — Cycle & Wellness', short_name: 'Softflow',
+      description: 'Gentle menstrual, ovulation and reproductive wellness companion.',
+      display: 'standalone', orientation: 'portrait', start_url: '/', scope: '/',
+      theme_color: '#F5F3F8', background_color: '#F5F3F8',
+      categories: ['health', 'lifestyle'],
+      screenshots: ['pulse', 'rhythm', 'relief', 'haven', 'install'].map(n => ({ src: `screenshots/${n}.png`, sizes: '860x1864', type: 'image/png', form_factor: 'narrow', label: n })),
+      icons: [
+        { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+        { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
+        { src: 'maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+      ]
+    },
+    workbox: {
+      globPatterns: ['**/*.{js,css,html,svg,woff2}', '*.png', 'images/*.webp', 'books/*.webp'], globIgnores: ['**/splash-*.png', '**/screenshots/**'],
+      navigateFallback: null, skipWaiting: true, clientsClaim: true, cleanupOutdatedCaches: true,
+      runtimeCaching: [{ urlPattern: /\/books\/[\w-]+\.json$/, handler: 'CacheFirst', options: { cacheName: 'books', cacheableResponse: { statuses: [200] } } },
+        { urlPattern: ({ request }) => request.mode === 'navigate', handler: 'NetworkFirst',
+        options: { cacheName: 'pages', networkTimeoutSeconds: 3, precacheFallback: { fallbackURL: '/index.html' }, cacheableResponse: { statuses: [200] } } },
+        { urlPattern: /^https:\/\/(covers|archive)\.openlibrary\.org\/|^https:\/\/ia\d*\.us\.archive\.org\//, handler: 'CacheFirst',
+        options: { cacheName: 'covers', cacheableResponse: { statuses: [0, 200] }, expiration: { maxEntries: 20, maxAgeSeconds: 2592000 } } },
+        { urlPattern: /^https:\/\/images\.pexels\.com\//, handler: 'CacheFirst',
+        options: { cacheName: 'pexels', cacheableResponse: { statuses: [0, 200] }, expiration: { maxEntries: 60, maxAgeSeconds: 2592000 } } },
+        { urlPattern: /^https:\/\/images\.unsplash\.com\//, handler: 'CacheFirst',
+        options: { cacheName: 'unsplash', cacheableResponse: { statuses: [0, 200] }, expiration: { maxEntries: 120, maxAgeSeconds: 2592000 } } },
+        { urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\//, handler: 'StaleWhileRevalidate', options: { cacheName: 'fonts' } }]
+    }
+  })]
+})

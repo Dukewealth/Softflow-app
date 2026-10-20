@@ -1,0 +1,31 @@
+import { chromium, devices } from 'playwright-core'
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] })
+const d = { ...devices['iPhone 14 Pro'] }; delete d.defaultBrowserType
+const ctx = await b.newContext({ ...d, viewport: { width: 390, height: 844 } }); await ctx.addInitScript(() => { sessionStorage.setItem("sf-intro", "1"); localStorage.setItem("sf-onboarded", "1"); localStorage.setItem('sf-install-dismissed', '1') })
+const p = await ctx.newPage(); const errs = [], bad = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text())); p.on('response', r => r.status() >= 400 && bad.push(r.status() + ' ' + r.url()))
+await p.goto('http://localhost:4173/?tab=haven', { waitUntil: 'networkidle' }); await p.waitForTimeout(500)
+for (let y = 0; y < 16; y++) { await p.mouse.wheel(0, 500); await p.waitForTimeout(100) }
+const at = async (t, f) => { await p.getByText(t, { exact: true }).first().evaluate(e => e.scrollIntoView({ block: 'start' })); await p.evaluate(() => scrollBy(0, -60)); await p.waitForTimeout(1500); await p.screenshot({ path: 'shots/books-' + f }) }
+await at('Grow', '1-shelves.png')
+await p.getByRole('button', { name: /Burnout/ }).first().tap(); await p.waitForTimeout(250); await p.screenshot({ path: 'shots/books-2-transition.png' }); await p.waitForTimeout(800); await p.screenshot({ path: 'shots/books-3-sheet.png' })
+const dlg = p.getByRole('dialog'); await dlg.locator('.overflow-y-auto').evaluate(e => e.scrollTop = 9999); await p.waitForTimeout(300); await p.screenshot({ path: 'shots/books-4-sheet-lessons.png' })
+await p.getByRole('button', { name: 'Save to my list' }).tap(); await p.waitForTimeout(400); await p.screenshot({ path: 'shots/books-5-saved.png' })
+await p.getByRole('button', { name: 'Close' }).tap(); await p.waitForTimeout(800)
+await at('Free classics', '6-classics.png')
+await p.getByRole('button', { name: /^Cover of Meditations|Meditations/ }).first().tap(); await p.waitForTimeout(900); await p.screenshot({ path: 'shots/books-7-classic-sheet.png' })
+const epub = await p.getByRole('link', { name: /Download EPUB/ }).getAttribute('href')
+await p.getByRole('button', { name: /Read now/ }).tap(); await p.waitForTimeout(1500); await p.screenshot({ path: 'shots/books-8-reader-warm.png' })
+for (let i = 0; i < 3; i++) await p.getByRole('button', { name: 'Larger text' }).tap()
+await p.getByRole('button', { name: 'Soft' }).tap(); await p.waitForTimeout(300); await p.screenshot({ path: 'shots/books-9-reader-soft-large.png' })
+await p.getByRole('button', { name: 'Chapters' }).tap(); await p.waitForTimeout(500); await p.screenshot({ path: 'shots/books-10-chapters.png' })
+await p.getByRole('navigation', { name: 'Chapters' }).getByRole('button', { name: /Book IV/ }).tap(); await p.waitForTimeout(500)
+await p.locator('[role=dialog] .overflow-y-auto').evaluate(e => { e.scrollTop = e.scrollHeight * .4; e.dispatchEvent(new Event('scroll')) }); await p.waitForTimeout(600)
+await p.getByRole('button', { name: 'Close reader' }).tap(); await p.waitForTimeout(800)
+const prog = await p.evaluate(() => localStorage.getItem('sf-read'))
+await at('Free classics', '11-progress.png')
+// offline: reopen book
+await ctx.setOffline(true); await p.getByRole('button', { name: /Meditations/ }).first().tap(); await p.waitForTimeout(700); await p.getByRole('button', { name: /Continue reading/ }).tap(); await p.waitForTimeout(1500)
+const offTitle = await p.locator('[role=dialog] h2').textContent().catch(() => 'none'); await p.screenshot({ path: 'shots/books-12-offline-resume.png' }); await ctx.setOffline(false)
+const ep = await p.evaluate(async u => { const r = await fetch(u); return [r.status, r.headers.get('content-type'), (await r.arrayBuffer()).byteLength] }, epub)
+const list = await p.evaluate(() => localStorage.getItem('sf-booklist'))
+console.log({ prog, offTitle, epub, ep, list, errs, bad }); await b.close()

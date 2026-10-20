@@ -1,0 +1,60 @@
+import { useEffect, useLayoutEffect, useState, useCallback } from 'react'
+import { motion } from 'framer-motion'
+import Nav from './components/Nav'
+import { Blobs } from './components/ui'
+import { CycleProvider } from './cycle'
+import { CycleSheets } from './components/LogSheets'
+import InstallPage from './screens/InstallPage'
+import Privacy from './screens/Privacy'
+import Profile from './screens/Profile'
+import Intro from './components/Intro'
+import Onboarding, { needsOnboarding } from './components/Onboarding'
+import { Card } from './components/ui'
+import Pulse from './screens/Pulse'; import Rhythm from './screens/Rhythm'; import Relief from './screens/Relief'; import Haven from './screens/Haven'
+import { IMG, PHASES, PX, px } from './data'
+const S = { pulse: Pulse, rhythm: Rhythm, relief: Relief, haven: Haven, profile: Profile }
+const ORDER = ['pulse', 'rhythm', 'relief', 'haven', 'profile']
+// /profile is a deep link to the Profile tab
+const initialTab = () => { if (location.pathname.startsWith('/profile')) { history.replaceState(null, '', '/?tab=profile'); return 'profile' } const t = new URLSearchParams(location.search).get('tab'); return ORDER.includes(t) ? t : 'pulse' }
+// warm the image cache for the other tabs once the browser is idle
+const PRELOAD = [PX.cramps, PX.back, PX.tired, PX.bloat].map(i => px(i)).concat([ IMG.vinyl, IMG.examIntro, ...PHASES.map(p => p.img)])
+export default function App() {
+  useLayoutEffect(() => { document.getElementById('boot')?.remove() }, []) // hand off from the pre-React launch frame in the same commit as <Intro>
+  const [tab, setTabState] = useState(initialTab)
+  const [visited, setVisited] = useState(() => new Set([tab]))
+  const [path, setPath] = useState(location.pathname)
+  const [onboard, setOnboard] = useState(needsOnboarding)
+  const scrolls = useState(() => ({}))[0]
+  useEffect(() => { const h = () => { if (location.pathname.startsWith('/profile')) { history.replaceState(null, '', '/?tab=profile'); setPath('/'); setTab('profile'); return } setPath(location.pathname) }; addEventListener('popstate', h); return () => removeEventListener('popstate', h) }, [])
+  useEffect(() => {
+    const idle = window.requestIdleCallback || (cb => setTimeout(cb, 1200))
+    const id = idle(() => { PRELOAD.forEach(src => { const i = new Image(); i.decoding = 'async'; i.src = src }) })
+    return () => (window.cancelIdleCallback || clearTimeout)(id)
+  }, [])
+  const setTab = useCallback(t => {
+    if (location.pathname !== '/') { history.pushState({}, '', '/'); setPath('/') }
+    setTabState(prev => { if (prev === t) { window.scrollTo({ top: 0, behavior: 'smooth' }); return prev } scrolls[prev] = window.scrollY; requestAnimationFrame(() => window.scrollTo(0, scrolls[t] || 0)); return t })
+    setVisited(v => v.has(t) ? v : new Set(v).add(t))
+  }, [])
+  const onPrivacy = path.startsWith('/privacy'), lost = !['/', '/index.html'].includes(path) && !path.startsWith('/install') && !onPrivacy
+  const onInstall = path.startsWith('/install') || onPrivacy || lost
+  useEffect(() => { document.title = onPrivacy ? 'Privacy · Softflow' : tab === 'profile' ? 'Your profile · Softflow' : lost ? 'Page not found · Softflow' : 'Softflow' }, [path, tab])
+  return (<CycleProvider>
+    <div className="max-w-[430px] mx-auto min-h-dvh relative bg-[#F5F3F8] pb-24 pt-4 px-4 safe overflow-x-hidden">
+      <Blobs />
+      <div className="relative z-10">
+        {path.startsWith('/install') && <InstallPage />}
+        {onPrivacy && <Privacy />}
+        {lost && <Card className="p-6 mt-10 text-center"><p className="text-4xl">🌸</p><h1 className="text-[22px] font-extrabold text-plum mt-2">This page drifted away</h1><p className="text-sm text-muted mt-1">The link may be old. Everything you logged is safe.</p>
+          <button onClick={() => setTab('pulse')} className="mt-4 h-12 px-6 rounded-full bg-amethyst text-white font-bold text-sm shadow-md shadow-violet-300">Take me home</button></Card>}
+        {ORDER.map(k => { if (!visited.has(k)) return null; const Screen = S[k], on = k === tab && !onInstall
+          return <motion.main key={k} hidden={!on} aria-hidden={!on} initial={false} animate={{ opacity: on ? 1 : 0 }} transition={{ duration: .15 }}>
+            <Screen go={setTab} active={on} />
+          </motion.main> })}
+      </div>
+      <Nav tab={onInstall ? '' : tab} setTab={setTab} />
+      <CycleSheets />
+      {onboard && <Onboarding onDone={() => { setOnboard(false); scrollTo(0, 0) }} />}
+      <Intro />
+    </div></CycleProvider>)
+}

@@ -1,0 +1,36 @@
+import { chromium } from 'playwright-core'
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] })
+const errs = []
+const mk = async seed => { const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, timezoneId: 'America/Los_Angeles' })
+  await ctx.addInitScript(s => { localStorage.setItem('sf-install-dismissed', '1'); if (s && !sessionStorage.seeded) { localStorage.setItem('sf-cycle', s); sessionStorage.seeded = 1 } }, seed)
+  const p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text())); return p }
+// 1) fresh user: home + period sheet
+let p = await mk(null)
+await p.goto('http://localhost:4173/', { waitUntil: 'networkidle' }); await p.waitForTimeout(1200)
+await p.screenshot({ path: 'shots/home-390.png' })
+await p.getByRole('button', { name: 'Log period' }).first().click(); await p.waitForTimeout(700)
+await p.getByRole('button', { name: /Light/ }).click(); await p.getByRole('button', { name: 'Cramps', exact: true }).click(); await p.getByRole('button', { name: 'Tired', exact: true }).click(); await p.waitForTimeout(400)
+await p.screenshot({ path: 'shots/sheet-log-period.png' })
+await p.getByRole('button', { name: 'Save period' }).click(); await p.waitForTimeout(500); await p.screenshot({ path: 'shots/log-period-toast.png' })
+console.log('after period:', await p.evaluate(() => localStorage.getItem('sf-cycle')).then(s => s.slice(0, 160)), await p.locator('header + * , main').first().isVisible())
+console.log('home pill:', await p.locator('text=/Day \\d+ ·/').first().textContent())
+await p.context().close()
+// 2) returning user with history: ovulation sheet + cycle logs
+const seed = JSON.stringify({ periods: [['2026-08-13', '2026-08-17', 'Medium'], ['2026-09-10', '2026-09-15', 'Heavy'], ['2026-10-08', '2026-10-12', 'Light']].map(([start, end, flow], i) => ({ id: 'p' + i, start, end, flow, symptoms: i === 2 ? ['Cramps'] : [], note: '' })), ovulations: [], signs: {} })
+p = await mk(seed)
+await p.goto('http://localhost:4173/?tab=rhythm', { waitUntil: 'networkidle' }); await p.waitForTimeout(1200)
+await p.getByRole('button', { name: 'Log ovulation' }).first().click(); await p.waitForTimeout(700)
+for (const n of [/Egg-white mucus/, /Temp rise/, /Surge detected/]) await p.getByRole('dialog').getByRole('button', { name: n }).click()
+await p.getByLabel('Temperature in °C').fill('36.8'); await p.waitForTimeout(300)
+await p.screenshot({ path: 'shots/sheet-log-ovulation.png' })
+await p.getByRole('button', { name: /Save ovulation/ }).click(); await p.waitForTimeout(600)
+console.log('ov saved signs:', await p.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem('sf-cycle')).signs)))
+await p.screenshot({ path: 'shots/rhythm-390.png' })
+for (let y = 0; y < 7000; y += 500) { await p.evaluate(y => scrollTo(0, y), y); await p.waitForTimeout(100) }
+await p.getByRole('button', { name: /Your logs/ }).click(); await p.waitForTimeout(700)
+await p.addStyleTag({ content: 'nav{display:none!important}' })
+await p.locator('[data-shot="logs"]').scrollIntoViewIfNeeded(); await p.evaluate(() => scrollBy(0, 150)); await p.waitForTimeout(500)
+await p.screenshot({ path: 'shots/rhythm-logs.png' })
+console.log('petals text:', await p.locator('text=petals collected').locator('..').textContent())
+await p.context().close()
+console.log('errors', errs); await b.close()

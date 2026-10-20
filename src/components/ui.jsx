@@ -1,0 +1,98 @@
+import { motion, AnimatePresence } from 'framer-motion'
+import { useEffect, useRef, useState, useId } from 'react'
+// unique, url()-safe ids for inline SVG defs (screens stay mounted, so fixed ids would collide)
+export const useSvgId = p => p + useId().replace(/[^a-zA-Z0-9_-]/g, '')
+export const stagger = { hidden: {}, show: { transition: { staggerChildren: .07 } } }
+export const rise = { hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 260, damping: 26 } } }
+export const press = { whileTap: { scale: .97 }, whileHover: { y: -2 } }
+export const Card = ({ className = '', children, ...p }) => (
+  <motion.div variants={rise} {...p} className={`glass rounded-3xl ${className}`}>{children}</motion.div>)
+export const Avatars = ({ list, n = 4 }) => (
+  <div className="flex -space-x-2">{list.slice(0, n).map((s, i) => <img decoding="async" loading="lazy" key={i} src={s} alt="" className="w-7 h-7 rounded-full object-cover ring-2 ring-white" />)}</div>)
+export const SectionTitle = ({ children, action, onAction }) => <SectionHeader title={children} action={action} onAction={onAction} />
+export const Chip = ({ active, onClick, children, group = 'a', ...p }) => (
+  <motion.button whileTap={{ scale: .94 }} onClick={onClick} {...p}
+    className={`relative shrink-0 h-11 px-5 rounded-full text-[13px] font-semibold transition-colors ${active ? 'text-white' : 'glass text-muted'}`}>
+    {active && <motion.span layoutId={`chipActive-${group}`} className="absolute inset-0 rounded-full bg-amethyst" />}<span className="relative">{children}</span></motion.button>)
+export const Arrow = ({ className = '' }) => (
+  <span className={`w-10 h-10 rounded-full grid place-items-center ${className}`}><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></span>)
+export const Photo = ({ src, alt = '', className = '' }) => {
+  return <motion.img src={src} alt={alt} loading="lazy" initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .6 }} className={`object-cover ${className}`} />
+}
+// custom visuals
+export const CycleRing = ({ day = 14, size = 56, total = 28 }) => {
+  const r = size / 2 - 5, C = 2 * Math.PI * r
+  const segs = [[0, 5, '#F4A6C0'], [5, 12, '#C4B5FD'], [12, 16, '#86D8A8'], [16, 28, '#F7CF8A']]
+  return <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90">
+    {segs.map(([a, b, c]) => <circle key={a} cx={size / 2} cy={size / 2} r={r} fill="none" stroke={c} strokeWidth="6" strokeDasharray={`${C * (b - a) / total - 2} ${C}`} strokeDashoffset={-C * a / total} strokeLinecap="round" />)}
+    <motion.circle cx={size / 2 + r * Math.cos(2 * Math.PI * (day - .5) / total)} cy={size / 2 + r * Math.sin(2 * Math.PI * (day - .5) / total)} r="5" fill="#fff" stroke="#8B5CF6" strokeWidth="2.5" initial={{ scale: 0 }} animate={{ scale: 1 }} />
+  </svg>
+}
+export const DropFill = ({ level = .6, color = '#60C38A' }) => { const id = useSvgId('drop'); return (
+  <svg width="34" height="42" viewBox="0 0 34 42"><defs><clipPath id={id}><path d="M17 2C10 12 3 19 3 27a14 14 0 0 0 28 0C31 19 24 12 17 2Z" /></clipPath></defs>
+    <path d="M17 2C10 12 3 19 3 27a14 14 0 0 0 28 0C31 19 24 12 17 2Z" fill="#fff" opacity=".7" />
+    <g clipPath={`url(#${id})`}><motion.rect x="0" width="34" height="42" fill={color} initial={{ y: 42 }} animate={{ y: 42 - 40 * level }} transition={{ duration: 1.2, ease: 'easeOut' }} /></g></svg>) }
+export const Spark = ({ pts = [3, 4, 3, 5, 6, 8, 7], color = '#C2416B' }) => {
+  const max = Math.max(...pts), d = pts.map((p, i) => `${i ? 'L' : 'M'}${i * (60 / (pts.length - 1))},${26 - (p / max) * 22}`).join(' ')
+  return <svg width="60" height="28"><motion.path d={d} fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1 }} /></svg>
+}
+
+export const Clock = ({ children }) => <span className="inline-flex items-center gap-1.5 text-[11px] text-muted font-medium whitespace-nowrap shrink-0"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.8" stroke="currentColor" strokeWidth="1.4"/><path d="M7 4v3l2 1.3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/></svg>{children}</span>
+export const ArrowBtn = ({ solid, onClick, className = '' }) => <motion.button whileTap={{ scale: .88 }} onClick={onClick} aria-label="Open" className={`w-11 h-11 rounded-full grid place-items-center shrink-0 ${solid ? 'bg-amethyst text-white shadow-md shadow-violet-300' : 'bg-white/60 border border-white/80 text-plum backdrop-blur'} ${className}`}><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></motion.button>
+export function WeekStrip({ active, onPick }) {
+  const t = new Date(); const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(t); d.setDate(t.getDate() - 3 + i); return d })
+  const sel = active ?? 3
+  return <motion.div variants={rise} className="flex justify-between gap-1.5 mt-4">{days.map((d, i) => { const on = i === sel
+    return <motion.button key={i} whileTap={{ scale: .92 }} onClick={() => onPick?.(i)} className={`relative flex-1 h-[52px] rounded-2xl flex flex-col items-center justify-center ${on ? 'text-white' : 'glass text-plum'}`}>
+      {on && <motion.span layoutId="weekSel" className="absolute inset-0 rounded-2xl bg-amethyst shadow-md shadow-violet-300" />}
+      <span className={`relative text-[10px] ${on ? 'text-white' : 'text-muted'}`}>{d.toLocaleDateString('en', { weekday: 'short' })}</span>
+      <span className="relative text-[15px] font-bold">{d.getDate()}</span></motion.button> })}</motion.div>
+}
+export const Blobs = () => <div aria-hidden className="pointer-events-none fixed inset-0 max-w-[430px] mx-auto overflow-hidden -z-0">
+  {[['#D9C9FF','-8%','-6%',260],['#FFD3E4','55%','18%',240],['#C9F0DA','-10%','52%',260],['#E4D8FF','60%','72%',280]].map(([c,x,y,s],i)=>
+  <motion.div key={i} className="absolute rounded-full blur-3xl opacity-70" style={{ background: c, left: x, top: y, width: s, height: s }} />)}</div>
+
+/* ── Shared design system (tokens taken from Home) ──────────────────────────
+   surface: .glass (white/68, white edge, soft violet shadow) · radii: card 3xl(24) / photo card 28 / hero 32 / pill full
+   type: h1 28/800 · section 20/800 · card title 16/800 · body 12–13 muted · meta 10–11
+   tints: lav #E4D8FF · pink #F5CFF0 · sage #D7F2E1 · sand #FDF1DC  */
+export const TINT = { lav: '#E4D8FF', pink: '#F5CFF0', sage: '#D7F2E1', sand: '#FDF1DC' }
+export const SectionHeader = ({ title, sub, action, onAction, right }) => (
+  <motion.div variants={rise} className="mt-8 mb-3">
+    <div className="flex items-center justify-between gap-3"><h2 className="text-[20px] font-extrabold tracking-tight text-plum">{title}</h2>
+      {right}{action && <button onClick={onAction} className="text-xs font-semibold text-muted min-h-[44px] px-1">{action}</button>}</div>
+    {sub && <p className="text-[13px] text-muted -mt-0.5">{sub}</p>}
+  </motion.div>)
+export const Tag = ({ children, className = '' }) => <span className={`text-[10px] font-bold bg-white/85 text-plum px-2.5 py-1 rounded-full whitespace-nowrap ${className}`}>{children}</span>
+export const PhotoCard = ({ img, alt = '', tint = TINT.lav, tag, badge, title, meta, children, className = '', w = 'w-[min(78vw,300px)]', ...p }) => (
+  <motion.div {...p} className={`relative snap-start shrink-0 ${w} rounded-[28px] overflow-hidden shadow-sm border border-white/60 flex flex-col ${className}`} style={{ background: tint }}>
+    <div className="relative h-[140px] shrink-0"><img decoding="async" loading="lazy" src={img} alt={alt} className="absolute inset-0 w-full h-full object-cover object-[50%_25%]" />
+      {tag && <Tag className="absolute left-3 top-3">{tag}</Tag>}{badge && <span className="absolute right-3 top-3">{badge}</span>}</div>
+    <div className="p-4 flex flex-col flex-1 min-h-0">
+      <div className="flex items-center justify-between gap-2"><h3 className="font-extrabold text-plum text-[16px] leading-tight">{title}</h3>{meta && <Clock>{meta}</Clock>}</div>
+      {children}
+    </div>
+  </motion.div>)
+export const PrimaryButton = ({ children, className = '', ...p }) => <motion.button whileTap={{ scale: .97 }} {...p} className={`h-12 px-5 rounded-full bg-amethyst text-white font-bold text-sm shadow-md shadow-violet-300 disabled:opacity-40 ${className}`}>{children}</motion.button>
+export const ArrowButton = ArrowBtn
+export const StatTile = ({ tint = TINT.lav, visual, value, label, className = '', ...p }) => (
+  <Card {...press} {...p} className={`p-3 flex flex-col ${className}`} style={{ background: tint + 'B3' }}>
+    {visual}<p className="mt-auto text-[15px] font-extrabold text-plum leading-none">{value}</p><p className="text-[10px] text-muted mt-1 leading-tight">{label}</p></Card>)
+export const OptionPill = ({ on, tone, children, className = '', ...p }) => (
+  <motion.button whileTap={{ scale: .96 }} {...p} className={`min-h-[44px] px-3.5 rounded-2xl text-xs font-semibold text-left flex items-center gap-2 transition-colors ${tone === 'right' ? 'bg-[#D7F2E1] text-plum' : tone === 'wrong' ? 'bg-[#F5CFF0] text-plum' : on ? 'bg-amethyst text-white' : 'bg-lav text-plum'} ${className}`}>{children}</motion.button>)
+export function Disclosure({ title, sub, icon, open, setOpen, children, className = '' }) {
+  return <Card className={`overflow-hidden ${className}`}>
+    <button onClick={() => setOpen(!open)} aria-expanded={open} className="w-full min-h-[56px] p-3.5 flex items-center gap-3 text-left">
+      {icon}<span className="flex-1"><span className="block font-bold text-plum text-sm">{title}</span>{sub && <span className="block text-[11px] text-muted">{sub}</span>}</span>
+      <motion.span animate={{ rotate: open ? 180 : 0 }} className="w-9 h-9 rounded-full bg-white/70 grid place-items-center text-muted"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="m6 9 6 6 6-6"/></svg></motion.span></button>
+    <AnimatePresence initial={false}>{open && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">{children}</motion.div>}</AnimatePresence>
+  </Card>
+}
+export const IconMark = ({ tint = TINT.lav, children }) => <span className="w-12 h-12 rounded-2xl grid place-items-center shrink-0" style={{ background: tint }}>{children}</span>
+/* mount children only when near the viewport (keeps first tab visit fast) */
+export function LazyMount({ minH = 400, children }) {
+  const ref = useRef(null); const [on, setOn] = useState(false)
+  useEffect(() => { if (on) return; const el = ref.current; if (!el) return
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { setOn(true); io.disconnect() } }, { rootMargin: '300px 0px' }); io.observe(el); return () => io.disconnect() }, [on])
+  return <div ref={ref} style={on ? undefined : { minHeight: minH }}>{on && children}</div>
+}

@@ -1,0 +1,99 @@
+import { useEffect, useRef, useState } from 'react'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { ShieldCheck, BellRing, Droplet, CalendarHeart } from 'lucide-react'
+import { Card, IconMark, PrimaryButton, Blobs, TINT } from './ui'
+import { LogoMark } from './Intro'
+import { Stepper, Toggle, askNotify } from '../screens/Profile'
+import { useCycle, keyOf, parseKey, addDays, fmt } from '../cycle'
+import { px, PX } from '../data'
+
+// first run only: no logs yet and never onboarded
+export const needsOnboarding = () => { try { if (location.pathname !== '/' || localStorage.getItem('sf-onboarded')) return false
+  const c = JSON.parse(localStorage.getItem('sf-cycle') || '{}'); return !(c.periods || []).length } catch { return false } }
+const PHOTOS = [[PX.obHello, 'Woman smiling warmly in golden sunlight', '50% 72%'], [PX.obName, 'Smiling woman holding a notebook at home', '50% 35%'], [PX.obCycle, 'Smiling woman writing in her journal at home', '50% 45%'], [PX.obRemind, 'Smiling woman looking at her phone in a café', '50% 30%']]
+const STEPS = 4
+
+export default function Onboarding({ onDone }) {
+  const { profile, setProfile, savePeriod } = useCycle(); const reduce = useReducedMotion()
+  const [i, setI] = useState(0); const [leaving, setLeaving] = useState(false); const [dir, setDir] = useState(1)
+  const [f, setF] = useState({ name: profile.name, last: '', unsure: false, cycleLen: profile.cycleLen, periodLen: profile.periodLen, examReminder: false, periodReminder: false })
+  const today = keyOf(), min = keyOf(addDays(new Date(), -90))
+  const box = useRef(null), busy = useRef(false)
+  // one step per tap, even on a fast double tap, and always start the new step at the top of the sheet
+  const go = n => { if (busy.current || n < 0 || n > STEPS) return; busy.current = true; setTimeout(() => { busy.current = false }, 450)
+    document.activeElement?.blur?.(); setDir(n > i ? 1 : -1); setI(n); box.current?.scrollTo({ top: 0 }) }
+  // follow the visible viewport so the on-screen keyboard never covers the input or the Continue button
+  const [vh, setVh] = useState(null)
+  useEffect(() => { const vv = window.visualViewport; if (!vv) return; const h = () => setVh(vv.height < innerHeight - 80 ? vv.height : null); vv.addEventListener('resize', h); return () => vv.removeEventListener('resize', h) }, [])
+  const [typing, setTyping] = useState(false)
+  const kb = vh !== null || (typing && innerHeight < 720)
+  const [dateErr, setDateErr] = useState('')
+  const pickDate = val => { if (!val) { setDateErr(''); return setF(x => ({ ...x, last: '' })) }
+    if (val > today) return setDateErr('That date is in the future. Pick today or earlier.')
+    if (val < min) return setDateErr('Pick a date in the last 3 months, or tap Not sure.')
+    setDateErr(''); setF(x => ({ ...x, last: val, unsure: false })) }
+  const finish = (save = true) => { if (leaving) return
+    if (save) { const name = f.name.trim().replace(/\s+/g, ' ').slice(0, 24) || profile.name
+      setProfile({ name, cycleLen: f.cycleLen, periodLen: f.periodLen, examReminder: f.examReminder, periodReminder: f.periodReminder })
+      if (f.last && !f.unsure) { const end = addDays(parseKey(f.last), f.periodLen - 1), today = new Date(); savePeriod({ start: f.last, end: keyOf(end > today ? today : end), flow: 'Medium', symptoms: [], note: '' }) } }
+    try { localStorage.setItem('sf-onboarded', '1') } catch {}; setLeaving(true); setTimeout(onDone, reduce ? 200 : 460) }
+  const toggle = async k => { const next = !f[k]; setF(x => ({ ...x, [k]: next })); if (next) await askNotify() }
+  const v = { enter: d => reduce ? { opacity: 0 } : { opacity: 0, x: d * 48, filter: 'blur(6px)' }, show: { opacity: 1, x: 0, filter: 'blur(0px)' }, exit: d => reduce ? { opacity: 0 } : { opacity: 0, x: d * -48, filter: 'blur(6px)' } }
+  const name = f.name.trim() || profile.name
+  const body = [
+    <><p className="text-xs font-semibold text-amethyst">Welcome to Softflow</p><h1 className="text-[28px] font-extrabold text-plum tracking-tight leading-tight mt-1">Hi {name}, we’re so glad you’re here</h1>
+      <p className="text-sm text-muted mt-2 leading-relaxed">A gentle companion for your cycle, your body and your heart. Four tiny questions and your space is ready.</p></>,
+    <><h1 className="text-[28px] font-extrabold text-plum tracking-tight leading-tight">What should we call you?</h1><p className="text-sm text-muted mt-1">We’ll use it to greet you. Only you will see it.</p>
+      <label className="block mt-4"><span className="sr-only">Your name</span><input value={f.name} maxLength={24} autoComplete="given-name" onChange={e => setF(x => ({ ...x, name: e.target.value }))} enterKeyHint="next" onFocus={() => setTyping(true)} onBlur={() => setTimeout(() => setTyping(false), 350)} onKeyDown={e => e.key === 'Enter' && go(2)}
+        className="w-full h-14 px-5 rounded-2xl bg-white/90 border border-white text-plum font-extrabold text-[18px] outline-none focus:ring-2 focus:ring-amethyst shadow-sm" placeholder="Your name" /></label></>,
+    <><h1 className="text-[26px] font-extrabold text-plum tracking-tight leading-tight">When did your last period start?</h1><p className="text-sm text-muted mt-1">A rough date is perfect. You can change it any time in Cycle.</p>
+      <div className="mt-3 flex gap-2"><label className="flex-1"><span className="sr-only">First day of your last period</span>
+        <input type="date" value={f.last} min={min} max={today} aria-invalid={!!dateErr} onChange={e => pickDate(e.target.value)} className="w-full h-14 px-4 rounded-2xl bg-white/90 border border-white text-plum font-bold text-[15px] outline-none focus:ring-2 focus:ring-amethyst shadow-sm" /></label>
+        <motion.button whileTap={{ scale: .96 }} onClick={() => { setDateErr(''); setF(x => ({ ...x, unsure: !x.unsure, last: '' })) }} aria-pressed={f.unsure} className={`h-14 px-4 rounded-2xl text-xs font-bold ${f.unsure ? 'bg-amethyst text-white' : 'bg-lav text-plum'}`}>Not sure</motion.button></div>
+      {dateErr && <p role="alert" className="text-[12px] font-semibold text-[#B0305A] mt-1.5 px-1">{dateErr}</p>}
+      {f.last && !dateErr && <p className="text-[12px] text-muted mt-1.5 px-1">Started {fmt(parseKey(f.last), { weekday: 'long', month: 'long', day: 'numeric' })}</p>}
+      <div className="flex flex-col gap-2 mt-3">
+        <Card className="p-3 flex items-center gap-3"><IconMark tint={TINT.lav}><CalendarHeart size={22} className="text-amethyst" /></IconMark><div className="flex-1 min-w-0"><p className="font-bold text-plum text-sm">Cycle length</p><p className="text-[11px] text-muted">Usually 21–35</p></div>
+          <Stepper label="cycle length" unit="days" value={f.cycleLen} min={21} max={45} onChange={n => setF(x => ({ ...x, cycleLen: n }))} /></Card>
+        <Card className="p-3 flex items-center gap-3"><IconMark tint={TINT.pink}><Droplet size={22} className="text-[#C2416B]" /></IconMark><div className="flex-1 min-w-0"><p className="font-bold text-plum text-sm">Period length</p><p className="text-[11px] text-muted">Usually 3–7</p></div>
+          <Stepper label="period length" unit="days" value={f.periodLen} min={2} max={10} onChange={n => setF(x => ({ ...x, periodLen: n }))} /></Card></div></>,
+    <><h1 className="text-[26px] font-extrabold text-plum tracking-tight leading-tight">Gentle nudges, private by design</h1><p className="text-sm text-muted mt-1">Choose what helps. You can change these in Profile.</p>
+      <div className="flex flex-col gap-2 mt-3">
+        <Card className="p-3 flex items-center gap-3"><IconMark tint={TINT.pink}><Droplet size={22} className="text-[#C2416B]" /></IconMark><div className="flex-1 min-w-0"><p className="font-bold text-plum text-sm">Period coming</p><p className="text-[11px] text-muted">About 2 days before</p></div><Toggle label="Period coming reminder" on={f.periodReminder} onClick={() => toggle('periodReminder')} /></Card>
+        <Card className="p-3 flex items-center gap-3"><IconMark tint={TINT.sand}><BellRing size={22} className="text-amethyst" /></IconMark><div className="flex-1 min-w-0"><p className="font-bold text-plum text-sm">Breast check</p><p className="text-[11px] text-muted">3–5 days after your period</p></div><Toggle label="Breast check reminder" on={f.examReminder} onClick={() => toggle('examReminder')} /></Card>
+        <Card className="p-3 flex items-center gap-3" style={{ background: TINT.sage + 'B3' }}><IconMark tint="#FFFFFF"><ShieldCheck size={22} className="text-[#15803D]" /></IconMark><p className="flex-1 text-[12px] text-plum leading-snug"><b>Your data stays on your phone.</b> No account, no tracking, nothing sent anywhere.</p></Card></div>
+      <p className="text-[11px] text-muted mt-2 px-1">Reminders work while Softflow is open or installed on your home screen.</p></>,
+  ]
+  const done = i === STEPS
+  return <motion.div role="dialog" aria-label="Welcome to Softflow setup" ref={box} className="fixed inset-x-0 top-0 z-[150] bg-base overflow-y-auto overscroll-contain" initial={false} style={{ height: vh ?? '100dvh', pointerEvents: leaving ? 'none' : 'auto' }}
+    animate={leaving ? (reduce ? { opacity: 0 } : { opacity: 0, scale: 1.03, filter: 'blur(8px)' }) : { opacity: 1 }} transition={{ duration: reduce ? .2 : .45, ease: [.4, 0, .2, 1] }}>
+    <Blobs />
+    <div className="relative max-w-[430px] mx-auto min-h-full px-4 flex flex-col" style={{ paddingTop: 'calc(1rem + env(safe-area-inset-top))' }}>
+      <div className="flex items-center gap-3 h-11">
+        {!done && <div className="flex-1 flex gap-1.5" role="progressbar" aria-label="Setup progress" aria-valuemin={1} aria-valuemax={STEPS} aria-valuenow={i + 1}>
+          {Array.from({ length: STEPS }).map((_, n) => <span key={n} className="flex-1 h-1.5 rounded-full bg-lav overflow-hidden"><motion.span className="block h-full bg-amethyst rounded-full" initial={false} animate={{ width: n <= i ? '100%' : '0%' }} transition={{ type: 'spring', stiffness: 200, damping: 30 }} /></span>)}</div>}
+        {!done && <button onClick={() => finish(i > 0)} className="min-h-[44px] px-3 text-xs font-bold text-muted">Skip</button>}
+      </div>
+      {!done && !kb && <motion.div layoutId="ob-photo" className="relative mt-3 h-[clamp(120px,30svh,260px)] shrink-0 rounded-[28px] overflow-hidden shadow-sm border border-white/60" style={{ background: TINT.lav }}>
+        <AnimatePresence initial={false}><motion.img key={i} src={px(PHOTOS[i][0], 700)} alt={PHOTOS[i][1]} decoding="async" fetchpriority={i === 0 ? 'high' : undefined} style={{ objectPosition: PHOTOS[i][2] }}
+          initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: .5 }} className="absolute inset-0 w-full h-full object-cover" /></AnimatePresence>
+        <span className="absolute left-3 top-3 px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-bold text-plum">{i + 1} of {STEPS}</span>
+      </motion.div>}
+      <div className={`relative flex-1 ${kb ? 'mt-2' : 'mt-5'}`}>
+        <AnimatePresence mode="wait" custom={dir} initial={false}>
+          <motion.div key={i} custom={dir} variants={v} initial="enter" animate="show" exit="exit" transition={{ type: 'spring', stiffness: 260, damping: 30 }}>
+            {done ? <div className="flex flex-col items-center text-center pt-[8svh]">
+              <motion.div layoutId="ob-photo" className="glass rounded-[36px] p-4 shadow-lg shadow-violet-200"><LogoMark size={88} draw={!reduce} /></motion.div>
+              <h1 className="text-[28px] font-extrabold text-plum tracking-tight leading-tight mt-6">You’re all set, {name} 💜</h1>
+              <p className="text-sm text-muted mt-2 max-w-[300px] leading-relaxed">{f.last ? `We’ve noted your period from ${fmt(parseKey(f.last))}. Your predictions grow kinder and smarter with every log.` : 'Log your period when it comes and your predictions will grow with you.'}</p>
+            </div> : body[i]}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+      <div className="sticky bottom-0 -mx-4 px-4 pt-3 mt-4 flex gap-2 bg-gradient-to-t from-base via-base to-base/0" style={{ paddingBottom: kb ? 12 : 'calc(1rem + env(safe-area-inset-bottom))' }}>
+        {i > 0 && !done && <motion.button whileTap={{ scale: .96 }} onClick={() => go(i - 1)} className="h-14 px-6 rounded-full bg-white/80 border border-white text-plum font-bold text-sm">Back</motion.button>}
+        <PrimaryButton className="flex-1 !h-14 text-[15px]" onClick={() => done ? finish(true) : go(i + 1)}>{done ? 'Take me home' : i === 0 ? 'Let’s begin' : i === STEPS - 1 ? 'Finish' : 'Continue'}</PrimaryButton>
+      </div>
+    </div>
+  </motion.div>
+}

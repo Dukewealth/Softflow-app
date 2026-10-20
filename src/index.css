@@ -1,0 +1,15 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+html,body{background:#F5F3F8;font-family:"Plus Jakarta Sans","Jakarta Fallback",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;color:#2A2438}
+.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{scrollbar-width:none}
+.safe{padding-top:max(1rem,env(safe-area-inset-top));padding-bottom:calc(7.5rem + env(safe-area-inset-bottom))}
+@layer components{
+.glass{background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 1px 2px rgba(42,36,56,.04),0 10px 30px -12px rgba(110,80,180,.18)}
+.glass-dark{background:rgba(42,36,56,.28);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.35)}
+.stripes{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.55) 0 4px,transparent 4px 9px)}
+}
+
+nav.glass{-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+
+@font-face{font-family:"Jakarta Fallback";src:local("Arial"),local("Helvetica"),local("Liberation Sans");size-adjust:104%;ascent-override:96%;descent-override:24%;line-gap-override:0%}
+@font-face{font-family:"Fraunces Fallback";src:local("Georgia"),local("Times New Roman"),local("Liberation Serif");size-adjust:102%;ascent-override:95%;descent-override:25%;line-gap-override:0%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

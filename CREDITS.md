@@ -1,0 +1,57 @@
+# Softflow image credits & licenses
+
+## Care symptom photos (Pexels License: free to use, no attribution required; credited anyway). Hotlinked from images.pexels.com with `auto=compress`.
+| Use | Photo | Photographer | Source |
+|---|---|---|---|
+| Cramps | Woman suffering from a stomach pain | Sora Shimazaki | https://www.pexels.com/photo/woman-suffering-from-a-stomach-pain-5938354/ |
+| Lower back | A woman having a back pain | Kindel Media | https://www.pexels.com/photo/a-woman-having-a-back-pain-7298685/ |
+| Fatigue | A tired woman sitting on a couch | RDNE Stock project | https://www.pexels.com/photo/a-tired-woman-sitting-on-a-couch-5591897/ |
+| Bloating | Woman suffering from a stomach pain (sitting on bed) | Andrea Piacquadio | https://www.pexels.com/photo/woman-suffering-from-a-stomach-pain-3807733/ |
+| Onboarding: welcome | Smiling woman in warm sunlight | Wagner Santos | https://www.pexels.com/photo/smiling-woman-with-black-hair-7186993/ |
+| Onboarding: name | Smiling woman holding a notebook | Artem Podrez | https://www.pexels.com/photo/smiling-woman-holding-a-notebook-6779625/ |
+| Onboarding: cycle | A happy woman writing on a notebook | Arina Krasnikova | https://www.pexels.com/photo/a-happy-woman-writing-on-a-notebook-7005388/ |
+| Onboarding: reminders | Smiling young woman using smartphone in café | Ketut Subiyanto | https://www.pexels.com/photo/smiling-young-asian-woman-sitting-in-cafe-with-chin-on-hand-and-using-smartphone-4350179/ |
+| Period lesson: what's normal | Woman journaling in a cozy chair at home | Letícia Alvares | https://www.pexels.com/photo/33359322/ |
+| Period lesson: products | A pad with menstruation | Kaboompics | https://www.pexels.com/photo/7691887/ |
+| Period lesson: hygiene | Smiling woman with a towel on her head | Anna Tarazevich | https://www.pexels.com/photo/6560306/ |
+| Period lesson: food & iron | Cooked food in a ceramic bowl | Alesia Kozik | https://www.pexels.com/photo/6120503/ |
+| Period lesson: movement | Smiling female runner | Blue Bird | https://www.pexels.com/photo/7242885/ |
+| Period lesson: sex | Cheerful couple hugging on bed | Andrea Piacquadio | https://www.pexels.com/photo/3756450/ |
+| Period lesson: PMS vs PMDD | Woman supporting her friend on a couch | Liza Summer | https://www.pexels.com/photo/6382615/ |
+| Period lesson: get checked | A woman talking to a doctor | Cedric Fauntleroy | https://www.pexels.com/photo/4266944/ |
+| Haven: breathe | Woman relaxing outdoors | José Cango | https://www.pexels.com/photo/18208989/ |
+| Haven: plan with your energy | A woman smiling using a laptop | Kaboompics | https://www.pexels.com/photo/5908493/ |
+| Haven: habits | A woman using a laptop | Kaboompics | https://www.pexels.com/photo/5237975/ |
+
+License: https://www.pexels.com/license/
+
+## Breast self-exam step visuals (self-hosted in /public/images, cropped and converted to WebP)
+| File | Step | Original | Author | License |
+|---|---|---|---|---|
+| bse-mirror.webp | Mirror check | https://commons.wikimedia.org/wiki/File:Breast_self-exam_illustration_(series_of_6)_(2).jpg | National Cancer Institute (unknown illustrator) | Public domain (US Government work) |
+| bse-arms.webp | Arms raised | https://commons.wikimedia.org/wiki/File:Breast_self-exam_illustration_(series_of_6)_(1).jpg | National Cancer Institute (unknown illustrator) | Public domain |
+| bse-lying.webp | Lying down (panel 6 crop) | https://commons.wikimedia.org/wiki/File:Breast_self-exam_NCI_visuals_online.jpg | National Cancer Institute | Public domain |
+| bse-pattern.webp | Circles / wedges / lines | https://commons.wikimedia.org/wiki/File:Blausen_0144_BreastSelfExam_3Methods.png | Blausen Medical Communications, Inc. ("Medical gallery of Blausen Medical 2014", WikiJournal of Medicine 1(2), doi:10.15347/wjm/2014.010) | CC BY 3.0, attribution required (given in Profile → About) |
+| bse-underarm.webp | Underarm & nipple | https://commons.wikimedia.org/wiki/File:Breast_self-exam_illustration_(series_of_6)_(5).jpg | National Cancer Institute (unknown illustrator) | Public domain |
+
+## Cycle diagram
+`public/images/cycle-diagram.webp`, from https://commons.wikimedia.org/wiki/File:MenstrualCycle2_en.svg by Isometrik, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Rasterised to WebP; otherwise unchanged.
+
+## Free classics (Haven → Free classics)
+All four are public domain in the USA. The reader text (`public/books/*.json`) is extracted from these editions, and the EPUBs in `public/books/` are served unchanged from our own domain.
+| Book | Edition / source | License |
+|---|---|---|
+| Meditations, Marcus Aurelius, tr. George Long (1862) | Standard Ebooks, https://standardebooks.org/ebooks/marcus-aurelius/meditations/george-long | US public domain; Standard Ebooks edition and cover CC0 1.0 |
+| Self-Reliance, Ralph Waldo Emerson (1841), from *Essays* | Standard Ebooks, https://standardebooks.org/ebooks/ralph-waldo-emerson/essays | US public domain; CC0 1.0 |
+| The Prophet, Kahlil Gibran (1923) | Standard Ebooks, https://standardebooks.org/ebooks/kahlil-gibran/the-prophet | US public domain (published 1923); CC0 1.0 |
+| As a Man Thinketh, James Allen (1903) | Project Gutenberg eBook #4507, https://www.gutenberg.org/ebooks/4507 | US public domain; EPUB distributed under the Project Gutenberg License (included in the file). The in-app cover is typographic and original to Softflow. |
+
+## Book covers (Haven → Grow)
+Book covers come from the Open Library Covers API (https://openlibrary.org/dev/docs/api/covers) and are hotlinked from covers.openlibrary.org. Tapping a book opens an in-app summary. The summaries, key lessons and "try this" ideas are original Softflow writing, with no quoted text. The optional "Get the book" link goes to Open Library. The covers belong to their publishers and are shown only to identify each book.
+
+## Medical sources (Care → Your period, explained)
+NHS (nhs.uk: periods, heavy periods, period pain, PMS, PMDD, endometriosis, PCOS, TSS, iron-deficiency anaemia, vaginal health), ACOG (acog.org FAQs), WHO (anaemia, menstrual health), Mayo Clinic, and the FDA (tampons and pads). Every lesson links to its sources in-app.
+
+## Everything else
+Lifestyle photos of smiling women: Unsplash (https://unsplash.com/license), hotlinked from images.unsplash.com. IDs are in `src/data.js` (`ID`).
+App icons and iOS splash screens (regenerated Oct 2026 in the #6633D1 / #E9E3F7 / #F5F3F8 palette), OG image and illustrations drawn in code: original to Softflow.
