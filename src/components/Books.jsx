@@ -5,6 +5,13 @@ import { ArrowUpRight, Bookmark, BookmarkCheck, BookOpen, Download, Leaf, Check 
 import { Sheet } from './LogSheets'
 import { SectionHeader, PrimaryButton, Tag, Clock, TINT } from './ui'
 import { BOOKS, CLASSICS } from './BookData'
+import { isNative } from '../native'
+async function saveEpubNative(b) {
+  const [{ Filesystem, Directory }, { Share }] = await Promise.all([import('@capacitor/filesystem'), import('@capacitor/share')])
+  const buf = new Uint8Array(await (await fetch(b.epub)).arrayBuffer()); let bin = ''; for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000))
+  const r = await Filesystem.writeFile({ path: b.epub.split('/').pop(), data: btoa(bin), directory: Directory.Cache })
+  try { await Share.share({ title: b.t, files: [r.uri], dialogTitle: `Save ${b.t}` }) } catch {}
+}
 
 const Reader = lazy(() => import('./Reader'))
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }
@@ -45,7 +52,7 @@ function ClassicSheet({ b, onClose, onRead }) {
     <div className="flex gap-4 items-end"><div className="w-[110px] h-[165px] shrink-0 shadow-lg shadow-violet-200 rounded-2xl"><Cover b={b} layout={`cover-${b.id}`} /></div>
       <div className="pb-1 flex flex-col gap-2 items-start"><Tag>Free classic</Tag><Clock>about {b.mins >= 60 ? `${Math.round(b.mins / 60)} h` : `${b.mins} min`}</Clock></div></div>
     <p className="text-[14px] text-plum leading-relaxed mt-4">{b.why}. A public-domain classic you can read right here, even offline once opened.</p>
-    <a href={b.epub} download className="mt-4 glass rounded-2xl min-h-[52px] px-4 flex items-center gap-3 text-plum"><Download size={18} className="text-amethyst" /><span className="flex-1"><span className="block text-sm font-bold">Download EPUB</span><span className="block text-[11px] text-muted">{b.epubLabel}</span></span></a>
+    <a href={b.epub} download onClick={async e => { if (!isNative) return; e.preventDefault(); await saveEpubNative(b) }} className="mt-4 glass rounded-2xl min-h-[52px] px-4 flex items-center gap-3 text-plum"><Download size={18} className="text-amethyst" /><span className="flex-1"><span className="block text-sm font-bold">Download EPUB</span><span className="block text-[11px] text-muted">{b.epubLabel}</span></span></a>
     <p className="text-[11px] text-muted mt-3 leading-relaxed">{b.license} Source: <a href={b.srcUrl} target="_blank" rel="noopener" className="font-bold text-amethyst underline">{b.src}</a>.</p>
   </Sheet>
 }

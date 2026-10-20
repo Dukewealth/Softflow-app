@@ -9,7 +9,8 @@ export function platform() {
   if (inApp) return 'inapp'
   return /android/i.test(ua) ? 'android' : 'desktop'
 }
-export const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true
+import { isNative } from './native'
+export const isStandalone = () => isNative || matchMedia('(display-mode: standalone)').matches || navigator.standalone === true
 export function useInstall() {
   const [evt, setEvt] = useState(() => window.__bip), [installed, setInstalled] = useState(isStandalone)
   useEffect(() => { const h = () => { setEvt(window.__bip); if (!window.__bip && localStorage.getItem('sf-installed') === '1') setInstalled(true) }

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Pencil, Check, Minus, Plus, CalendarHeart, Droplet, BellRing, BellPlus, HeartHandshake, ShieldCheck, Stethoscope, Image as ImageIcon, ArrowUpRight } from 'lucide-react'
+import { Pencil, Check, Minus, Plus, CalendarHeart, Droplet, BellRing, BellPlus, HeartHandshake, ShieldCheck, Stethoscope, Image as ImageIcon, ArrowUpRight, LifeBuoy } from 'lucide-react'
 import { Card, SectionHeader, StatTile, IconMark, TINT, stagger, rise } from '../components/ui'
 import { BackupData, RestoreData } from '../components/Backup'
 import { DeleteData } from '../components/DeleteData'
@@ -9,6 +9,7 @@ import { IMG } from '../data'
 import pkg from '../../package.json'
 
 import { InstallRow } from '../components/InstallKit'
+import { isNative, askNotifyNative, shareNative } from '../native'
 export const nav = to => { history.pushState({ sfIn: 1 }, '', to); dispatchEvent(new PopStateEvent('popstate')); scrollTo(0, 0) }
 const Row = ({ icon, tint, title, sub, right }) => <Card className="p-3.5 flex items-center gap-3"><IconMark tint={tint}>{icon}</IconMark>
   <div className="flex-1 min-w-0"><p className="font-bold text-plum text-sm">{title}</p>{sub && <p className="text-[12px] text-muted leading-snug">{sub}</p>}</div>{right}</Card>
@@ -21,7 +22,7 @@ export function Stepper({ value, min, max, onChange, unit, label }) {
     <p className="w-12 text-center leading-none" aria-live="polite"><span className="block text-[17px] font-extrabold text-plum">{value}</span><span className="text-[10px] text-muted">{unit}</span></p>
     <motion.button whileTap={{ scale: .9 }} className={b} disabled={value >= max} onClick={() => onChange(value + 1)} aria-label={`Longer ${label}`}><Plus size={16} /></motion.button></div>
 }
-export async function askNotify() { if (!('Notification' in window)) return false; let p = Notification.permission
+export async function askNotify() { if (isNative) { try { return await askNotifyNative() } catch { return false } } if (!('Notification' in window)) return false; let p = Notification.permission
   if (p === 'default') { try { p = await Notification.requestPermission() } catch {} } return p === 'granted' }
 
 export default function Profile({ go }) {
@@ -77,7 +78,9 @@ export default function Profile({ go }) {
         right={<Toggle label="Breast check reminder" on={profile.examReminder} onClick={() => toggle('examReminder', 'We’ll gently remind you 3–5 days after your period')} />} />
       <Row tint={TINT.pink} icon={<Droplet size={22} className="text-[#C2416B]" />} title="Period coming" sub={profile.periodReminder ? 'On · about 2 days before' : 'A heads-up about 2 days before'}
         right={<Toggle label="Period coming reminder" on={profile.periodReminder} onClick={() => toggle('periodReminder', 'We’ll let you know about 2 days before')} />} />
-      <p className="text-[12px] text-muted px-1 leading-relaxed">Honest note: reminders work while Softflow is open or installed on your home screen. Without a server, your phone can’t wake the app on its own.</p>
+      <Row tint={TINT.lav} icon={<CalendarHeart size={22} className="text-amethyst" />} title="Fertile window" sub={profile.ovulationReminder ? 'On · the day it may begin' : 'A note when your fertile window may begin'}
+        right={<Toggle label="Fertile window reminder" on={profile.ovulationReminder} onClick={() => toggle('ovulationReminder', 'We’ll let you know when your fertile window may begin')} />} />
+      <p className="text-[12px] text-muted px-1 leading-relaxed">{isNative ? 'Reminders are scheduled on this phone, even when Softflow is closed. Nothing is sent to a server.' : 'Honest note: on the web, reminders work while Softflow is open or installed on your home screen. The Softflow app can remind you even when it’s closed.'}</p>
     </div>
 
     <SectionHeader title="Your data" sub="Back it up, bring it back, or start fresh." />
@@ -85,11 +88,13 @@ export default function Profile({ go }) {
 
     <SectionHeader title="Privacy" />
     <LinkRow to="/privacy" tint={TINT.sage} icon={<ShieldCheck size={22} className="text-[#15803D]" />} title="Your data stays on your phone" sub="No accounts, no tracking. Read the full privacy note." />
+    <LinkRow to="/support" tint={TINT.lav} icon={<LifeBuoy size={22} className="text-amethyst" />} title="Help & support" sub="Quick answers, backups, reminders, and the terms of use" />
 
     <SectionHeader title="About Softflow" />
     <div className="flex flex-col gap-2.5">
-      <InstallRow />
-      <LinkRow to="/install" tint={TINT.lav} icon={<img src="/icon-192.png" alt="" width="40" height="40" className="w-10 h-10 rounded-xl" />} title="Share Softflow with her" sub="Install on your home screen, or share the QR and steps for iPhone and Android" />
+      {!isNative && <InstallRow />}
+      {isNative ? <motion.button variants={rise} whileTap={{ scale: .98 }} onClick={() => shareNative({ title: 'Softflow', text: 'A gentle cycle & wellness companion. Come join me 💜', url: 'https://softflow-olive.vercel.app' })} className="block w-full text-left"><Row tint={TINT.lav} icon={<img src="/icon-192.png" alt="" width="40" height="40" className="w-10 h-10 rounded-xl" />} title="Share Softflow with her" sub="Send it to the women you love" right={<span className="w-11 h-11 rounded-full bg-amethyst text-white grid place-items-center shadow-md shadow-violet-300 shrink-0"><ArrowUpRight size={16} /></span>} /></motion.button>
+        : <LinkRow to="/install" tint={TINT.lav} icon={<img src="/icon-192.png" alt="" width="40" height="40" className="w-10 h-10 rounded-xl" />} title="Share Softflow with her" sub="Install on your home screen, or share the QR and steps for iPhone and Android" />}
       <Row tint={TINT.sand} icon={<Stethoscope size={22} className="text-amethyst" />} title="Not medical advice" sub="Softflow is gentle education, not a diagnosis or contraception. Talk with your healthcare provider about your health." />
       <Card className="p-4"><div className="flex gap-3"><IconMark tint={TINT.pink}><ImageIcon size={22} className="text-amethyst" /></IconMark>
         <div className="flex-1 min-w-0"><p className="font-bold text-plum text-sm">Photo & illustration credits</p>

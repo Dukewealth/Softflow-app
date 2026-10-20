@@ -1,3 +1,4 @@
+import { isNative, saveFileNative } from '../native'
 import { useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Download, Upload, CloudOff } from 'lucide-react'
@@ -42,7 +43,8 @@ export function BackupData() {
     const b = makeBackup(), name = `softflow-backup-${keyOf()}.json`
     const file = new File([JSON.stringify(b, null, 2)], name, { type: 'application/json' })
     let shared = false
-    try { if (navigator.canShare?.({ files: [file] }) && matchMedia('(pointer:coarse)').matches) { await navigator.share({ files: [file], title: 'Softflow backup' }); shared = true } } catch (e) { if (e?.name === 'AbortError') return }
+    if (isNative) { try { await saveFileNative(name, JSON.stringify(b, null, 2)); shared = true } catch (e) { if (/cancel/i.test(e?.message || '')) return } }
+    if (!shared) try { if (navigator.canShare?.({ files: [file] }) && matchMedia('(pointer:coarse)').matches) { await navigator.share({ files: [file], title: 'Softflow backup' }); shared = true } } catch (e) { if (e?.name === 'AbortError') return }
     if (!shared) { const u = URL.createObjectURL(file), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000) }
     localStorage.setItem('sf-backup-at', b.exportedAt); setMsg(`Saved ${name}. Keep it somewhere safe, love.`)
   }

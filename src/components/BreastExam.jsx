@@ -1,3 +1,5 @@
+import { askNotify } from '../screens/Profile'
+import { isNative } from '../native'
 import { useCycle } from '../cycle'
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -32,9 +34,8 @@ export default function BreastExam() {
     const next = !rem; setRem(next)
     if (!next) return setMsg('Reminder turned off')
     let note = 'We’ll gently remind you 3–5 days after your period'
-    if ('Notification' in window) { let p = Notification.permission
-      if (p === 'default') { try { p = await Notification.requestPermission() } catch {} }
-      if (p === 'granted') new Notification('Softflow', { body: 'Your monthly self-exam reminder is on. You’re taking such good care of you.', icon: '/icon-192.png' }); else note += ' (in-app)' }
+    const ok = await askNotify(); if (!ok) note += ' (in-app)'
+    else if (!isNative && 'Notification' in window) { try { new Notification('Softflow', { body: 'Your monthly self-exam reminder is on. You’re taking such good care of you.', icon: '/icon-192.png' }) } catch {} }
     setMsg(note)
   }
   const status = complete ? 'Done this month 💜' : done.length ? `${done.length} of ${STEPS.length} steps done` : 'Not started this month'

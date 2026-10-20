@@ -1,0 +1,28 @@
+# Alternative to the GitHub workflow. In Codemagic: Team → Integrations → App Store Connect,
+# add an API key named "softflow_asc" (Key ID, Issuer ID, .p8). Then start "ios-release".
+workflows:
+  ios-release:
+    name: Softflow iOS → TestFlight
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: softflow_asc
+    environment:
+      node: 22
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: app.softflow.cycle
+    scripts:
+      - npm ci
+      - npm run build
+      - npx cap sync ios
+      - xcode-project use-profiles --project ios/App/App.xcodeproj
+      - name: Set build number
+        script: cd ios/App && agvtool new-version -all $BUILD_NUMBER
+      - xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

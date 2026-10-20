@@ -1,0 +1,15 @@
+{
+  "appId": "app.softflow.cycle",
+  "appName": "Softflow",
+  "webDir": "dist",
+  "backgroundColor": "#F5F3F8",
+  "android": { "backgroundColor": "#F5F3F8", "allowMixedContent": false },
+  "ios": { "backgroundColor": "#F5F3F8", "contentInset": "never", "scheme": "Softflow" },
+  "plugins": {
+    "SplashScreen": { "launchAutoHide": false, "backgroundColor": "#F5F3F8", "showSpinner": false, "androidScaleType": "CENTER_CROP", "splashFullScreen": false, "splashImmersive": false, "launchFadeOutDuration": 0 },
+    "StatusBar": { "style": "LIGHT", "backgroundColor": "#F5F3F8", "overlaysWebView": true },
+    "Keyboard": { "resize": "native", "resizeOnFullScreen": true },
+    "LocalNotifications": { "smallIcon": "ic_stat_softflow", "iconColor": "#6633D1" },
+    "SystemBars": { "insetsHandling": "css", "style": "LIGHT" }
+  }
+}

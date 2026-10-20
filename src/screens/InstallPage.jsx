@@ -1,3 +1,4 @@
+import { shareNative } from '../native'
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import QRCode from 'qrcode'
@@ -18,7 +19,7 @@ export default function InstallPage() {
     return () => { removeEventListener('beforeinstallprompt', h); removeEventListener('appinstalled', i) }
   }, [])
   const copy = async () => { try { await navigator.clipboard.writeText(URL_) } catch { const t = document.createElement('textarea'); t.value = URL_; document.body.append(t); t.select(); document.execCommand('copy'); t.remove() } setCopied(true); setTimeout(() => setCopied(false), 1800) }
-  const share = () => navigator.share ? navigator.share({ title: 'Softflow', text: 'A gentle cycle & wellness companion — come join me 💜', url: URL_ }).catch(() => {}) : copy()
+  const share = async () => { if (!(await shareNative({ title: 'Softflow', text: 'A gentle cycle & wellness companion. Come join me 💜', url: URL_ }))) copy() }
   const back = () => { history.pushState({}, '', '/'); dispatchEvent(new PopStateEvent('popstate')) }
   return <motion.div variants={stagger} initial="hidden" animate="show">
     <motion.header variants={rise} className="flex items-center gap-3">

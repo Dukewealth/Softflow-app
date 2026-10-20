@@ -1,3 +1,4 @@
+import { isNative, scheduleNative } from './native'
 import { createContext, useContext, useEffect, useMemo, useState, useCallback } from 'react'
 // ── local-date helpers (never UTC) ──
 export const keyOf = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
@@ -16,7 +17,7 @@ const load = () => { try { const s = JSON.parse(localStorage.getItem('sf-cycle')
   let signs = {}; try { signs = JSON.parse(localStorage.getItem('sf-ov-logs')) || {} } catch {} // migrate the old sign logger
   return { periods: [], ovulations: [], signs } }
 const loadProfile = () => { let p = {}; try { p = JSON.parse(localStorage.getItem('sf-profile')) || {} } catch {}
-  return { name: (p.name || 'Cheensum').slice(0, 24), cycleLen: +p.cycleLen || 28, periodLen: +p.periodLen || 5, examReminder: localStorage.getItem('sf-reminder') === '1', periodReminder: localStorage.getItem('sf-period-reminder') === '1' } }
+  return { name: (p.name || 'Cheensum').slice(0, 24), cycleLen: +p.cycleLen || 28, periodLen: +p.periodLen || 5, examReminder: localStorage.getItem('sf-reminder') === '1', periodReminder: localStorage.getItem('sf-period-reminder') === '1', ovulationReminder: localStorage.getItem('sf-ov-reminder') === '1' } }
 export const useName = () => useContext(Ctx).profile.name
 const uid = () => Math.random().toString(36).slice(2, 9)
 
@@ -76,11 +77,13 @@ export function CycleProvider({ children }) {
   const remove = useCallback((kind, id) => setData(d => ({ ...d, [kind]: d[kind].filter(x => x.id !== id) })), [])
   const toggleSign = useCallback((k, day = keyOf()) => setData(d => { const t = d.signs[day] || []; return { ...d, signs: { ...d.signs, [day]: t.includes(k) ? t.filter(x => x !== k) : [...t, k] } } }), [])
   const [profile, setProfileRaw] = useState(loadProfile)
-  useEffect(() => { localStorage.setItem('sf-profile', JSON.stringify({ name: profile.name, cycleLen: profile.cycleLen, periodLen: profile.periodLen })); localStorage.setItem('sf-reminder', profile.examReminder ? '1' : '0'); localStorage.setItem('sf-period-reminder', profile.periodReminder ? '1' : '0') }, [profile])
+  useEffect(() => { localStorage.setItem('sf-profile', JSON.stringify({ name: profile.name, cycleLen: profile.cycleLen, periodLen: profile.periodLen })); localStorage.setItem('sf-reminder', profile.examReminder ? '1' : '0'); localStorage.setItem('sf-period-reminder', profile.periodReminder ? '1' : '0'); localStorage.setItem('sf-ov-reminder', profile.ovulationReminder ? '1' : '0') }, [profile])
+  // in the native app, reminders are real scheduled local notifications
   const setProfile = useCallback(patch => setProfileRaw(p => ({ ...p, ...patch })), [])
   const c = useMemo(() => computeCycle(data, new Date(), profile), [data, profile.cycleLen, profile.periodLen])
+  useEffect(() => { if (isNative) scheduleNative({ profile, c }) }, [profile.periodReminder, profile.ovulationReminder, profile.examReminder, keyOf(c.nextPeriod), keyOf(c.ovDate), c.sample])
   // period-coming reminder: a local notification while the app is open or installed (no server)
-  useEffect(() => { if (!profile.periodReminder || c.sample || c.toPeriod > 2) return
+  useEffect(() => { if (isNative || !profile.periodReminder || c.sample || c.toPeriod > 2) return
     const k = keyOf(c.nextPeriod); if (localStorage.getItem('sf-period-notified') === k) return
     if ('Notification' in window && Notification.permission === 'granted') { try { new Notification('Softflow', { body: `Your period may start in about ${c.toPeriod} day${c.toPeriod > 1 ? 's' : ''}. Pack something soft for you, love.`, icon: '/icon-192.png' }) } catch {} }
     localStorage.setItem('sf-period-notified', k) }, [profile.periodReminder, c])

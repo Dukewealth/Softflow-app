@@ -3,3 +3,4 @@ export const WORD = { vw: 4187.0, vh: 1260, w: 142.36, h: 42.84, paths: ["M337 1
 export const BLOBS = [['#E9E3F7', '-12%', '-8%', 340], ['#E2F5EA', '55%', '58%', 320], ['#FBE4EE', '60%', '-6%', 260]]
 export const CARD = { lineHeight: 0, padding: 16, borderRadius: 36, background: 'rgba(255,255,255,.68)', border: '1px solid rgba(255,255,255,.6)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,.8), 0 10px 15px -3px #DDD6FE, 0 4px 6px -4px #DDD6FE' }
 export const HERO = { position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -62%)', display: 'flex', flexDirection: 'column', alignItems: 'center' }
+export const SUPPORT_EMAIL = '' // set to the support inbox before store submission

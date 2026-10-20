@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sf_base">#F5F3F8</color>
+    <color name="colorPrimary">#6633D1</color>
+    <color name="colorPrimaryDark">#2A2438</color>
+    <color name="colorAccent">#6633D1</color>
+</resources>

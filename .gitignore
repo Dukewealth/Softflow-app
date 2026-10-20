@@ -5,3 +5,25 @@ shots/
 *.log
 .env*
 dev-dist
+
+# Native build outputs & secrets
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+keystore.properties
+*signing.properties
+secrets/
+*.apk
+*.aab
+*.ipa
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/capacitor-cordova-android-plugins/build/
+ios/App/build/
+ios/DerivedData/
+store/screenshots/raw/

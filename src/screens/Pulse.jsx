@@ -7,6 +7,7 @@ import { IMG, RITUALS, FILTERS } from '../data'
 import { useCycle, useName } from '../cycle'
 import { LogActions } from '../components/LogSheets'
 import { InstallCard } from '../components/InstallKit'
+import { isNative } from '../native'
 import { BackupNudge } from '../components/Backup'
 import { useSvgId, Card, Avatars, SectionTitle, SectionHeader, StatTile, PhotoCard, TINT as T, WeekStrip, Clock, ArrowBtn, stagger, rise, press, CycleRing, DropFill, Spark } from '../components/ui'
 
@@ -51,7 +52,7 @@ export default function Pulse({ go, active = true }) {
     </motion.div>
 
     <LogActions className="mt-3" />
-    <InstallCard />
+    {!isNative && <InstallCard />}
     <BackupNudge onGo={() => { history.pushState({ sfIn: 1 }, '', '/profile'); dispatchEvent(new PopStateEvent('popstate')); setTimeout(() => document.getElementById('backup')?.scrollIntoView({ block: 'start' }), 350) }} />
 
     <SectionHeader title="Today for you" />
