@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Pencil, Check, Minus, Plus, CalendarHeart, Droplet, BellRing, BellPlus, HeartHandshake, ShieldCheck, Stethoscope, Image as ImageIcon, ArrowUpRight, LifeBuoy, DatabaseBackup } from 'lucide-react'
+import { Pencil, Check, Minus, Plus, CalendarHeart, Droplet, BellRing, BellPlus, HeartHandshake, ShieldCheck, Stethoscope, Image as ImageIcon, ArrowUpRight, LifeBuoy, DatabaseBackup, MessageCircleQuestion } from 'lucide-react'
 import { Card, SectionHeader, StatTile, IconMark, Disclosure, TINT, stagger, rise } from '../components/ui'
 import { BackupData, RestoreData } from '../components/Backup'
 import { DeleteData } from '../components/DeleteData'
@@ -94,7 +94,8 @@ export default function Profile({ go }) {
     <SectionHeader title="Privacy & about" />
     <div className="flex flex-col gap-2.5">
     <LinkRow to="/privacy" tint={TINT.sage} icon={<ShieldCheck size={22} className="text-[#15803D]" />} title="Your data stays on your phone" sub="No accounts, no tracking. Read the full privacy note." />
-    <LinkRow to="/support" tint={TINT.lav} icon={<LifeBuoy size={22} className="text-amethyst" />} title="Help & support" sub="Quick answers, backups, reminders, and the terms of use" />
+    <LinkRow to="/help" tint={TINT.lav} icon={<MessageCircleQuestion size={22} className="text-amethyst" />} title="Help & FAQ" sub="Answers about logging, predictions, reminders and backups" />
+    <LinkRow to="/support" tint={TINT.sand} icon={<LifeBuoy size={22} className="text-amethyst" />} title="Support & terms" sub="How to reach us, and the terms of use" />
       {!isNative && <InstallRow />}
       {isNative ? <motion.button variants={rise} whileTap={{ scale: .98 }} onClick={() => shareNative({ title: 'Softflow', text: 'A gentle cycle & wellness companion. Come join me 💜', url: 'https://softflow-olive.vercel.app' })} className="block w-full text-left"><Row tint={TINT.lav} icon={<img src="/icon-192.png" alt="" width="40" height="40" className="w-10 h-10 rounded-xl" />} title="Share Softflow with her" sub="Send it to the women you love" right={<span className="w-11 h-11 rounded-full bg-amethyst text-white grid place-items-center shadow-md shadow-violet-300 shrink-0"><ArrowUpRight size={16} /></span>} /></motion.button>
         : <LinkRow to="/install" tint={TINT.lav} icon={<img src="/icon-192.png" alt="" width="40" height="40" className="w-10 h-10 rounded-xl" />} title="Share Softflow with her" sub="Install on your home screen, or share the QR and steps for iPhone and Android" />}

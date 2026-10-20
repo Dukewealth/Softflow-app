@@ -1,4 +1,29 @@
 # Softflow
-Mobile-first cycle & wellness PWA (React, Tailwind, framer-motion, lucide-react, vite-plugin-pwa).
-npm install && npm run dev   |   npm run build && npm run preview
-Deep-link a tab with ?tab=pulse|rhythm|relief|haven. `node shoot.mjs` regenerates screenshots (needs preview on :4173).
+
+A gentle, private cycle and wellness companion: period and ovulation tracking, relief guides, period education, a guided breast self-check and a calm "Haven". Built as a mobile-first PWA (React, Vite, Tailwind, framer-motion) and wrapped for Android and iOS with Capacitor. No account, no server: data stays on the device.
+
+- Live: https://softflow-olive.vercel.app
+- Android download: https://softflow-download.vercel.app
+- Version: 1.0.2
+
+## Quick start
+```bash
+npm install
+npm run dev                         # http://localhost:5173
+npm run build && npm run preview    # production build on http://localhost:4173
+```
+
+## Documentation
+| Doc | For |
+|---|---|
+| [docs/USER_GUIDE.md](docs/USER_GUIDE.md) | Users: getting started, installing, every screen, privacy, backups, FAQ |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Stack, folders, components per screen, data model and `sf-` keys, PWA, Capacitor plugins |
+| [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Setup, scripts, running locally, checks |
+| [docs/RELEASE.md](docs/RELEASE.md) | Version bump, Vercel deploy, GitHub push, Android build and signing, download site, iOS via Codemagic / GitHub Actions |
+| [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | Tokens, components and image rules from Home |
+| [docs/CONTENT.md](docs/CONTENT.md) | Where the education, relief, Haven and book content lives and how to edit it |
+| [SECURITY.md](SECURITY.md) | Security headers, input validation, Android/iOS hardening, reporting |
+| [CREDITS.md](CREDITS.md) | Photo, illustration and book credits |
+| [store/README_STORES.md](store/README_STORES.md) | App Store and Google Play submission checklist |
+
+PDF exports live outside the repo in `/workspace/softflow-docs/`.

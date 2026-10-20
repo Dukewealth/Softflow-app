@@ -7,7 +7,7 @@ import { CycleProvider } from './cycle'
 import { CycleSheets } from './components/LogSheets'
 import InstallPage from './screens/InstallPage'
 import Privacy from './screens/Privacy'
-import { Support, Terms } from './screens/Legal'
+import { Support, Terms, Help } from './screens/Legal'
 import Profile from './screens/Profile'
 import Intro from './components/Intro'
 import Onboarding, { needsOnboarding } from './components/Onboarding'
@@ -38,19 +38,21 @@ export default function App() {
     setTabState(prev => { if (prev === t) { window.scrollTo({ top: 0, behavior: 'smooth' }); return prev } scrolls[prev] = window.scrollY; requestAnimationFrame(() => window.scrollTo(0, scrolls[t] || 0)); return t })
     setVisited(v => v.has(t) ? v : new Set(v).add(t))
   }, [])
-  const onPrivacy = path.startsWith('/privacy'), onSupport = path.startsWith('/support'), onTerms = path.startsWith('/terms'), onDoc = onPrivacy || onSupport || onTerms, lost = !['/', '/index.html'].includes(path) && !path.startsWith('/install') && !onDoc
+  const onPrivacy = path.startsWith('/privacy'), onSupport = path.startsWith('/support'), onTerms = path.startsWith('/terms'), onHelp = path.startsWith('/help'), onDoc = onPrivacy || onSupport || onTerms || onHelp, lost = !['/', '/index.html'].includes(path) && !path.startsWith('/install') && !onDoc
   const onInstall = path.startsWith('/install') || onDoc || lost
-  useEffect(() => { document.title = onPrivacy ? 'Privacy · Softflow' : onSupport ? 'Help & support · Softflow' : onTerms ? 'Terms of use · Softflow' : tab === 'profile' ? 'Your profile · Softflow' : lost ? 'Page not found · Softflow' : 'Softflow' }, [path, tab])
+  useEffect(() => { document.title = onPrivacy ? 'Privacy · Softflow' : onSupport ? 'Help & support · Softflow' : onTerms ? 'Terms of use · Softflow' : onHelp ? 'Help & FAQ · Softflow' : tab === 'profile' ? 'Your profile · Softflow' : lost ? 'Page not found · Softflow' : 'Softflow' }, [path, tab])
   return (<CycleProvider>
     <div className="max-w-[430px] mx-auto min-h-dvh relative bg-[#F5F3F8] pb-24 pt-4 px-4 safe overflow-x-hidden">
       <Blobs />
       <div className="relative z-10">
+        {onInstall && <main>
         {path.startsWith('/install') && <InstallPage />}
         {onPrivacy && <Privacy />}
         {onSupport && <Support />}
         {onTerms && <Terms />}
+        {onHelp && <Help />}
         {lost && <Card className="p-6 mt-10 text-center"><p className="text-4xl">🌸</p><h1 className="text-[22px] font-extrabold text-plum mt-2">This page drifted away</h1><p className="text-sm text-muted mt-1">The link may be old. Everything you logged is safe.</p>
-          <button onClick={() => setTab('pulse')} className="mt-4 h-12 px-6 rounded-full bg-amethyst text-white font-bold text-sm shadow-md shadow-violet-300">Take me home</button></Card>}
+          <button onClick={() => setTab('pulse')} className="mt-4 h-12 px-6 rounded-full bg-amethyst text-white font-bold text-sm shadow-md shadow-violet-300">Take me home</button></Card>}</main>}
         {ORDER.map(k => { if (!visited.has(k)) return null; const Screen = S[k], on = k === tab && !onInstall
           return <motion.main key={k} hidden={!on} aria-hidden={!on} initial={false} animate={{ opacity: on ? 1 : 0 }} transition={{ duration: .15 }}>
             <Screen go={setTab} active={on} />

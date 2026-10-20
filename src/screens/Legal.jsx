@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion'
-import { LifeBuoy, Bell, DatabaseBackup, Smartphone, Download, Mail, Scale, Stethoscope, HeartHandshake, ShieldCheck, FileText, RefreshCw, ArrowUpRight } from 'lucide-react'
-import { Card, SectionHeader, IconMark, TINT, stagger, rise } from '../components/ui'
+import { useState } from 'react'
+import { HELP } from '../helpFaq'
+import { LifeBuoy, Bell, DatabaseBackup, Smartphone, Download, Mail, Scale, Stethoscope, HeartHandshake, ShieldCheck, FileText, RefreshCw, ArrowUpRight, MessageCircleQuestion } from 'lucide-react'
+import { Card, SectionHeader, IconMark, Disclosure, TINT, stagger, rise } from '../components/ui'
 import { SUPPORT_EMAIL } from '../components/brand'
 const go = to => { history.pushState({ sfIn: 1 }, '', to); dispatchEvent(new PopStateEvent('popstate')); scrollTo(0, 0) }
 const back = () => history.state?.sfIn ? history.back() : go('/')
@@ -25,6 +27,7 @@ const FAQ = [
 ]
 export function Support() {
   return <Page title="Help & support" sub="Quick answers, and how to reach us." items={FAQ}>
+    <div className="flex flex-col gap-2.5 mt-2.5"><DocLink to="/help" I={MessageCircleQuestion} t={TINT.sage} h="All questions & answers" sub="Getting started, predictions, reminders and your data" /></div>
     <SectionHeader title="Still stuck?" />
     <div className="flex flex-col gap-2.5">
       {SUPPORT_EMAIL ? <motion.a variants={rise} whileTap={{ scale: .98 }} href={`mailto:${SUPPORT_EMAIL}?subject=Softflow%20help`} className="block">
@@ -51,6 +54,22 @@ export function Terms() {
     <div className="flex flex-col gap-2.5">
       <DocLink to="/privacy" I={ShieldCheck} t={TINT.sage} h="Privacy & your data" sub="What stays on your phone, and why" />
       <DocLink to="/support" I={LifeBuoy} t={TINT.lav} h="Help & support" sub="Quick answers, and how to reach us" />
+    </div>
+  </Page>
+}
+
+const TINTS = [TINT.lav, TINT.pink, TINT.sage, TINT.sand]
+const Q = ({ q, a, t }) => { const [open, setOpen] = useState(false)
+  return <Disclosure title={q} icon={<IconMark tint={t}><MessageCircleQuestion size={22} className="text-amethyst" /></IconMark>} open={open} setOpen={setOpen}>
+    <p className="text-[13px] text-muted leading-relaxed px-4 pb-4">{a}</p></Disclosure> }
+export function Help() {
+  return <Page title="Help & FAQ" sub="Gentle answers to the questions we hear most." items={[]}>
+    {HELP.map((g, gi) => <section key={g.g}><SectionHeader title={g.g} />
+      <div className="flex flex-col gap-2.5">{g.qs.map(([q, a]) => <Q key={q} q={q} a={a} t={TINTS[gi % 4]} />)}</div></section>)}
+    <SectionHeader title="Still stuck?" />
+    <div className="flex flex-col gap-2.5">
+      <DocLink to="/support" I={LifeBuoy} t={TINT.lav} h="Help & support" sub="How to reach us" />
+      <DocLink to="/privacy" I={ShieldCheck} t={TINT.sage} h="Privacy & your data" sub="What stays on your phone, and why" />
     </div>
   </Page>
 }
