@@ -5,7 +5,7 @@ import { useCycle } from './cycle'
 
 // Her own photo, kept only on this device (localStorage, ~256px JPEG)
 const KEY = 'sf-avatar', EV = 'sf-avatar'
-const read = () => { try { return localStorage.getItem(KEY) || '' } catch { return '' } }
+const read = () => { try { const v = localStorage.getItem(KEY) || ''; return /^data:image\/(jpeg|png|webp);base64,/.test(v) ? v : '' } catch { return '' } }
 export const setAvatar = url => { try { url ? localStorage.setItem(KEY, url) : localStorage.removeItem(KEY) } catch {} dispatchEvent(new Event(EV)) }
 export function useAvatar() {
   const [src, setSrc] = useState(read)
@@ -14,9 +14,13 @@ export function useAvatar() {
 }
 // square-crop and shrink so it fits comfortably in local storage
 export const shrink = file => new Promise((ok, no) => {
+  if (!/^image\/(jpeg|png|webp|gif|heic|heif|avif)$/i.test(file.type || '')) return no(new Error('type'))
+  if (file.size > 20 * 1024 * 1024) return no(new Error('size'))
   const url = URL.createObjectURL(file), img = new Image()
   img.onload = () => { const s = Math.min(img.naturalWidth, img.naturalHeight), n = Math.min(320, s), c = document.createElement('canvas'); c.width = c.height = n
-    c.getContext('2d').drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, n, n); URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', .85)) }
+    c.getContext('2d').drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, n, n); URL.revokeObjectURL(url)
+    // always re-encoded as a fresh JPEG (drops metadata like location), and kept small
+    const out = c.toDataURL('image/jpeg', .85); out.length < 400_000 ? ok(out) : no(new Error('size')) }
   img.onerror = () => { URL.revokeObjectURL(url); no(new Error('bad image')) }
   img.src = url })
 
@@ -33,7 +37,7 @@ export function Avatar({ size = 48, ring = 'ring-[3px] ring-white', className = 
 export function AvatarPicker({ size = 96, name, onSay = () => {}, compact }) {
   const src = useAvatar(); const up = useRef(null), cam = useRef(null); const [busy, setBusy] = useState(false)
   const pick = async e => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; setBusy(true)
-    try { setAvatar(await shrink(f)); onSay('Lovely. Your photo is saved on this phone only 💜') } catch { onSay('That picture didn’t open. Try another one?') } setBusy(false) }
+    try { setAvatar(await shrink(f)); onSay('Lovely. Your photo is saved on this phone only 💜') } catch (err) { onSay(err.message === 'type' ? 'Please pick a photo (JPEG, PNG, WebP or HEIC).' : err.message === 'size' ? 'That photo is very large. Try one under 20 MB?' : 'That picture didn’t open. Try another one?') } setBusy(false) }
   const btn = 'h-11 px-4 rounded-full text-xs font-bold inline-flex items-center gap-1.5'
   const inputs = <><input ref={up} type="file" accept="image/*" hidden onChange={pick} /><input ref={cam} type="file" accept="image/*" capture="user" hidden onChange={pick} /></>
   if (compact) return <div className="relative shrink-0" aria-busy={busy}><Avatar size={size} ring="ring-4 ring-white shadow-md" name={name} />

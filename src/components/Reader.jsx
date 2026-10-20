@@ -10,7 +10,7 @@ export default function Reader({ b, onClose }) {
   const [ch, setCh] = useState(saved.ch), [toc, setToc] = useState(false)
   const [pref, setPref] = useState(() => load('sf-reader', { size: 18, theme: 'warm' }))
   const box = useRef(null), first = useRef(true)
-  useEffect(() => { fetch(`/books/${b.id}.json`).then(r => r.ok ? r.json() : Promise.reject()).then(setChs).catch(() => setErr(true)) }, [b.id])
+  useEffect(() => { fetch(`/books/${b.id}.json`).then(r => r.ok ? r.json() : Promise.reject()).then(d => { if (!Array.isArray(d)) throw 0; setChs(d.slice(0, 500).filter(c => c && typeof c.t === 'string' && Array.isArray(c.p)).map(c => ({ t: c.t.slice(0, 200), p: c.p.filter(x => typeof x === 'string') }))) }).catch(() => setErr(true)) }, [b.id])
   useEffect(() => { localStorage.setItem('sf-reader', JSON.stringify(pref)) }, [pref])
   useEffect(() => { const h = document.body.style; h.overflow = 'hidden'; return () => { h.overflow = '' } }, [])
   useEffect(() => { if (!chs || !box.current) return; const el = box.current

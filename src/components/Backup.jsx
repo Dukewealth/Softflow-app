@@ -16,9 +16,15 @@ export function makeBackup() {
   const data = {}; sfKeys().filter(k => k !== 'sf-backup-at').forEach(k => { data[k] = localStorage.getItem(k) })
   return { app: 'softflow', version: 1, exportedAt: new Date().toISOString(), data }
 }
+export const MAX_BACKUP = 5 * 1024 * 1024
 export function validate(obj) {
   if (!obj || obj.app !== 'softflow' || typeof obj.data !== 'object' || !obj.data) throw new Error('This doesn’t look like a Softflow backup.')
-  const data = {}; for (const [k, v] of Object.entries(obj.data)) if (k.startsWith('sf-') && typeof v === 'string') data[k] = v
+  const data = {}; for (const [k, v] of Object.entries(obj.data).slice(0, 200))
+    if (/^sf-[a-z0-9-]{1,40}$/.test(k) && typeof v === 'string' && v.length <= (k === 'sf-avatar' ? 400_000 : 2_000_000)) data[k] = v
+  // the profile photo must be a small inline JPEG/PNG/WebP image, nothing else
+  if (data['sf-avatar'] && !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(data['sf-avatar'])) delete data['sf-avatar']
+  // settings that must be JSON objects/arrays are parsed once so damaged values are dropped, not stored
+  for (const k of ['sf-profile', 'sf-badges', 'sf-affirm', 'sf-plan', 'sf-habits', 'sf-focus', 'sf-read', 'sf-list', 'sf-reader']) if (data[k] != null) { try { const x = JSON.parse(data[k]); if (x === null || typeof x !== 'object') delete data[k] } catch { delete data[k] } }
   if (data['sf-cycle']) { let c; try { c = JSON.parse(data['sf-cycle']) } catch { throw new Error('The cycle data in this file is damaged.') }
     if (!c || typeof c !== 'object' || !Array.isArray(c.periods || []) || !Array.isArray(c.ovulations || [])) throw new Error('The cycle data in this file is damaged.')
     // fill in missing lists (symptoms, signs) and drop entries without a valid date
@@ -63,6 +69,8 @@ export function BackupData() {
 export function RestoreData() {
   const ref = useRef(null); const [st, setSt] = useState({ step: 0 })
   const pick = async e => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return
+    if (f.size > MAX_BACKUP) return setSt({ step: 0, err: 'That file is too large to be a Softflow backup (over 5 MB).' })
+    if (f.type && !/json|text|octet-stream/.test(f.type)) return setSt({ step: 0, err: 'Please pick the .json backup file Softflow saved.' })
     try { const data = validate(JSON.parse(await f.text())); setSt({ step: 1, data, c: counts(data), name: f.name }) } catch (err) { setSt({ step: 0, err: err instanceof SyntaxError ? 'This file isn’t a readable backup.' : err.message }) } }
   const apply = mode => { restore(st.data, mode); setSt({ step: 2 }); setTimeout(() => location.assign('/'), 1200) }
   return <Card className="p-4">

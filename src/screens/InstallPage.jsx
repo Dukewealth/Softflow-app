@@ -1,3 +1,4 @@
+import DOMPurify from 'dompurify'
 import { shareNative } from '../native'
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
@@ -12,7 +13,7 @@ export default function InstallPage() {
   const [svg, setSvg] = useState(''); const [copied, setCopied] = useState(false); const [evt, setEvt] = useState(null); const [installed, setInstalled] = useState(false)
   const os = /iphone|ipad|ipod/i.test(navigator.userAgent) ? 'ios' : /android/i.test(navigator.userAgent) ? 'android' : 'other'
   useEffect(() => {
-    QRCode.toString(URL_, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#2A2438', light: '#00000000' } }).then(setSvg)
+    QRCode.toString(URL_, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#2A2438', light: '#00000000' } }).then(s => setSvg(DOMPurify.sanitize(s, { USE_PROFILES: { svg: true } })))
     const h = e => { e.preventDefault(); setEvt(e) }; addEventListener('beforeinstallprompt', h)
     const i = () => setInstalled(true); addEventListener('appinstalled', i)
     if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) setInstalled(true)
