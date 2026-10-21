@@ -32,7 +32,8 @@ softflow/
 ├─ src/
 │  ├─ main.jsx                React entry
 │  ├─ App.jsx                 tab shell, routing, lazy tab mounting, document titles
-│  ├─ cycle.jsx               cycle data store (React context), predictions, reminders
+│  ├─ predict.js              prediction engine: the single source of truth (pure, tested; docs/PREDICTIONS.md)
+│  ├─ cycle.jsx               cycle data store (React context), calendar marks over predict.js, reminders
 │  ├─ data.js                 image URLs (Unsplash/Pexels), rituals, Home filters, the four PHASES
 │  ├─ quotes.js               daily quotes
 │  ├─ helpFaq.js              in-app Help & FAQ content (/help)
@@ -115,7 +116,9 @@ softflow/
 
 - Dates are **local** date keys (`keyOf`), never UTC.
 - `normalize()` repairs any loaded or restored object (missing arrays, bad dates, missing ids), so one bad entry can't blank a screen.
-- `computeCycle()` derives everything shown: cycle length = average of the last ≤6 gaps between period starts (only gaps of 18–50 days count), otherwise the Profile cycle length (clamped 21–45). Ovulation day = a logged ovulation in this cycle, otherwise `len − 14` (min day 8). Fertile window = ovulation −5 to +1. Phase, calendar marks for 4 cycles ahead, days to next period, lateness.
+- `src/predict.js` `predict()` is the **single source of truth** for every estimate: recency-weighted robust cycle length (outliers <15 / >60 days or >2.5 robust SDs dropped), a likely window for the next start, confidence (`low`/`medium`/`high`), ovulation counted back from the next period by her luteal length (13 days by default, learned from LH / BBT 3-over-6 / peak-mucus logs), a 6-day fertile window widened by uncertainty, an irregular-cycle flag, and her own period length. `phaseIndex()` gives the phase boundaries used by Rhythm, Home, Haven, Account and the notifier (`notify.js` `phaseOn`). Method, citations and backtest: `docs/PREDICTIONS.md`.
+- `computeCycle()` in `cycle.jsx` is a thin adapter that adds calendar marks (logged bleeds, 3 predicted cycles, fertile and ovulation days) and `infoFor(day)`. The Cycle screen shows it in `components/PredictionCard.jsx`.
+- Tests: `tests/predict.test.mjs` (known answers, DST, leap years, open-ended periods, overlaps, signals). Backtest: `node scripts/predict/backtest.mjs` (old model kept in `scripts/predict/legacy.mjs`).
 - With no periods logged, the app shows a gentle **sample** cycle (`c.sample`) and schedules no reminders.
 
 Profile settings are saved to `sf-profile` (`{ name, cycleLen, periodLen }`) and the three reminder flags to their own keys.

@@ -72,7 +72,7 @@ Below the tabs:
 
 **Logging a period:** tap **Log period**, pick the start day (and end day if it's over), choose the flow (spotting, light, medium or heavy), tap any symptoms (cramps, back ache, bloating, headache, tender breasts, tired, moody, cravings), add a note if you like, and save.
 
-**How predictions work:** Softflow averages your last few cycles (up to six). Until you've logged two periods, it uses the cycle length you set in Me. Ovulation is estimated about 14 days before your next period, unless you log it yourself. The more you log, the closer it gets.
+**How predictions work:** the "Your next period" card shows a likely window (for example Nov 7 – Nov 11), the most likely day, your fertile window and ovulation, and a confidence level: *Still learning you*, *Fairly steady* or *Steady pattern*. Softflow learns from your own cycles, giving recent ones more weight and ignoring one-off odd gaps. Until you've logged a few periods it leans on the cycle length you set in Me. Ovulation is counted back about 13 days from your next period; a positive LH test, a morning temperature rise or peak egg-white mucus that you log confirms it and re-times your next period. If your cycles vary a lot, or are often shorter than 21 or longer than 35 days, the card gently suggests a chat with a doctor or nurse. These are estimates, never birth control. The method is described in docs/PREDICTIONS.md.
 
 ## 5. Care
 Comfort and knowledge, in three tabs.
@@ -143,7 +143,7 @@ Yes. After your first visit the app itself is saved on your phone, so logging, t
 ### Your predictions
 
 **5. How are my dates predicted?**  
-Softflow averages the length of your last few logged cycles (up to six). Until you’ve logged two periods, it uses the cycle length in Profile. Ovulation is estimated about 14 days before your next period, unless you’ve logged it.
+Softflow learns from your own logged cycles, giving recent ones more weight and setting aside one-off odd gaps, like a missed log. Until you’ve logged a few periods, it leans on the cycle length in Profile. You see a likely window rather than one exact day, with a confidence level that grows as you log. Ovulation is counted back about 13 days from your next period, and a positive LH test, a temperature rise or peak mucus that you log makes it more personal. These are estimates, not birth control.
 
 **6. My prediction looks off**  
 Check your cycle and period length in Profile, and log your latest period start. Predictions are estimates and get closer as you log more cycles.
