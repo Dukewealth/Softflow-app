@@ -1,3 +1,4 @@
+import { tx } from '../i18n.js'
 // Demo illustrations for the relief guides, drawn in code (original to Softflow).
 // Each figure is drawn from joint points: h=head, n=neck, p=hip, k/f=knee/foot, e/w=elbow/wrist. "1" = near side, "2" = far side.
 const B = '#6633D1', F = '#A58BE8', PINK = '#F4A6C0', SAGE = '#9ED9B5', SAND = '#F2C98B', W = '#FFFFFF'
@@ -35,7 +36,7 @@ const Shaker = ({ x, y }) => <g><rect x={x} y={y} width={18} height={28} rx={5} 
 const Leaf = ({ x, y, r = 0 }) => <path transform={`rotate(${r} ${x} ${y})`} d={`M${x} ${y}c8-14 22-14 26-14-2 12-12 22-26 14z`} fill={SAGE} />
 const Ice = ({ x, y, w = 30 }) => <Pad x={x} y={y} w={w} h={14} c="#BFE3F5" />
 const Moon = ({ x, y }) => <path d={`M${x} ${y}a14 14 0 1 0 14 18a11 11 0 0 1-14-18z`} fill={SAND} />
-const Zz = ({ x, y }) => <text x={x} y={y} fontSize={14} fontWeight={800} fill={F}>z z</text>
+const Zz = ({ x, y }) => <text x={x} y={y} fontSize={14} fontWeight={800} fill={F}>{tx("z z")}</text>
 const Clock = ({ x, y }) => <g><circle cx={x} cy={y} r={13} fill={W} /><path d={`M${x} ${y - 7}v7l5 4`} stroke={B} strokeWidth={3} fill="none" strokeLinecap="round" /></g>
 const Bra = ({ x, y }) => <g stroke={B} strokeWidth={3.5} fill={PINK}><path d={`M${x} ${y}q14 22 28 0z`} /><path d={`M${x + 30} ${y}q14 22 28 0z`} /><path d={`M${x} ${y}l-6-18M${x + 58} ${y}l6-18`} fill="none" /></g>
 const Cup = ({ x, y }) => <g><rect x={x} y={y} width={20} height={20} rx={4} fill="#8B5A3C" /><path d={`M${x + 20} ${y + 5}h3a4 4 0 0 1 0 9h-3`} stroke="#8B5A3C" strokeWidth={3} fill="none" /><path d={`M${x - 4} ${y - 6}l28 32`} stroke="#C2416B" strokeWidth={4} strokeLinecap="round" /></g>
@@ -85,7 +86,7 @@ export const ART = {
   // Nausea
   sips: [<Floor />, <Mug x={86} y={110} c={SAND} />, <Ginger x={150} y={128} />, <Glass x={180} y={106} />],
   freshAir: [<Floor />, <Window x={130} y={30} />, <path d="M120 60q-14-4-26 4M120 74q-16-2-30 8" stroke={SAGE} strokeWidth={3} fill="none" strokeLinecap="round" />, <Chair />, <Fig h="100,40" n="104,56" p="114,98" k1="80,100" f1="80,136" k2="86,100" f2="88,136" e1="92,76" w1="84,94" e2="112,78" w2="96,94" />],
-  p6: [<path d="M30 110q60-30 180-34v40q-120 4-180 24z" fill="#E4D8FF" />, <path d="M184 76q18 2 26 10v30q-12 6-26 2" fill="#D9CCF5" />, <circle cx={150} cy={96} r={7} fill="#C2416B" />, <path d="M160 96h22M166 90v12" stroke={B} strokeWidth={0} />, <path d="M126 70l10 14" stroke={B} strokeWidth={5} strokeLinecap="round" />, <text x={86} y={72} fontSize={11} fontWeight={800} fill={B}>3 fingers</text>, <path d="M150 96L190 96" stroke={F} strokeWidth={2.5} strokeDasharray="3 4" />],
+  p6: [<path d="M30 110q60-30 180-34v40q-120 4-180 24z" fill="#E4D8FF" />, <path d="M184 76q18 2 26 10v30q-12 6-26 2" fill="#D9CCF5" />, <circle cx={150} cy={96} r={7} fill="#C2416B" />, <path d="M160 96h22M166 90v12" stroke={B} strokeWidth={0} />, <path d="M126 70l10 14" stroke={B} strokeWidth={5} strokeLinecap="round" />, <text x={86} y={72} fontSize={11} fontWeight={800} fill={B}>{tx("3 fingers")}</text>, <path d="M150 96L190 96" stroke={F} strokeWidth={2.5} strokeDasharray="3 4" />],
   crackers: [<Floor />, <Plate x={110} y={128} />, <rect x={150} y={104} width={22} height={22} rx={3} fill={SAND} />, <rect x={160} y={96} width={22} height={22} rx={3} fill={SAND} opacity=".85" />, <circle cx={166} cy={110} r={1.6} fill="#8B5A3C" />],
   propped: [<Bed />, <path d="M36 112l20-36 22 6-16 30z" fill={W} />, <Fig h="62,74" n="70,88" p="110,112" k1="140,100" f1="170,112" k2="140,104" f2="172,116" e1="86,104" w1="100,108" />, <Clock x={190} y={60} />],
   // Breasts

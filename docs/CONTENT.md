@@ -53,3 +53,6 @@ All content is plain JavaScript data or JSX text inside the components. Nothing 
 - Logic: `src/notify.js` (`phaseOn`, `compose`, `plan`), tested by `tests/notify.test.mjs` (runs in `npm run build`).
 - Tapping a note opens Care → Relief on period days, or Cycle otherwise.
 - Native: scheduled for the next 21 days (ids 2000+) and rescheduled whenever logs, name or settings change. Web: best effort (shown when Softflow is opened, or while it's open); true web push would need a server.
+
+## Translations
+All text above is written in English in the code and translated in `src/locales/fr.js` and `src/locales/es.js`. When you edit or add an English string, add the French and Spanish versions too, or `npm run build` will stop and list them. See [I18N.md](I18N.md).

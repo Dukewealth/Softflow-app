@@ -1,3 +1,4 @@
+import { tx, LOCALE, LANG, LANGS, setLang } from '../i18n.js'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useEffect, useRef, useState, useId } from 'react'
 // unique, url()-safe ids for inline SVG defs (screens stay mounted, so fixed ids would collide)
@@ -13,7 +14,7 @@ export const SectionTitle = ({ children, action, onAction }) => <SectionHeader t
 export const Chip = ({ active, onClick, children, group = 'a', ...p }) => (
   <motion.button whileTap={{ scale: .94 }} onClick={onClick} {...p}
     className={`relative shrink-0 h-11 px-5 rounded-full text-[13px] font-semibold transition-colors ${active ? 'text-white' : 'glass text-muted'}`}>
-    {active && <motion.span layoutId={`chipActive-${group}`} className="absolute inset-0 rounded-full bg-amethyst" />}<span className="relative">{children}</span></motion.button>)
+    {active && <motion.span layoutId={`chipActive-${group}`} className="absolute inset-0 rounded-full bg-amethyst" />}<span className="relative">{typeof children === 'string' ? tx(children) : children}</span></motion.button>)
 export const Arrow = ({ className = '' }) => (
   <span className={`w-10 h-10 rounded-full grid place-items-center ${className}`}><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></span>)
 export const Photo = ({ src, alt = '', className = '' }) => {
@@ -38,18 +39,18 @@ export const Spark = ({ pts = [3, 4, 3, 5, 6, 8, 7], color = '#C2416B' }) => {
 }
 
 export const Clock = ({ children }) => <span className="inline-flex items-center gap-1.5 text-[11px] text-muted font-medium whitespace-nowrap shrink-0"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.8" stroke="currentColor" strokeWidth="1.4"/><path d="M7 4v3l2 1.3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/></svg>{children}</span>
-export const ArrowBtn = ({ solid, onClick, className = '' }) => <motion.button whileTap={{ scale: .88 }} onClick={onClick} aria-label="Open" className={`w-11 h-11 rounded-full grid place-items-center shrink-0 ${solid ? 'bg-amethyst text-white shadow-md shadow-violet-300' : 'bg-white/60 border border-white/80 text-plum backdrop-blur'} ${className}`}><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></motion.button>
+export const ArrowBtn = ({ solid, onClick, className = '' }) => <motion.button whileTap={{ scale: .88 }} onClick={onClick} aria-label={tx("Open")} className={`w-11 h-11 rounded-full grid place-items-center shrink-0 ${solid ? 'bg-amethyst text-white shadow-md shadow-violet-300' : 'bg-white/60 border border-white/80 text-plum backdrop-blur'} ${className}`}><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></motion.button>
 export function WeekStrip({ active, onPick }) {
   const t = new Date(); const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(t); d.setDate(t.getDate() - 3 + i); return d })
   const sel = active ?? 3
   return <motion.div variants={rise} className="flex justify-between gap-1.5 mt-4">{days.map((d, i) => { const on = i === sel
     return <motion.button key={i} whileTap={{ scale: .92 }} onClick={() => onPick?.(i)} className={`relative flex-1 h-[52px] rounded-2xl flex flex-col items-center justify-center ${on ? 'text-white' : 'glass text-plum'}`}>
       {on && <motion.span layoutId="weekSel" className="absolute inset-0 rounded-2xl bg-amethyst shadow-md shadow-violet-300" />}
-      <span className={`relative text-[10px] ${on ? 'text-white' : 'text-muted'}`}>{d.toLocaleDateString('en', { weekday: 'short' })}</span>
+      <span className={`relative text-[10px] ${on ? 'text-white' : 'text-muted'}`}>{d.toLocaleDateString(LOCALE, { weekday: 'short' })}</span>
       <span className="relative text-[15px] font-bold">{d.getDate()}</span></motion.button> })}</motion.div>
 }
 export const Blobs = () => <div aria-hidden className="pointer-events-none fixed inset-0 max-w-[430px] tab:max-w-none mx-auto overflow-hidden -z-0">
-  {[['#D9C9FF','-8%','-6%',260],['#FFD3E4','55%','18%',240],['#C9F0DA','-10%','52%',260],['#E4D8FF','60%','72%',280]].map(([c,x,y,s],i)=>
+  {[[tx("#D9C9FF"),'-8%','-6%',260],[tx("#FFD3E4"),'55%','18%',240],[tx("#C9F0DA"),'-10%','52%',260],[tx("#E4D8FF"),'60%','72%',280]].map(([c,x,y,s],i)=>
   <motion.div key={i} className="absolute rounded-full blur-3xl opacity-70" style={{ background: c, left: x, top: y, width: s, height: s }} />)}</div>
 
 /* ── Shared design system (tokens taken from Home) ──────────────────────────
@@ -117,6 +118,10 @@ export const EntryCard = ({ icon, tint = TINT.lav, title, sub, onClick, right, c
     {right}<span className="w-11 h-11 rounded-full bg-amethyst text-white grid place-items-center shadow-md shadow-violet-300 shrink-0"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></span></span>
 </motion.button>
 /* "See all" toggle in the SectionHeader action style */
-export const MoreButton = ({ open, onClick, more, less = 'Show less', controls }) => <motion.button variants={rise} whileTap={{ scale: .96 }} onClick={onClick} aria-expanded={open} aria-controls={controls}
+export const MoreButton = ({ open, onClick, more, less = tx("Show less"), controls }) => <motion.button variants={rise} whileTap={{ scale: .96 }} onClick={onClick} aria-expanded={open} aria-controls={controls}
   className="mt-2 mx-auto flex items-center gap-1.5 h-11 px-5 rounded-full glass text-[13px] font-semibold text-plum">{open ? less : more}
   <motion.svg animate={{ rotate: open ? 180 : 0 }} width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="m6 9 6 6 6-6"/></motion.svg></motion.button>
+
+/* Language picker: the shared Chip in a radio row. Changing language saves it and reloads (see src/i18n.js). */
+export const LanguagePicker = ({ className = '' }) => <div role="radiogroup" aria-label={tx("Language")} className={`flex gap-2 flex-wrap ${className}`}>
+  {LANGS.map(l => <Chip key={l.id} group="lang" active={LANG === l.id} role="radio" aria-checked={LANG === l.id} lang={l.id} onClick={() => LANG !== l.id && setLang(l.id)}>{l.name}</Chip>)}</div>

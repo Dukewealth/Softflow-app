@@ -17,7 +17,8 @@ const hasJSX = n => { let f = false; const walk = x => { if (!x || f || typeof x
 const jsxTextVal = raw => { const lines = raw.split(/\r\n|\n|\r/); let out = []; lines.forEach((l, i) => { let s = l.replace(/\t/g, ' '); if (i) s = s.replace(/^\s+/, ''); if (i < lines.length - 1) s = s.replace(/\s+$/, ''); if (s) out.push(s) }); return out.join(' ').replace(/&nbsp;/g, '\u00a0').replace(/&amp;/g, '&').replace(/&apos;/g, "'").replace(/&quot;/g, '"').replace(/&rsquo;/g, '’').replace(/&mdash;/g, '—').replace(/&middot;/g, '·') }
 let total = 0
 for (const f of files) {
-  const src = fs.readFileSync(f, 'utf8'); const ms = new MagicString(src)
+  const src = fs.readFileSync(f, 'utf8'); const ms0 = new MagicString(src); const R = []
+  const ms = { overwrite(a, b, t) { if (R.some(([x, y]) => a < y && b > x)) return; R.push([a, b]); ms0.overwrite(a, b, t) }, prepend: t => ms0.prepend(t), toString: () => ms0.toString() }
   let ast; try { ast = parse(src, { sourceType: 'module', plugins: ['jsx'] }) } catch (e) { console.error('parse', f, e.message); continue }
   const done = new Set(); let n = 0
   const wrapLit = (node, v) => { if (done.has(node.start)) return; done.add(node.start); ms.overwrite(node.start, node.end, `tx(${lit(v)})`); n++ }

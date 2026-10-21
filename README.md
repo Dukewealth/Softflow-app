@@ -22,6 +22,7 @@ npm run build && npm run preview    # production build on http://localhost:4173
 | [docs/RELEASE.md](docs/RELEASE.md) | Version bump, Vercel deploy, GitHub push, Android build and signing, download site, iOS via Codemagic / GitHub Actions |
 | [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | Tokens, components and image rules from Home |
 | [docs/CONTENT.md](docs/CONTENT.md) | Where the education, relief, Haven and book content lives and how to edit it |
+| [docs/I18N.md](docs/I18N.md) | Languages: English, French, Spanish; how translations work, checks, adding a language, RTL notes |
 | [SECURITY.md](SECURITY.md) | Security headers, input validation, Android/iOS hardening, reporting |
 | [CREDITS.md](CREDITS.md) | Photo, illustration and book credits |
 | [store/README_STORES.md](store/README_STORES.md) | App Store and Google Play submission checklist |

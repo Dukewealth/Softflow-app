@@ -1,3 +1,4 @@
+import { tx } from './i18n.js'
 // Native (Capacitor) bridge. Every plugin is imported lazily so the web/PWA bundle stays lean,
 // and every helper falls back to the web behaviour in a normal browser.
 import { Capacitor } from '@capacitor/core'
@@ -47,10 +48,10 @@ export async function scheduleNative({ profile, c }) {
   if (c.sample) return
   const p = await LocalNotifications.checkPermissions(); if (p.display !== 'granted') return
   const now = new Date(), list = []
-  if (profile.periodReminder) { const d = at(addD(c.nextPeriod, -2), 9); if (d > now) list.push({ id: 101, title: 'Softflow', body: 'Your period may start in about 2 days. Pack something soft for you, love 💜', schedule: { at: d, allowWhileIdle: true } }) }
-  if (profile.ovulationReminder) { let d = at(addD(c.ovDate, -5), 9); if (d < now) d = at(addD(c.ovDate, c.len - 5), 9); list.push({ id: 102, title: 'Softflow', body: 'Your fertile window may begin around today. Gentle reminder from your cycle.', schedule: { at: d, allowWhileIdle: true } }) }
+  if (profile.periodReminder) { const d = at(addD(c.nextPeriod, -2), 9); if (d > now) list.push({ id: 101, title: tx("Softflow"), body: tx("Your period may start in about 2 days. Pack something soft for you, love 💜"), schedule: { at: d, allowWhileIdle: true } }) }
+  if (profile.ovulationReminder) { let d = at(addD(c.ovDate, -5), 9); if (d < now) d = at(addD(c.ovDate, c.len - 5), 9); list.push({ id: 102, title: tx("Softflow"), body: tx("Your fertile window may begin around today. Gentle reminder from your cycle."), schedule: { at: d, allowWhileIdle: true } }) }
   if (profile.examReminder) { const last = c.periods.at(-1); let d = at(addD(last ? last.end || last.start : c.start, 4), 10); if (d < now) d = at(addD(c.nextPeriod, profile.periodLen + 3), 10)
-    list.push({ id: 103, title: 'Softflow', body: 'Time for your monthly breast self-check. Eight loving minutes for you.', schedule: { at: d, allowWhileIdle: true } }) }
+    list.push({ id: 103, title: tx("Softflow"), body: tx("Time for your monthly breast self-check. Eight loving minutes for you."), schedule: { at: d, allowWhileIdle: true } }) }
   if (list.length) await LocalNotifications.schedule({ notifications: list })
 }
 export async function shareNative({ title, text, url }) {
@@ -62,7 +63,7 @@ export async function shareNative({ title, text, url }) {
 export async function saveFileNative(name, text) {
   const [{ Filesystem, Directory, Encoding }, { Share }] = await Promise.all([import('@capacitor/filesystem'), import('@capacitor/share')])
   const r = await Filesystem.writeFile({ path: name, data: text, directory: Directory.Cache, encoding: Encoding.UTF8 })
-  await Share.share({ title: 'Softflow backup', files: [r.uri], dialogTitle: 'Save your Softflow backup' })
+  await Share.share({ title: tx("Softflow backup"), files: [r.uri], dialogTitle: tx("Save your Softflow backup") })
 }
 
 // daily cycle notes (ids 2000+), planned by src/notify.js; replaces the previous schedule each time

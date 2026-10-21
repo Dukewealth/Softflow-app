@@ -1,5 +1,6 @@
 // Pure planning logic for cycle-based daily notes (no React, no DOM): tested in tests/notify.test.mjs
 import { GREET, LINES, CHECKINS, INVITES } from './notifyMessages.js'
+import { tx } from './i18n.js'
 export const DEFAULT_PREFS = { on: false, quiet: false, morning: '08:00', afternoon: '13:00', evening: '19:30', asked: false }
 const DAY = 864e5
 const mid = d => new Date(d.getFullYear(), d.getMonth(), d.getDate())
@@ -18,7 +19,7 @@ export function phaseOn(date, { start, len = 28, periodLen = 5, ov }) {
 }
 const pick = (arr, i) => arr[((i % arr.length) + arr.length) % arr.length]
 export function compose(phase, slot, name, day) {
-  const n = (name || '').trim() || 'love', key = phase === 'period' ? `period-${slot}` : phase
+  const n = (name || '').trim() || tx('love'), key = phase === 'period' ? `period-${slot}` : phase
   const s = ['morning', 'afternoon', 'evening'].indexOf(slot)
   const route = phase === 'period' ? '/?tab=relief' : '/?tab=rhythm'
   return { title: GREET[slot](n), body: `${pick(LINES[key], day)} ${pick(CHECKINS, day * 3 + s)} ${pick(INVITES[phase === 'period' ? 'relief' : 'cycle'], day + s)}`, route, phase, slot }

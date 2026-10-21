@@ -126,6 +126,8 @@ All keys start with `sf-`. Backups only include keys matching `^sf-[a-z0-9-]{1,4
 | Key | Written by | Contents |
 |---|---|---|
 | `sf-cycle` | cycle.jsx | periods, ovulations, signs (above) |
+| `sf-lang` | i18n.js | chosen language (`en`, `fr`, `es`); plain string, not in backups (see [I18N.md](I18N.md)) |
+| `sf-notify` | notifyClient.jsx | daily notes settings: on, quiet (period days only), times |
 | `sf-ov-logs` | (legacy) | old sign logger, migrated into `sf-cycle` on load |
 | `sf-profile` | cycle.jsx | name, cycleLen, periodLen |
 | `sf-name-set` | Onboarding / Profile | `1` once she has chosen her own name |

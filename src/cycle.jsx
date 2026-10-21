@@ -1,3 +1,4 @@
+import { tx, LOCALE } from './i18n.js'
 import { isNative, scheduleNative } from './native'
 import { createContext, useContext, useEffect, useMemo, useState, useCallback } from 'react'
 // ── local-date helpers (never UTC) ──
@@ -5,13 +6,13 @@ export const keyOf = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth
 export const parseKey = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d) }
 export const addDays = (d, n) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x }
 export const diffDays = (a, b) => Math.round((Date.UTC(a.getFullYear(), a.getMonth(), a.getDate()) - Date.UTC(b.getFullYear(), b.getMonth(), b.getDate())) / 864e5)
-export const fmt = (d, o = { month: 'short', day: 'numeric' }) => d.toLocaleDateString(undefined, o)
+export const fmt = (d, o = { month: 'short', day: 'numeric' }) => d.toLocaleDateString(LOCALE, o)
 export const SIGNS = [
-  { k: 'mucus', t: 'Egg-white mucus', d: 'Clear, slippery & stretchy', pts: 3 },
-  { k: 'twinge', t: 'One-sided twinge', d: 'A mild ache low on one side', pts: 2 },
-  { k: 'bbt', t: 'Temp rise', d: 'Morning BBT up ~0.2–0.5°C', pts: 2 },
-  { k: 'lh', t: 'Positive LH test', d: 'Surge detected', pts: 3 },
-  { k: 'libido', t: 'Feeling frisky', d: 'Desire naturally rises', pts: 1 },
+  { k: 'mucus', t: tx("Egg-white mucus"), d: tx("Clear, slippery & stretchy"), pts: 3 },
+  { k: 'twinge', t: tx("One-sided twinge"), d: tx("A mild ache low on one side"), pts: 2 },
+  { k: 'bbt', t: tx("Temp rise"), d: tx("Morning BBT up ~0.2–0.5°C"), pts: 2 },
+  { k: 'lh', t: tx("Positive LH test"), d: tx("Surge detected"), pts: 3 },
+  { k: 'libido', t: tx("Feeling frisky"), d: tx("Desire naturally rises"), pts: 1 },
 ]
 const arr = x => Array.isArray(x) ? x : []
 const isKey = x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x)
@@ -27,7 +28,7 @@ const loadProfile = () => { let p = {}; try { p = JSON.parse(localStorage.getIte
   // older builds saved a sample name as the default; ask for her own instead
   if (p.name && p.name === ['C','heensum'].join('') && !localStorage.getItem('sf-name-set')) p.name = ''
   return { name: (p.name || '').slice(0, 24), cycleLen: +p.cycleLen || 28, periodLen: +p.periodLen || 5, examReminder: localStorage.getItem('sf-reminder') === '1', periodReminder: localStorage.getItem('sf-period-reminder') === '1', ovulationReminder: localStorage.getItem('sf-ov-reminder') === '1' } }
-export const useName = () => useContext(Ctx).profile.name || 'love'
+export const useName = () => useContext(Ctx).profile.name || tx('love')
 const uid = () => Math.random().toString(36).slice(2, 9)
 
 export function computeCycle({ periods, ovulations }, now = new Date(), prefs = {}) {
@@ -94,7 +95,7 @@ export function CycleProvider({ children }) {
   // period-coming reminder: a local notification while the app is open or installed (no server)
   useEffect(() => { if (isNative || !profile.periodReminder || c.sample || c.toPeriod > 2) return
     const k = keyOf(c.nextPeriod); if (localStorage.getItem('sf-period-notified') === k) return
-    if ('Notification' in window && Notification.permission === 'granted') { try { new Notification('Softflow', { body: `Your period may start in about ${c.toPeriod} day${c.toPeriod > 1 ? 's' : ''}. Pack something soft for you, love.`, icon: '/icon-192.png' }) } catch {} }
+    if ('Notification' in window && Notification.permission === 'granted') { try { new Notification('Softflow', { body: tx("Your period may start in about {0} day{1}. Pack something soft for you, love.", [c.toPeriod, c.toPeriod > 1 ? 's' : '']), icon: '/icon-192.png' }) } catch {} }
     localStorage.setItem('sf-period-notified', k) }, [profile.periodReminder, c])
   const value = useMemo(() => ({ ...data, c, savePeriod, saveOvulation, remove, toggleSign, profile, setProfile }), [data, c, profile])
   const open = useCallback((kind, entry) => setSheet({ kind, entry }), []), close = useCallback(() => setSheet(null), [])

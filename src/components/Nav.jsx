@@ -1,7 +1,8 @@
+import { tx } from '../i18n.js'
 import { motion } from 'framer-motion'
 import { Avatar } from '../avatar'
 import { House, CalendarHeart, HandHeart, Feather } from 'lucide-react'
-export const TABS = [{ id: 'pulse', label: 'Home', icon: House }, { id: 'rhythm', label: 'Cycle', icon: CalendarHeart }, { id: 'relief', label: 'Care', icon: HandHeart }, { id: 'haven', label: 'Haven', icon: Feather }, { id: 'profile', label: 'Me', name: 'Me, your profile', avatar: true }]
+export const TABS = [{ id: 'pulse', label: tx("Home"), icon: House }, { id: 'rhythm', label: tx("Cycle"), icon: CalendarHeart }, { id: 'relief', label: tx("Care"), icon: HandHeart }, { id: 'haven', label: tx("Haven"), icon: Feather }, { id: 'profile', label: tx("Me"), name: tx("Me, your profile"), avatar: true }]
 export default function Nav({ tab, setTab }) {
   return (
     <nav className="fixed bottom-4 left-4 right-4 max-w-[398px] tab:max-w-[460px] mx-auto glass !bg-white/55 backdrop-blur-xl rounded-full shadow-lg p-1.5 flex justify-between items-center z-50" style={{ marginBottom: 'env(safe-area-inset-bottom)' }}>
