@@ -2,9 +2,10 @@
 // must have a translation in every locale, with the same {0}-style placeholders.
 import { parse } from '@babel/parser'
 import traverseM from '@babel/traverse'
-import fs from 'fs'; import { execSync } from 'child_process'
+import fs from 'fs'
 const traverse = traverseM.default
-const files = execSync("git ls-files -co --exclude-standard src | grep -E '\\.(jsx?)$' | grep -v locales/").toString().trim().split('\n')
+const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`])
+const files = walk('src').filter(f => /\.jsx?$/.test(f) && !f.includes('/locales/'))
 const keys = new Map()
 for (const f of files) { if (!fs.existsSync(f)) continue
   const ast = parse(fs.readFileSync(f, 'utf8'), { sourceType: 'module', plugins: ['jsx'] })
