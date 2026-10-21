@@ -83,3 +83,10 @@ Warm, simple and kind. Talk to her ("you", "love", "gently"). No preset names, n
 
 ## Accessibility
 Lighthouse accessibility stays at **100**: visible labels match accessible names, tabs use `role="tablist"`/`tab`/`tabpanel`, disclosures use `aria-expanded`, and the muted text keeps AA contrast on glass.
+
+## Responsive breakpoints (added in 1.0.3)
+Phone (<600px) is the reference layout and must not change.
+- `tab` = 600px: app column widens to 720px, card lists become 2-column grids, carousels show 2 cards, hero images get taller.
+- `wide` = 900px: column up to 960px, carousels/shelves show 3–4 cards.
+- The floating navbar stays centred at its phone width; background blobs fill the viewport.
+Defined in `tailwind.config.js` (`theme.extend.screens`). Use only these two prefixes; no other ad-hoc media queries.
