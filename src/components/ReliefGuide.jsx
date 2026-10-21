@@ -93,7 +93,7 @@ export default function ReliefGuide({ sym }) {
   const flagSlide = i === steps.length, s = steps[i]
   const isDone = s && mine.includes(s[0])
   return <Card className="overflow-hidden" data-shot="protocol">
-    {g.img && <div className="relative h-[120px]"><img src={g.img} alt={g.alt} style={{ objectPosition: g.pos }} decoding="async" className="absolute inset-0 w-full h-full object-cover" /></div>}
+    {g.img && <div className="relative h-[120px] tab:h-[200px] wide:h-[240px]"><img src={g.img} alt={g.alt} style={{ objectPosition: g.pos }} decoding="async" className="absolute inset-0 w-full h-full object-cover" /></div>}
     <div className="px-4 pt-4 pb-3" style={{ background: g.tint }}>
       <div className="flex items-center justify-between gap-2"><Tag>For {sym.toLowerCase()}</Tag><Clock>15 min</Clock></div>
       <p className="text-[12px] text-plum mt-2 leading-snug">{g.why}</p>

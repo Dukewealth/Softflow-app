@@ -156,6 +156,9 @@ Please don’t. Softflow is gentle education and estimates, not contraception or
 **8. Reminders don’t arrive**  
 Turn the reminder on in Profile and allow notifications when asked. If you said no before, allow Softflow under your phone’s Settings → Notifications. Reminders are planned from your last logged period, so keep it up to date.
 
+**What are daily notes?**  
+Short, kind check-ins that follow your cycle: three on period days (morning, afternoon and evening) and one good-morning note on other days. Each one asks how you're doing and invites you in — tapping it opens relief tips on period days, or what's happening in your cycle otherwise. Turn them on, choose the times, or pick "period days only" in Profile → Reminders. In the Android app they arrive on time; on the web they're best effort and show when Softflow is open.
+
 **9. Why do reminders work differently on the web?**  
 In the Softflow app, reminders are scheduled on your phone and arrive even when the app is closed. On the web, they can only show while Softflow is open or installed on your home screen.
 

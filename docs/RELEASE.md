@@ -40,7 +40,7 @@ The token can't write `.github/workflows/`; workflow files are kept in `store/ci
 
 ## 4. Android build
 ```bash
-export PATH=/opt/node22/bin:$PATH ANDROID_HOME=/home/box/android-sdk
+export PATH=/home/box/node22/bin:/home/box/jdk21/bin:$PATH JAVA_HOME=/home/box/jdk21 ANDROID_HOME=/home/box/android-sdk
 npm run build && npx cap sync android
 cd android && ./gradlew assembleRelease bundleRelease
 ```
