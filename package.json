@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node --test tests/notify.test.mjs && node scripts/i18n/check.mjs && vite build && node scripts/seo/prerender.mjs && node scripts/security-headers.mjs",
-    "test": "node --test tests/notify.test.mjs",
+    "build": "node --test tests/notify.test.mjs tests/pricing.test.mjs && node scripts/i18n/check.mjs && vite build && node scripts/seo/prerender.mjs && node scripts/security-headers.mjs",
+    "test": "node --test tests/notify.test.mjs tests/pricing.test.mjs",
     "preview": "vite preview --port 4173"
   },
   "dependencies": {

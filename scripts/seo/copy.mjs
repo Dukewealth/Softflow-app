@@ -10,6 +10,7 @@ export const C = {
     landingTitle: 'Period, cramps and fertile window: clear, kind answers', landingDesc: 'What helps period cramps, how to work out your fertile window, what a normal period looks like and when to see a doctor. Simple answers from trusted health sources.',
     faqDesc: 'Answers about Softflow: logging your period, predictions, reminders, privacy, backup and languages.',
     breastDesc: 'A gentle 5-step, 8-minute breast self-check you can do once a month, a few days after your period ends.',
+    aboutDescPaid: 'Softflow is a private cycle and wellness app that is free to start, with optional Plus and Pro plans. No account needed, no ads, and your data stays on your phone.',
     aboutDesc: 'Softflow is a free, private cycle and wellness app. No account, no ads, and your data stays on your phone.',
     aboutBody: ['Softflow is a gentle cycle, ovulation and wellness companion for women and anyone who menstruates.', 'It is free to start and needs no account. Everything you log stays on your phone, with no ads and no trackers.', 'It speaks English, French and Spanish, works offline, and is available on the web and for Android.', 'Its health content is written from the NHS, ACOG, WHO, Mayo Clinic and FDA guidance, and every lesson links to its sources.'],
     qa: [
@@ -31,6 +32,7 @@ export const C = {
     landingTitle: 'Règles, crampes et fenêtre fertile : des réponses claires et bienveillantes', landingDesc: 'Ce qui soulage les crampes, comment calculer ta fenêtre fertile, à quoi ressemblent des règles normales et quand consulter. Des réponses simples issues de sources de santé fiables.',
     faqDesc: 'Réponses sur Softflow : noter tes règles, prévisions, rappels, confidentialité, sauvegarde et langues.',
     breastDesc: 'Une autopalpation douce en 5 étapes et 8 minutes, une fois par mois, quelques jours après la fin de tes règles.',
+    aboutDescPaid: 'Softflow est une app de cycle et de bien-être privée, gratuite pour commencer, avec des formules Plus et Pro facultatives. Sans compte, sans pub, tes données restent sur ton téléphone.',
     aboutDesc: 'Softflow est une app de cycle et de bien-être gratuite et privée. Pas de compte, pas de pub, tes données restent sur ton téléphone.',
     aboutBody: ['Softflow est une compagne douce pour le cycle, l’ovulation et le bien-être, pour les femmes et toutes les personnes qui ont leurs règles.', 'Elle est gratuite pour commencer et ne demande aucun compte. Tout ce que tu notes reste sur ton téléphone, sans pub ni traceur.', 'Elle parle français, anglais et espagnol, fonctionne hors ligne et existe sur le web et pour Android.', 'Ses contenus santé s’appuient sur le NHS, l’ACOG, l’OMS, la Mayo Clinic et la FDA, et chaque leçon cite ses sources.'],
     qa: [
@@ -52,6 +54,7 @@ export const C = {
     landingTitle: 'Periodo, cólicos y ventana fértil: respuestas claras y amables', landingDesc: 'Qué alivia los cólicos menstruales, cómo calcular tu ventana fértil, cómo es un periodo normal y cuándo consultar. Respuestas sencillas de fuentes de salud fiables.',
     faqDesc: 'Respuestas sobre Softflow: registrar tu periodo, predicciones, recordatorios, privacidad, copia de seguridad e idiomas.',
     breastDesc: 'Una autoexploración suave de 5 pasos y 8 minutos, una vez al mes, unos días después de que termine tu periodo.',
+    aboutDescPaid: 'Softflow es una app de ciclo y bienestar privada, gratis para empezar, con planes Plus y Pro opcionales. Sin cuenta, sin anuncios, y tus datos se quedan en tu teléfono.',
     aboutDesc: 'Softflow es una app de ciclo y bienestar gratuita y privada. Sin cuenta, sin anuncios, y tus datos se quedan en tu teléfono.',
     aboutBody: ['Softflow es una compañera suave para el ciclo, la ovulación y el bienestar, para mujeres y cualquier persona que menstrúa.', 'Es gratis para empezar y no pide cuenta. Todo lo que registras se queda en tu teléfono, sin anuncios ni rastreadores.', 'Habla español, inglés y francés, funciona sin conexión y está en la web y para Android.', 'Su contenido de salud se basa en el NHS, ACOG, la OMS, Mayo Clinic y la FDA, y cada lección enlaza sus fuentes.'],
     qa: [

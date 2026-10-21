@@ -24,6 +24,8 @@ npm run build && npm run preview    # production build on http://localhost:4173
 | [docs/CONTENT.md](docs/CONTENT.md) | Where the education, relief, Haven and book content lives and how to edit it |
 | [docs/I18N.md](docs/I18N.md) | Languages: English, French, Spanish; how translations work, checks, adding a language, RTL notes |
 | [docs/SEO.md](docs/SEO.md) | SEO & AEO: pre-rendered /learn pages, sitemap, robots, llms.txt, JSON-LD, IndexNow, and the Search Console / Bing steps |
+| [docs/PRICING.md](docs/PRICING.md) | Plans, local prices, billing (RevenueCat/Paystack), device trial marker, and what to set up |
+| [docs/ACCOUNTS.md](docs/ACCOUNTS.md) | The soft sign-up card rules and the Supabase accounts setup |
 | [SECURITY.md](SECURITY.md) | Security headers, input validation, Android/iOS hardening, reporting |
 | [CREDITS.md](CREDITS.md) | Photo, illustration and book credits |
 | [store/README_STORES.md](store/README_STORES.md) | App Store and Google Play submission checklist |

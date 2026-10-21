@@ -1,12 +1,15 @@
 import { tx } from '../i18n.js'
 import { useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Pencil, Check, Minus, Plus, CalendarHeart, Droplet, BellRing, BellPlus, HeartHandshake, ShieldCheck, Stethoscope, Image as ImageIcon, ArrowUpRight, LifeBuoy, DatabaseBackup, MessageCircleQuestion } from 'lucide-react'
+import { Pencil, Check, Minus, Plus, CalendarHeart, Droplet, BellRing, BellPlus, HeartHandshake, ShieldCheck, Stethoscope, Image as ImageIcon, ArrowUpRight, LifeBuoy, DatabaseBackup, MessageCircleQuestion, Sparkles, UserRound } from 'lucide-react'
 import { Card, SectionHeader, StatTile, IconMark, Disclosure, LanguagePicker, TINT, stagger, rise } from '../components/ui'
 import { BackupData, RestoreData } from '../components/Backup'
 import { DeleteData } from '../components/DeleteData'
 import { useCycle, fmt, parseKey, SIGNS } from '../cycle'
 import { IMG } from '../data'
+import { FLAGS } from '../flags'
+import { AccountSheet } from '../components/Account'
+import { signedIn } from '../auth'
 import pkg from '../../package.json'
 
 import { AvatarPicker, useAvatar, setAvatar } from '../avatar'
@@ -30,6 +33,7 @@ export async function askNotify() { if (isNative) { try { return await askNotify
 
 export default function Profile({ go }) {
   const { profile, setProfile, c, periods, ovulations, signs } = useCycle()
+  const [acct, setAcct] = useState(false)
   const [editing, setEditing] = useState(false); const [draft, setDraft] = useState(profile.name); const [msg, setMsg] = useState('')
   const saveName = () => { const n = draft.trim().replace(/\s+/g, ' ').slice(0, 24); if (n) { setProfile({ name: n }); try { localStorage.setItem('sf-name-set', '1') } catch {} } else setDraft(profile.name); setEditing(false) }
   const stats = useMemo(() => { let badges = []; try { badges = JSON.parse(localStorage.getItem('sf-badges') || '[]') } catch {}
@@ -96,6 +100,12 @@ export default function Profile({ go }) {
       <Disclosure title={tx("Restore or start fresh")} sub={tx("Bring back a backup file, or delete everything")} icon={<IconMark tint={TINT.lav}><DatabaseBackup size={22} className="text-amethyst" /></IconMark>} open={dataMore} setOpen={setDataMore}>
         <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-2.5 px-3 pb-3"><RestoreData /><DeleteData /></motion.div></Disclosure></div>
 
+    <SectionHeader title={tx("Plans & account")} sub={tx("Optional. Softflow works fully without either.")} />
+    <div className="flex flex-col gap-2.5 tab:grid tab:grid-cols-2 tab:items-start">
+      {FLAGS.plansVisible && <LinkRow to="/plans" tint={TINT.lav} icon={<Sparkles size={22} className="text-amethyst" />} title={tx("Softflow Plus & Pro")} sub={tx("See plans and prices for your country")} />}
+      <motion.button variants={rise} whileTap={{ scale: .98 }} onClick={() => setAcct(true)} className="block w-full text-left"><Row tint={TINT.sage} icon={<UserRound size={22} className="text-[#15803D]" />} title={signedIn() ? tx("Your account") : tx("Sign in / create account")} sub={tx("Back up and sync across devices, when you want to")} right={<span className="w-11 h-11 rounded-full bg-amethyst text-white grid place-items-center shadow-md shadow-violet-300 shrink-0"><ArrowUpRight size={16} /></span>} /></motion.button>
+    </div>
+    <AccountSheet open={acct} onClose={() => setAcct(false)} />
     <SectionHeader title={tx("Privacy & about")} />
     <div className="flex flex-col gap-2.5 tab:grid tab:grid-cols-2 tab:items-start">
     <LinkRow to="/privacy" tint={TINT.sage} icon={<ShieldCheck size={22} className="text-[#15803D]" />} title={tx("Your data stays on your phone")} sub={tx("No accounts, no tracking. Read the full privacy note.")} />

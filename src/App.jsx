@@ -7,13 +7,15 @@ import { Blobs } from './components/ui'
 import { CycleProvider } from './cycle'
 import { CycleSheets } from './components/LogSheets'
 // Code-split: Home loads first; the other tabs and pages load on demand and are prefetched when the browser is idle.
-const load = { rhythm: () => import('./screens/Rhythm'), relief: () => import('./screens/Relief'), haven: () => import('./screens/Haven'), profile: () => import('./screens/Profile'), install: () => import('./screens/InstallPage'), privacy: () => import('./screens/Privacy'), legal: () => import('./screens/Legal') }
-const InstallPage = lazy(load.install), Privacy = lazy(load.privacy), Profile = lazy(load.profile)
+const load = { rhythm: () => import('./screens/Rhythm'), relief: () => import('./screens/Relief'), haven: () => import('./screens/Haven'), profile: () => import('./screens/Profile'), install: () => import('./screens/InstallPage'), privacy: () => import('./screens/Privacy'), plans: () => import('./screens/Plans'), legal: () => import('./screens/Legal') }
+const Plans = lazy(load.plans), InstallPage = lazy(load.install), Privacy = lazy(load.privacy), Profile = lazy(load.profile)
 const Support = lazy(() => load.legal().then(m => ({ default: m.Support }))), Terms = lazy(() => load.legal().then(m => ({ default: m.Terms }))), Help = lazy(() => load.legal().then(m => ({ default: m.Help })))
 import Intro from './components/Intro'
 import { NotifyManager } from './notifyClient'
 import Onboarding, { needsOnboarding } from './components/Onboarding'
 import { Card } from './components/ui'
+import { SoftGate } from './components/Account'
+import { FLAGS } from './flags'
 import Pulse from './screens/Pulse'
 const Rhythm = lazy(load.rhythm), Relief = lazy(load.relief), Haven = lazy(load.haven)
 import { IMG, PHASES, PX, px } from './data'
@@ -42,9 +44,9 @@ export default function App() {
     setTabState(prev => { if (prev === t) { window.scrollTo({ top: 0, behavior: 'smooth' }); return prev } scrolls[prev] = window.scrollY; requestAnimationFrame(() => window.scrollTo(0, scrolls[t] || 0)); return t })
     setVisited(v => v.has(t) ? v : new Set(v).add(t))
   }, [])
-  const onPrivacy = path.startsWith('/privacy'), onSupport = path.startsWith('/support'), onTerms = path.startsWith('/terms'), onHelp = path.startsWith('/help'), onDoc = onPrivacy || onSupport || onTerms || onHelp, lost = !['/', '/index.html'].includes(path) && !path.startsWith('/install') && !onDoc
+  const onPrivacy = path.startsWith('/privacy'), onSupport = path.startsWith('/support'), onTerms = path.startsWith('/terms'), onHelp = path.startsWith('/help'), onPlans = path.startsWith('/plans') && FLAGS.plansVisible, onDoc = onPrivacy || onSupport || onTerms || onHelp || onPlans, lost = !['/', '/index.html'].includes(path) && !path.startsWith('/install') && !onDoc
   const onInstall = path.startsWith('/install') || onDoc || lost
-  useEffect(() => { document.title = onPrivacy ? tx("Privacy · Softflow") : onSupport ? tx("Help & support · Softflow") : onTerms ? tx("Terms of use · Softflow") : onHelp ? tx("Help & FAQ · Softflow") : tab === 'profile' ? tx("Your profile · Softflow") : lost ? tx("Page not found · Softflow") : 'Softflow' }, [path, tab])
+  useEffect(() => { document.title = onPrivacy ? tx("Privacy · Softflow") : onSupport ? tx("Help & support · Softflow") : onTerms ? tx("Terms of use · Softflow") : onHelp ? tx("Help & FAQ · Softflow") : onPlans ? tx("Plans · Softflow") : tab === 'profile' ? tx("Your profile · Softflow") : lost ? tx("Page not found · Softflow") : 'Softflow' }, [path, tab])
   return (<CycleProvider>
     <div className="max-w-[430px] tab:max-w-[760px] wide:max-w-[960px] tab:px-8 mx-auto min-h-dvh relative bg-[#F5F3F8] pb-24 pt-4 px-4 safe overflow-x-hidden">
       <Blobs />
@@ -54,7 +56,7 @@ export default function App() {
         {onPrivacy && <Privacy />}
         {onSupport && <Support />}
         {onTerms && <Terms />}
-        {onHelp && <Help />}</Suspense>
+        {onHelp && <Help />}{onPlans && <Plans />}</Suspense>
         {lost && <Card className="p-6 mt-10 text-center"><p className="text-4xl">🌸</p><h1 className="text-[22px] font-extrabold text-plum mt-2">{tx("This page drifted away")}</h1><p className="text-sm text-muted mt-1">{tx("The link may be old. Everything you logged is safe.")}</p>
           <button onClick={() => setTab('pulse')} className="mt-4 h-12 px-6 rounded-full bg-amethyst text-white font-bold text-sm shadow-md shadow-violet-300">{tx("Take me home")}</button></Card>}</main>}
         {ORDER.map(k => { if (!visited.has(k)) return null; const Screen = S[k], on = k === tab && !onInstall
@@ -65,6 +67,7 @@ export default function App() {
       <Nav tab={onInstall ? '' : tab} setTab={setTab} />
       <CycleSheets />
       <NotifyManager />
+      {!onboard && tab === 'pulse' && !onInstall && <SoftGate inRelief={false} onboarding={onboard} />}
       {onboard && <Onboarding onDone={() => { setOnboard(false); scrollTo(0, 0) }} />}
       <Intro />
     </div></CycleProvider>)

@@ -4,6 +4,9 @@
 // Env (all optional): SITE_URL, GOOGLE_SITE_VERIFICATION, BING_SITE_VERIFICATION. See docs/SEO.md.
 import fs from 'fs'; import path from 'path'; import { build } from 'esbuild'; import { pathToFileURL } from 'url'
 import { C } from './copy.mjs'
+// When the Plans page is visible (VITE_PLANS != '0', same as src/flags.js), say "free to start" instead of "free".
+const PAID = process.env.VITE_PLANS !== '0'
+for (const l of Object.keys(C)) if (PAID) C[l].aboutDesc = C[l].aboutDescPaid
 import { INDEXNOW_KEY } from './indexnow-key.mjs'
 const SITE = (process.env.SITE_URL || 'https://softflow-olive.vercel.app').replace(/\/$/, '')
 const GV = process.env.GOOGLE_SITE_VERIFICATION, BV = process.env.BING_SITE_VERIFICATION
@@ -111,7 +114,7 @@ for (const l of LANGS) for (const pg of pages) {
 // ---- app shell: SEO tags only (no visible change) ----
 const app = { '@context': 'https://schema.org', '@graph': [ORG,
   { '@type': 'WebSite', '@id': SITE + '/#site', name: 'Softflow', url: SITE + '/', inLanguage: LANGS, publisher: { '@id': SITE + '/#org' } },
-  { '@type': 'MobileApplication', '@id': SITE + '/#app', name: 'Softflow', url: SITE + '/', description: C.en.aboutDesc, applicationCategory: 'HealthApplication', operatingSystem: 'Android, Web (PWA)', inLanguage: LANGS, isAccessibleForFree: true, image: SITE + '/icon-512.png', screenshot: SITE + '/og.png', publisher: { '@id': SITE + '/#org' }, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }] }
+  { '@type': 'MobileApplication', '@id': SITE + '/#app', name: 'Softflow', url: SITE + '/', description: C.en.aboutDesc, applicationCategory: 'HealthApplication', operatingSystem: 'Android, Web (PWA)', inLanguage: LANGS, isAccessibleForFree: true, ...(PAID ? { offers: [{ '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'USD' }], description: C.en.aboutDesc } : {}), image: SITE + '/icon-512.png', screenshot: SITE + '/og.png', publisher: { '@id': SITE + '/#org' }, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }] }
 let html = fs.readFileSync(`${DIST}/index.html`, 'utf8').replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, '')
 const seo = `<!--seo-->${LANGS.map(x => `<link rel="alternate" hreflang="${x}" href="${SITE}/?lang=${x}"/>`).join('')}<link rel="alternate" hreflang="x-default" href="${SITE}/"/>${verify()}${ld(app)}<!--/seo-->`
 html = html.replace('</head>', seo + '</head>'); fs.writeFileSync(`${DIST}/index.html`, html)

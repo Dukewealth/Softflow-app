@@ -197,3 +197,11 @@ On the web, reminders use the Notification API and only fire while Softflow is o
 ## Native project notes
 - Android: `allowBackup=false`, data-extraction rules, cleartext traffic off (`network_security_config.xml`), R8 + resource shrinking in release with keep rules in `proguard-rules.pro`.
 - iOS: App Transport Security on (no exceptions), `MARKETING_VERSION` kept in step with `package.json`.
+
+
+## Plans, accounts and the device marker (Phase B)
+- `src/flags.js`: `plansVisible`, `payments` and `auth` flags (env `VITE_PLANS`, `VITE_PAYMENTS`, `VITE_AUTH`). Payments and auth are off by default.
+- `src/pricing.js`: local prices, country detection and plan features. `src/billing.js` holds RevenueCat (native) and Paystack (web); `src/auth.js` holds Supabase. The SDKs load only when their flag is on.
+- `src/softGate.js` (rules) plus `src/components/Account.jsx` (sign-up sheet, account sheet). `src/trialMarker.js` is the device marker.
+- New localStorage keys: `sf-gate` (first, sessions, last, shown, dismissed), `sf-trial-marker` (first-run time, trial time, Android device hash), `sf-plan` (when payments are on), `sf-signed-in`. IndexedDB database `softflow-marker`. sessionStorage: `sf-session`, `sf-gate-seen`.
+- See [PRICING.md](PRICING.md) and [ACCOUNTS.md](ACCOUNTS.md).

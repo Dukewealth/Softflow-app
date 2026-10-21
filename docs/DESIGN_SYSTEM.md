@@ -94,3 +94,13 @@ Defined in `tailwind.config.js` (`theme.extend.screens`). Use only these two pre
 
 ## Static /learn pages (SEO)
 The pre-rendered pages (`scripts/seo/prerender.mjs`) can't load the React components, so they use a small CSS block built from the same tokens: base `#F5F3F8` with the lav/blush/sage background blobs, plum text, muted secondary text, amethyst links and the pill primary button, Fraunces for the H1 and Plus Jakarta Sans for everything else, cards as white/72 glass with a 24px radius (rounded-3xl), and the language switcher as Chip-style pills (active = amethyst). Extension: none beyond reusing the tokens. If you change a token in `tailwind.config.js`, update the `CSS` constant there too.
+
+
+## Phase B extensions (plans, account, soft gate)
+- **`SecondaryButton`** (new, `src/components/ui.jsx`): same height, radius and type as `PrimaryButton`, white/80 glass with a white border, in plum. Use it for the quieter choice ("Maybe later", "Close", "Continue with Google"). Never two primary buttons side by side.
+- **Plan card** (`src/screens/Plans.jsx`): a `Card` with `IconMark` + title + optional `Tag`, the price in 26px extra-bold plum, a feature list with the sage-green check, and a full-width Primary/Secondary button. 1 column on phones, 3 columns from `tab`.
+- **Monthly/Yearly switch**: the existing `Segmented` control.
+- **Notes**: the "Coming soon" and "Accounts are coming soon" notes reuse the sand note style from the medical note in Profile.
+- **Sheets**: the soft sign-up card and the account sheet use the shared `Sheet` chrome (as the log sheets do), with `IconMark` benefit rows.
+- **Screens**: the Plans page uses the same header pattern as the Privacy/Help pages ("← Back to Softflow", 28px title, muted sub).
+No new colours, type sizes or spacing values.

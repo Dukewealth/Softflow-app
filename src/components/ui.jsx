@@ -75,6 +75,8 @@ export const PhotoCard = ({ img, alt = '', tint = TINT.lav, tag, badge, title, m
     </div>
   </motion.div>)
 export const PrimaryButton = ({ children, className = '', ...p }) => <motion.button whileTap={{ scale: .97 }} {...p} className={`h-12 px-5 rounded-full bg-amethyst text-white font-bold text-sm shadow-md shadow-violet-300 disabled:opacity-40 ${className}`}>{children}</motion.button>
+/* Secondary button: same size and shape as PrimaryButton, soft white glass (e.g. "Maybe later"). */
+export const SecondaryButton = ({ children, className = '', ...p }) => <motion.button whileTap={{ scale: .97 }} {...p} className={`h-12 px-5 rounded-full bg-white/80 border border-white text-plum font-bold text-sm disabled:opacity-40 ${className}`}>{children}</motion.button>
 export const ArrowButton = ArrowBtn
 export const StatTile = ({ tint = TINT.lav, visual, value, label, className = '', ...p }) => (
   <Card {...press} {...p} className={`p-3 flex flex-col ${className}`} style={{ background: tint + 'B3' }}>

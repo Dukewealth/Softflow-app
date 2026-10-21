@@ -159,6 +159,12 @@ Turn the reminder on in Profile and allow notifications when asked. If you said 
 **Can I use Softflow in French or Spanish?**  
 Yes. Softflow follows your phone’s language and speaks English, French and Spanish. To switch, open Profile → Language, or pick it on the first welcome screen. Your logs stay exactly as they are.
 
+**Is Softflow free?**  
+Yes, and there's no account to make. Everything is free while we're testing. Later, optional Plus and Pro plans will add extras (insights, a doctor report, guided audio, encrypted sync), but tracking, predictions, relief guides, lessons and the breast check always stay free. You can see the plans in Profile → Plans & account.
+
+**Does Softflow remember this device?**  
+Only a tiny, anonymous marker: when Softflow was first opened and whether a free trial was used, so trials stay fair. It holds no name, logs or personal data.
+
 **What are daily notes?**  
 Short, kind check-ins that follow your cycle: three on period days (morning, afternoon and evening) and one good-morning note on other days. Each one asks how you're doing and invites you in — tapping it opens relief tips on period days, or what's happening in your cycle otherwise. Turn them on, choose the times, or pick "period days only" in Profile → Reminders. In the Android app they arrive on time; on the web they're best effort and show when Softflow is open.
 
