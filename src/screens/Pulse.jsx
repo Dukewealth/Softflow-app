@@ -12,7 +12,7 @@ import { InstallCard } from '../components/InstallKit'
 import { isNative } from '../native'
 import { NotifyInvite } from '../notifyClient'
 import { BackupNudge } from '../components/Backup'
-import { useSvgId, Card, Avatars, SectionTitle, SectionHeader, StatTile, PhotoCard, TINT as T, WeekStrip, Clock, ArrowBtn, stagger, rise, press, CycleRing, DropFill, Spark } from '../components/ui'
+import { useSvgId, Card, Avatars, SectionTitle, SectionHeader, StatTile, PhotoCard, TINT as T, WeekStrip, Clock, ArrowBtn, stagger, rise, press, CycleRing, DropFill, Spark, CardAction } from '../components/ui'
 
 const PH = ['Menstrual', 'Follicular', 'Ovulatory', 'Luteal']
 const windowLine = c => { const [a, b] = c.fertile; if (c.day < a) return tx("Fertile window in {0} day{1}", [a - c.day, a - c.day > 1 ? 's' : '']); if (c.day <= b) { const l = b - c.day; return l ? tx("Fertile window · {0} day{1} left", [l, l > 1 ? 's' : '']) : tx("Fertile window · last day") } return tx("Period in about {0} day{1}", [c.toPeriod, c.toPeriod > 1 ? 's' : '']) }
@@ -81,12 +81,9 @@ export default function Pulse({ go, active = true }) {
       <AnimatePresence mode="popLayout">
         {list.map((c, i) => { const on = added.includes(c.id)
           return <PhotoCard layout key={c.id} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0, transition: { delay: i * .05 } }} exit={{ opacity: 0, scale: .94 }}
-            className="h-[272px]" img={c.img} tint={c.tint} tag={c.why} title={c.title} meta={tx("{0} min", [c.mins])}>
+            fixed img={c.img} tint={c.tint} tag={c.why} title={c.title} meta={tx("{0} min", [c.mins])}>
               <p className="text-[12px] text-plum/75 leading-snug mt-1 line-clamp-2">{c.benefit}</p>
-              <motion.button whileTap={{ scale: .94 }} onClick={() => toggleAdd(c.id)} aria-pressed={on}
-                className={`mt-auto self-start h-10 pl-1.5 pr-4 rounded-full text-xs font-bold flex items-center gap-2 ${on ? 'bg-amethyst text-white' : 'bg-white/90 text-plum'}`}>
-                <span className={`w-7 h-7 rounded-full grid place-items-center ${on ? 'bg-white/25' : 'bg-lav text-amethyst'}`}>{on ? <Check size={14} /> : <span className="text-base leading-none">+</span>}</span>
-                {on ? tx("In my day") : tx("Add to my day")}</motion.button>
+              <CardAction on={on} onClick={() => toggleAdd(c.id)} icon={on ? <Check size={14} /> : <span className="text-base leading-none">+</span>}>{on ? tx("In my day") : tx("Add to my day")}</CardAction>
           </PhotoCard> })}
       </AnimatePresence>
     </motion.div>

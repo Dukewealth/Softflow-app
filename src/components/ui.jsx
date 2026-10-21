@@ -65,8 +65,10 @@ export const SectionHeader = ({ title, sub, action, onAction, right }) => (
     {sub && <p className="text-[13px] text-muted -mt-0.5">{sub}</p>}
   </motion.div>)
 export const Tag = ({ children, className = '' }) => <span className={`text-[10px] font-bold bg-white/85 text-plum px-2.5 py-1 rounded-full whitespace-nowrap ${className}`}>{children}</span>
-export const PhotoCard = ({ img, alt = '', tint = TINT.lav, tag, badge, title, meta, children, className = '', w = 'w-[min(78vw,300px)]', ...p }) => (
-  <motion.div {...p} className={`relative snap-start shrink-0 ${w} rounded-[28px] overflow-hidden shadow-sm border border-white/60 flex flex-col ${className}`} style={{ background: tint }}>
+/* PhotoCard. `fixed` gives carousel/grid cards one shared height that grows with the taller tab photo (140 → 170px), so the body and its action never get squeezed. */
+export const PHOTO_CARD_H = 'h-[272px] tab:h-[302px]'
+export const PhotoCard = ({ img, alt = '', tint = TINT.lav, tag, badge, title, meta, children, className = '', w = 'w-[min(78vw,300px)]', fixed = false, ...p }) => (
+  <motion.div {...p} className={`relative snap-start shrink-0 ${w} ${fixed ? PHOTO_CARD_H : ''} rounded-[28px] overflow-hidden shadow-sm border border-white/60 flex flex-col ${className}`} style={{ background: tint }}>
     <div className="relative h-[140px] tab:h-[170px] shrink-0"><img decoding="async" loading="lazy" src={img} alt={alt} className="absolute inset-0 w-full h-full object-cover object-[50%_25%]" />
       {tag && <Tag className="absolute left-3 top-3">{tag}</Tag>}{badge && <span className="absolute right-3 top-3">{badge}</span>}</div>
     <div className="p-4 flex flex-col flex-1 min-h-0">
@@ -77,6 +79,10 @@ export const PhotoCard = ({ img, alt = '', tint = TINT.lav, tag, badge, title, m
 export const PrimaryButton = ({ children, className = '', ...p }) => <motion.button whileTap={{ scale: .97 }} {...p} className={`h-12 px-5 rounded-full bg-amethyst text-white font-bold text-sm shadow-md shadow-violet-300 disabled:opacity-40 ${className}`}>{children}</motion.button>
 /* Secondary button: same size and shape as PrimaryButton, soft white glass (e.g. "Maybe later"). */
 export const SecondaryButton = ({ children, className = '', ...p }) => <motion.button whileTap={{ scale: .97 }} {...p} className={`h-12 px-5 rounded-full bg-white/80 border border-white text-plum font-bold text-sm disabled:opacity-40 ${className}`}>{children}</motion.button>
+/* Card action pill: a toggle at the foot of a card (e.g. "Add to my day" / "In my day"). Pinned to the bottom, never shrinks. */
+export const CardAction = ({ on, onClick, icon, children, className = '' }) => <motion.button whileTap={{ scale: .94 }} onClick={onClick} aria-pressed={on}
+  className={`mt-auto self-start shrink-0 h-10 pl-1.5 pr-4 rounded-full text-xs font-bold flex items-center gap-2 whitespace-nowrap ${on ? 'bg-amethyst text-white' : 'bg-white/90 text-plum'} ${className}`}>
+  <span className={`w-7 h-7 rounded-full grid place-items-center shrink-0 ${on ? 'bg-white/25' : 'bg-lav text-amethyst'}`}>{icon}</span>{children}</motion.button>
 export const ArrowButton = ArrowBtn
 export const StatTile = ({ tint = TINT.lav, visual, value, label, className = '', ...p }) => (
   <Card {...press} {...p} className={`p-3 flex flex-col ${className}`} style={{ background: tint + 'B3' }}>

@@ -104,3 +104,8 @@ The pre-rendered pages (`scripts/seo/prerender.mjs`) can't load the React compon
 - **Sheets**: the soft sign-up card and the account sheet use the shared `Sheet` chrome (as the log sheets do), with `IconMark` benefit rows.
 - **Screens**: the Plans page uses the same header pattern as the Privacy/Help pages ("← Back to Softflow", 28px title, muted sub).
 No new colours, type sizes or spacing values.
+
+
+## Card heights and card actions (tablet fix, Oct 2026)
+- **`PhotoCard fixed`**: cards in a carousel or grid share one height, `PHOTO_CARD_H` = 272px on phones and 302px from `tab`. The height grows by the same 30px as the photo (140 → 170px), so the body text and the action keep their space. Don't set heights on a PhotoCard by hand.
+- **`CardAction`**: the 40px pill toggle at the foot of a card (icon dot + label, white/90 → amethyst when on), pinned with `mt-auto` and never shrinking. Used by Home → Rituals ("Add to my day" / "In my day").
