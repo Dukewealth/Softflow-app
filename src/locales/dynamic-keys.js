@@ -1,5 +1,7 @@
 // Keys that reach tx() through a variable (stored ids shown with tx(id)), so the checker can't see them as literals.
 export default [
+  // prediction confidence (src/components/PredictionCard.jsx)
+  'Still learning you', 'Fairly steady', 'Steady pattern',
   'Home', 'Cycle', 'Care', 'Haven', 'Me',
   // symptoms (Relief guides + period log), stored in English
   'Cramps', 'Lower back', 'Fatigue', 'Bloating', 'Headache', 'Low mood', 'Nausea', 'Tender breasts', 'Back ache', 'Tired', 'Moody', 'Cravings',

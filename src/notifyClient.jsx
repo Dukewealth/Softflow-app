@@ -24,11 +24,11 @@ export async function askPermission() {
 }
 const go = route => dispatchEvent(new CustomEvent('sf-go', { detail: route }))
 function showWeb(n) { try { const x = new Notification(n.title, { body: n.body, icon: '/icon-192.png', tag: 'sf-daily' }); x.onclick = () => { focus(); go(n.route); x.close() } } catch {} }
-const cycleOf = (c, profile) => c.sample ? null : { start: c.start, len: c.len, periodLen: profile.periodLen, ov: c.ov }
+const cycleOf = (c, profile) => c.sample ? null : { start: c.start, len: c.len, periodLen: c.periodLen, ov: c.ov, luteal: c.luteal }
 // mounted once in App: keeps the schedule in step with her logs, name and settings
 export function NotifyManager() {
   const { c, profile } = useCycle(); const [p] = useNotifyPrefs()
-  const cy = cycleOf(c, profile), sig = [p.on, p.quiet, p.morning, p.afternoon, p.evening, profile.name, profile.periodLen, cy && keyOf(cy.start), c.len, c.ov].join('|')
+  const cy = cycleOf(c, profile), sig = [p.on, p.quiet, p.morning, p.afternoon, p.evening, profile.name, c.periodLen, cy && keyOf(cy.start), c.len, c.ov, c.luteal].join('|')
   useEffect(() => {
     const list = cy ? plan({ cycle: cy, prefs: p, name: profile.name, days: 21 }) : []
     if (isNative) { scheduleDailyNative(list); return }

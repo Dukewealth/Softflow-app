@@ -1,5 +1,5 @@
 import { tx } from '../i18n.js'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { Avatar } from '../avatar'
 import { useReducedMotion } from 'framer-motion'
 import { QUOTES, todayIndex } from '../quotes'
@@ -17,7 +17,9 @@ import { useSvgId, Card, Avatars, SectionTitle, SectionHeader, StatTile, PhotoCa
 const PH = ['Menstrual', 'Follicular', 'Ovulatory', 'Luteal']
 const windowLine = c => { const [a, b] = c.fertile; if (c.day < a) return tx("Fertile window in {0} day{1}", [a - c.day, a - c.day > 1 ? 's' : '']); if (c.day <= b) { const l = b - c.day; return l ? tx("Fertile window · {0} day{1} left", [l, l > 1 ? 's' : '']) : tx("Fertile window · last day") } return tx("Period in about {0} day{1}", [c.toPeriod, c.toPeriod > 1 ? 's' : '']) }
 export default function Pulse({ go, active = true }) {
-  const { c } = useCycle(); const name = useName()
+  const { c, ovulations } = useCycle(); const name = useName()
+  // her own latest basal temperature (never a placeholder number)
+  const lastTemp = useMemo(() => { const t = [...(ovulations || [])].filter(o => parseFloat(o.temp) >= 35).sort((a, b) => b.date.localeCompare(a.date))[0]; return t ? String(t.temp).replace(',', '.') : '' }, [ovulations])
   const [filter, setFilter] = useState('All')
   const [added, setAdded] = useState(() => { try { return JSON.parse(localStorage.getItem('sf-day') || '[]') } catch { return [] } })
   const [open, setOpen] = useState(null)
@@ -62,7 +64,7 @@ export default function Pulse({ go, active = true }) {
     <SectionHeader title={tx("Today for you")} />
     <motion.div variants={stagger} className="grid grid-cols-3 gap-2">
       <StatTile tint={T.sage} onClick={() => setWater(w => w >= 8 ? 0 : w + 1)} className="h-[104px] cursor-pointer" visual={<DropFill level={water / 8} />} value={`${water}/8`} label={tx("glasses · tap")} />
-      <StatTile tint={T.pink} className="h-[104px]" visual={<Spark />} value="36.8°" label={tx("gentle temp rise")} />
+      <StatTile tint={T.pink} className="h-[104px]" visual={<Spark />} value={lastTemp ? `${lastTemp}°` : '–'} label={lastTemp ? tx("last temp logged") : tx("log a morning temp")} />
       <StatTile tint={T.lav} onClick={() => go?.('rhythm')} className="h-[104px] cursor-pointer" visual={<CycleRing day={c.day} total={c.len} size={40} />} value={c.late ? tx(c.late > 1 ? "{0} days late" : "{0} day late", [c.late]) : (c.sample ? '~' : '') + tx(c.toPeriod === 1 ? "{0} day" : "{0} days", [c.toPeriod])} label={c.late ? tx("that’s okay, love") : tx("until your period")} />
     </motion.div>
 

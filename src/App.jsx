@@ -47,10 +47,12 @@ export default function App() {
   const onPrivacy = path.startsWith('/privacy'), onSupport = path.startsWith('/support'), onTerms = path.startsWith('/terms'), onHelp = path.startsWith('/help'), onPlans = path.startsWith('/plans') && FLAGS.plansVisible, onDoc = onPrivacy || onSupport || onTerms || onHelp || onPlans, lost = !['/', '/index.html'].includes(path) && !path.startsWith('/install') && !onDoc
   const onInstall = path.startsWith('/install') || onDoc || lost
   useEffect(() => { document.title = onPrivacy ? tx("Privacy · Softflow") : onSupport ? tx("Help & support · Softflow") : onTerms ? tx("Terms of use · Softflow") : onHelp ? tx("Help & FAQ · Softflow") : onPlans ? tx("Plans · Softflow") : tab === 'profile' ? tx("Your profile · Softflow") : lost ? tx("Page not found · Softflow") : 'Softflow' }, [path, tab])
+  // First run: render onboarding ALONE. Home and the tabs aren't mounted until she finishes, so nothing can show through.
+  if (onboard) return <CycleProvider><Onboarding onDone={() => { scrollTo(0, 0); setOnboard(false) }} /><Intro /></CycleProvider>
   return (<CycleProvider>
     <div className="max-w-[430px] tab:max-w-[760px] wide:max-w-[960px] tab:px-8 mx-auto min-h-dvh relative bg-[#F5F3F8] pb-24 pt-4 px-4 safe overflow-x-hidden">
       <Blobs />
-      <div className="relative z-10" inert={onboard ? '' : undefined}>
+      <div className="relative z-10">
         {onInstall && <main>
         <Suspense fallback={null}>{path.startsWith('/install') && <InstallPage />}
         {onPrivacy && <Privacy />}
@@ -64,11 +66,10 @@ export default function App() {
             <Suspense fallback={<div className="min-h-screen" />}><Screen go={setTab} active={on} /></Suspense>
           </motion.main> })}
       </div>
-      <div inert={onboard ? '' : undefined}><Nav tab={onInstall ? '' : tab} setTab={setTab} /></div>
+      <Nav tab={onInstall ? '' : tab} setTab={setTab} />
       <CycleSheets />
       <NotifyManager />
-      {!onboard && tab === 'pulse' && !onInstall && <SoftGate inRelief={false} onboarding={onboard} />}
-      {onboard && <Onboarding onDone={() => { setOnboard(false); scrollTo(0, 0) }} />}
+      {tab === 'pulse' && !onInstall && <SoftGate inRelief={false} onboarding={false} />}
       <Intro />
     </div></CycleProvider>)
 }

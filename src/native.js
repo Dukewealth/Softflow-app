@@ -49,8 +49,8 @@ export async function scheduleNative({ profile, c }) {
   const p = await LocalNotifications.checkPermissions(); if (p.display !== 'granted') return
   const now = new Date(), list = []
   if (profile.periodReminder) { const d = at(addD(c.nextPeriod, -2), 9); if (d > now) list.push({ id: 101, title: tx("Softflow"), body: tx("Your period may start in about 2 days. Pack something soft for you, love 💜"), schedule: { at: d, allowWhileIdle: true } }) }
-  if (profile.ovulationReminder) { let d = at(addD(c.ovDate, -5), 9); if (d < now) d = at(addD(c.ovDate, c.len - 5), 9); list.push({ id: 102, title: tx("Softflow"), body: tx("Your fertile window may begin around today. Gentle reminder from your cycle."), schedule: { at: d, allowWhileIdle: true } }) }
-  if (profile.examReminder) { const last = c.periods.at(-1); let d = at(addD(last ? last.end || last.start : c.start, 4), 10); if (d < now) d = at(addD(c.nextPeriod, profile.periodLen + 3), 10)
+  if (profile.ovulationReminder) { let d = at(addD(c.ovDate, -5), 9); if (d < now) d = at(addD(c.nextPeriod, c.len - c.luteal - 5), 9); list.push({ id: 102, title: tx("Softflow"), body: tx("Your fertile window may begin around today. Gentle reminder from your cycle."), schedule: { at: d, allowWhileIdle: true } }) }
+  if (profile.examReminder) { const last = c.periods.at(-1); let d = at(addD(last ? last.end || last.start : c.start, 4), 10); if (d < now) d = at(addD(c.nextPeriod, c.periodLen + 3), 10)
     list.push({ id: 103, title: tx("Softflow"), body: tx("Time for your monthly breast self-check. Eight loving minutes for you."), schedule: { at: d, allowWhileIdle: true } }) }
   if (list.length) await LocalNotifications.schedule({ notifications: list })
 }

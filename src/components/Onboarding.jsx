@@ -24,7 +24,7 @@ export default function Onboarding({ onDone }) {
   const box = useRef(null), busy = useRef(false)
   // one step per tap, even on a fast double tap, and always start the new step at the top of the sheet
   const go = n => { if (busy.current || n < 0 || n > STEPS) return; busy.current = true; setTimeout(() => { busy.current = false }, 450)
-    document.activeElement?.blur?.(); setDir(n > i ? 1 : -1); setI(n); box.current?.scrollTo({ top: 0 }) }
+    document.activeElement?.blur?.(); setDir(n > i ? 1 : -1); setI(n); window.scrollTo({ top: 0 }) }
   // follow the visible viewport so the on-screen keyboard never covers the input or the Continue button
   const [vh, setVh] = useState(null)
   useEffect(() => { const vv = window.visualViewport; if (!vv) return; const h = () => setVh(vv.height < innerHeight - 80 ? vv.height : null); vv.addEventListener('resize', h); return () => vv.removeEventListener('resize', h) }, [])
@@ -77,10 +77,10 @@ export default function Onboarding({ onDone }) {
       <p className="text-[11px] text-muted mt-2 px-1">{tx("Reminders work while Softflow is open or installed on your home screen.")}</p></>,
   ]
   const done = i === STEPS
-  return <motion.div role="dialog" aria-modal="true" aria-label={tx("Welcome to Softflow setup")} ref={box} className="fixed inset-x-0 top-0 z-[150] bg-base overflow-y-auto overscroll-contain" initial={false} style={{ height: vh ?? '100dvh', pointerEvents: leaving ? 'none' : 'auto' }}
+  return <motion.div role="dialog" aria-modal="true" aria-label={tx("Welcome to Softflow setup")} ref={box} className="relative min-h-dvh w-full bg-base" initial={false} style={{ pointerEvents: leaving ? 'none' : 'auto' }}
     animate={leaving ? (reduce ? { opacity: 0 } : { opacity: 0, scale: 1.03, filter: 'blur(8px)' }) : { opacity: 1 }} transition={{ duration: reduce ? .2 : .45, ease: [.4, 0, .2, 1] }}>
     <Blobs />
-    <div className="relative max-w-[430px] tab:max-w-[560px] mx-auto min-h-full px-4 flex flex-col" style={{ paddingTop: 'calc(1rem + env(safe-area-inset-top))' }}>
+    <div className="relative max-w-[430px] tab:max-w-[560px] mx-auto min-h-dvh px-4 flex flex-col" style={{ paddingTop: 'calc(1rem + env(safe-area-inset-top))' }}>
       <div className="flex items-center gap-3 h-11">
         {!done && <div className="flex-1 flex gap-1.5" role="progressbar" aria-label={tx("Setup progress")} aria-valuemin={1} aria-valuemax={STEPS} aria-valuenow={i + 1}>
           {Array.from({ length: STEPS }).map((_, n) => <span key={n} className="flex-1 h-1.5 rounded-full bg-lav overflow-hidden"><motion.span className="block h-full bg-amethyst rounded-full" initial={false} animate={{ width: n <= i ? '100%' : '0%' }} transition={{ type: 'spring', stiffness: 200, damping: 30 }} /></span>)}</div>}

@@ -1,6 +1,7 @@
 // Pure planning logic for cycle-based daily notes (no React, no DOM): tested in tests/notify.test.mjs
 import { GREET, LINES, CHECKINS, INVITES } from './notifyMessages.js'
 import { tx } from './i18n.js'
+import { phaseIndex, MODEL } from './predict.js'
 export const DEFAULT_PREFS = { on: false, quiet: false, morning: '08:00', afternoon: '13:00', evening: '19:30', asked: false }
 const DAY = 864e5
 const mid = d => new Date(d.getFullYear(), d.getMonth(), d.getDate())
@@ -8,14 +9,14 @@ const diff = (a, b) => Math.round((Date.UTC(a.getFullYear(), a.getMonth(), a.get
 export const dayNum = d => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY)
 const okTime = t => /^([01]\d|2[0-3]):[0-5]\d$/.test(t || '')
 // phase of a date from the cycle model: 'period' | 'follicular' | 'ovulation' | 'luteal' | 'pre'
-export function phaseOn(date, { start, len = 28, periodLen = 5, ov }) {
+// same boundaries as every screen (src/predict.js phaseIndex); later cycles place ovulation `luteal` days before the next period
+export function phaseOn(date, { start, len = 28, periodLen = 5, ov, luteal = MODEL.luteal }) {
   const k = diff(date, start); if (k < 0) return null
-  const n = Math.floor(k / len), cd = (k % len) + 1, o = n === 0 && ov ? ov : Math.max(8, len - 14)
-  if (cd <= periodLen) return 'period'
+  const n = Math.floor(k / len), cd = (k % len) + 1, o = n === 0 && ov ? ov : Math.max(8, len - luteal + 1)
+  const i = phaseIndex(cd, o, periodLen)
+  if (i === 0) return 'period'
   if (len - cd + 1 <= 2) return 'pre'
-  if (cd <= o - 2) return 'follicular'
-  if (cd <= o + 2) return 'ovulation'
-  return 'luteal'
+  return ['period', 'follicular', 'ovulation', 'luteal'][i]
 }
 const pick = (arr, i) => arr[((i % arr.length) + arr.length) % arr.length]
 export function compose(phase, slot, name, day) {

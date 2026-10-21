@@ -9,7 +9,7 @@ export const HELP = [
     [tx("Does Softflow work offline?"), tx("Yes. After your first visit the app itself is saved on your phone, so logging, the calendar and the guides work without internet. Some photos and book covers need a connection the first time they load.")],
   ] },
   { g: tx("Your predictions"), qs: [
-    [tx("How are my dates predicted?"), tx("Softflow averages the length of your last few logged cycles (up to six). Until you’ve logged two periods, it uses the cycle length in Profile. Ovulation is estimated about 14 days before your next period, unless you’ve logged it.")],
+    [tx("How are my dates predicted?"), tx("Softflow learns from your own logged cycles, giving recent ones more weight and setting aside one-off odd gaps, like a missed log. Until you’ve logged a few periods, it leans on the cycle length in Profile. You see a likely window rather than one exact day, with a confidence level that grows as you log. Ovulation is counted back about 13 days from your next period, and a positive LH test, a temperature rise or peak mucus that you log makes it more personal. These are estimates, not birth control.")],
     [tx("My prediction looks off"), tx("Check your cycle and period length in Profile, and log your latest period start. Predictions are estimates and get closer as you log more cycles.")],
     [tx("Can I use Softflow as birth control?"), tx("Please don’t. Softflow is gentle education and estimates, not contraception or a medical device. Talk with your healthcare provider about birth control and fertility planning.")],
   ] },

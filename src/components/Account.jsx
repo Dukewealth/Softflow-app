@@ -38,7 +38,7 @@ const KEY = 'sf-gate'
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) } catch { return null } }
 export function SoftGate({ inRelief, onboarding }) {
   const { c, profile, periods } = useCycle(), today = keyOf()
-  const onPeriod = !c.sample && (phaseOn(new Date(), { start: c.start, len: c.len, periodLen: profile.periodLen, ov: c.ov }) === 'period' || periods.some(p => !p.end && p.start <= today && diffDays(new Date(), parseKey(p.start)) < profile.periodLen + 2)) // an open-ended log counts only for a few days
+  const onPeriod = !c.sample && (phaseOn(new Date(), { start: c.start, len: c.len, periodLen: c.periodLen, ov: c.ov, luteal: c.luteal }) === 'period' || periods.some(p => !p.end && p.start <= today && diffDays(new Date(), parseKey(p.start)) < profile.periodLen + 2)) // an open-ended log counts only for a few days
   const [open, setOpen] = useState(false), [acct, setAcct] = useState(false)
   useEffect(() => { let live = true
     loadMarker().then(m => { if (!live) return; const now = Date.now(); let s = load() || initial(m.first); s = { ...s, first: Math.min(s.first, m.first) }

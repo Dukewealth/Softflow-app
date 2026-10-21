@@ -8,14 +8,16 @@ import { useSvgId, Card, SectionHeader, PhotoCard, StatTile, Disclosure, LazyMou
 import { useJourney, JourneyPanel, AcademyCards, BadgeGrid, JourneyToast, LESSON_COUNT, BADGE_COUNT } from '../components/OvulationJourney'
 import SoftSheet from '../components/SoftSheet'
 import { useName, useCycle, addDays, fmt, parseKey } from '../cycle'
+import { phaseIndex } from '../predict.js'
+import PredictionCard from '../components/PredictionCard'
 import { LogActions, LogsList, CycleCalendarCard } from '../components/LogSheets'
 const hist6 = cy => cy.lens.length ? cy.lens.slice(-6).map((v, k, a) => [fmt(parseKey(cy.periods[cy.periods.length - a.length - 1 + k].start), { month: 'short' }), v]) : [['May', 29], ['Jun', 27], ['Jul', 28], ['Aug', 30], ['Sep', 28], ['Oct', 28]]
 
 // cycle length & ovulation day come from the cycle store (set at the top of Rhythm's render; one screen uses them)
-let CYCLE = 28, OV = 14, DAYS = Array.from({ length: 28 }, (_, i) => i + 1)
-const setShape = (len, ov) => { if (len !== CYCLE || ov !== OV) { CYCLE = len; OV = ov; DAYS = Array.from({ length: len }, (_, i) => i + 1) } }
-const range = i => [[1, 5], [6, OV - 2], [OV - 1, OV + 2], [OV + 3, CYCLE]][i]
-const phaseOf = d => d <= 5 ? 0 : d <= OV - 2 ? 1 : d <= OV + 2 ? 2 : 3
+let CYCLE = 28, OV = 16, PL = 5, DAYS = Array.from({ length: 28 }, (_, i) => i + 1)
+const setShape = (len, ov, pl = 5) => { PL = pl; if (len !== CYCLE || ov !== OV) { CYCLE = len; OV = ov; DAYS = Array.from({ length: len }, (_, i) => i + 1) } }
+const range = i => [[1, PL], [PL + 1, OV - 2], [OV - 1, OV + 2], [OV + 3, CYCLE]][i]
+const phaseOf = d => phaseIndex(d, OV, PL) // shared with every screen and the notifier
 // realistic per-day chance of pregnancy (peaks ~30% the day before ovulation)
 const chance = d => { const k = d - (OV - 1); return Math.max(.01, .3 * Math.exp(-(k * k) / 3.2)) }
 const estrogen = d => .15 + .8 * Math.exp(-((d - OV + 1) ** 2) / 10) + .35 * Math.exp(-((d - OV - 7) ** 2) / 14)
@@ -80,7 +82,7 @@ function SeasonCard({ p, i, here, onPick }) {
 }
 
 export default function Rhythm({ active }) {
-  const { c: cy } = useCycle(); setShape(cy.len, cy.ov); const name = useName(); const fwId = useSvgId('fw')
+  const { c: cy } = useCycle(); setShape(cy.len, Math.min(cy.len - 3, Math.max(8, cy.ov)), cy.periodLen); const name = useName(); const fwId = useSvgId('fw')
   const today = useMemo(() => new Date(), []), start = cy.start
   const dateOf = n => addDays(start, n - 1)
   const [sel, setSelRaw] = useState(cy.day);
@@ -116,6 +118,7 @@ export default function Rhythm({ active }) {
       <AnimatePresence mode="wait"><motion.p key={ph.name} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute right-3 bottom-3 max-w-[44%] text-[12px] font-bold text-plum bg-white/85 rounded-2xl px-3 py-2 leading-snug">{ph.line}</motion.p></AnimatePresence>
       <p className="absolute left-4 bottom-3 text-[10px] text-muted">{tx("Drag the ring to explore")}</p>
     </Card>
+    <PredictionCard className="mt-3" />
     <LogActions className="mt-3" />
 
     <SectionHeader title={tx("Explore your cycle")} sub={view === 'calendar' ? tx("Tap any day for details, swipe for other months.") : tx("Following Day {0}. Drag the ring or tap a date above.", [sel])} />
@@ -130,7 +133,7 @@ export default function Rhythm({ active }) {
       </>}
       {view === 'fertile' && <>
     <motion.div variants={stagger} className="grid grid-cols-2 gap-2">
-      <StatTile tint={TINT.pink} className="h-[132px] items-start" value={level[0]} label={<>chance of pregnancy {isToday ? tx("today") : tx("on Day {0}", [sel])} · {level[1].toLowerCase()}</>}
+      <StatTile tint={TINT.pink} className="h-[132px] items-start" value={level[0]} label={tx("chance of pregnancy {0} · {1}", [isToday ? tx("today") : tx("on Day {0}", [sel]), level[1].toLowerCase()])}
         visual={<svg width="96" height="54" viewBox="0 0 140 78" className="-mt-1"><path d="M6 72 A64 64 0 0 1 134 72" stroke="#fff" strokeWidth="12" fill="none" strokeLinecap="round" />
           <motion.path d="M6 72 A64 64 0 0 1 134 72" stroke="#C2416B" strokeWidth="12" fill="none" strokeLinecap="round" strokeDasharray={gC} initial={false} animate={{ strokeDashoffset: gC * (1 - frac) }} transition={{ type: 'spring', stiffness: 80, damping: 18 }} /></svg>} />
       <StatTile tint={TINT.lav} className="h-[132px]" value={cy.late && isToday ? tx("{0} days late", [cy.late]) : tx(toPeriod === 1 ? "{0} day" : "{0} days", [toPeriod])} label={tx("{0} · around {1}", [isToday ? tx('until your period') : tx("from Day {0}", [sel]), fmt(cy.nextPeriod)])}
@@ -163,7 +166,7 @@ export default function Rhythm({ active }) {
 
     <Card className="mt-3 p-4" style={{ background: TINT.sage + 'B3' }}>
       <p className="text-[13px] font-bold text-plum">{tx("Every body has its own rhythm 💚")}</p>
-      <p className="text-[12px] text-plum/75 mt-1 leading-relaxed">{tx("Cycles anywhere from 21 to 35 days are normal, and yours may shift with stress, sleep, travel or age. These are gentle estimates from a 28-day pattern — not a form of contraception and not medical advice. If something feels off, your doctor is always there for you.")}</p>
+      <p className="text-[12px] text-plum/75 mt-1 leading-relaxed">{tx("Cycles anywhere from 21 to 35 days are normal, and yours may shift with stress, sleep, travel or age. These are gentle estimates that learn from your own logs — not a form of contraception and not medical advice. If something feels off, your doctor is always there for you.")}</p>
     </Card>
 
     <SoftSheet open={sheet === 'academy'} onClose={() => setSheet(null)} title={tx("Ovulation Academy")} sub={tx("{0} of {1} learned · swipe through the lessons", [j.learned, LESSON_COUNT])}><AcademyCards j={j} /></SoftSheet>
