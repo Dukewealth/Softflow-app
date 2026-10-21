@@ -431,6 +431,7 @@ export default {
  "Free books won’t open": "Los libros gratis no se abren",
  "Free classic": "Clásico gratis",
  "Free classics from Standard Ebooks (CC0) and Project Gutenberg (public domain in the USA). Book covers from": "Clásicos gratis de Standard Ebooks (CC0) y del Proyecto Gutenberg (dominio público en EE. UU.). Portadas de libros de",
+ "Free classics from Standard Ebooks (CC0) and Project Gutenberg (public domain in the USA). Some book covers from": "Clásicos gratis de Standard Ebooks (CC0) y del Proyecto Gutenberg (dominio público en EE. UU.). Algunas portadas de libros de",
  "Free on iPhone and Android — install on as many devices as you like, and share it with the women you love.": "Gratis en iPhone y Android: instálala en todos los dispositivos que quieras y compártela con las mujeres que quieres.",
  "Free to read": "Gratis",
  "Free, private, no app store needed.": "Gratis, privada y sin tienda de apps.",
@@ -1387,5 +1388,6 @@ export default {
  "Your vagina cleans itself. Please don’t douche: it upsets healthy bacteria and can raise the risk of infection.": "Tu vagina se limpia sola. Evita las duchas vaginales: alteran las bacterias sanas y pueden aumentar el riesgo de infección.",
  "Your window has passed for this cycle. Rest and glow.": "Tu ventana ya pasó en este ciclo. Descansa y brilla.",
  "Your window opens in about {0} days.": "Tu ventana se abre en unos {0} días.",
- "z z": "z z"
+ "z z": "z z",
+ "Illustration of different natural breast shapes": "Ilustración de distintas formas naturales de pecho",
 }

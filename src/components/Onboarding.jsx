@@ -12,7 +12,7 @@ import { AvatarPicker } from '../avatar'
 // first run only: no logs yet and never onboarded
 export const needsOnboarding = () => { try { if (location.pathname !== '/' || localStorage.getItem('sf-onboarded')) return false
   const c = JSON.parse(localStorage.getItem('sf-cycle') || '{}'); return !(c.periods || []).length } catch { return false } }
-const PHOTOS = [[PX.obHello, tx("Woman smiling warmly in golden sunlight"), '50% 72%'], [PX.obName, tx("Smiling woman holding a notebook at home"), '50% 35%'], [PX.obCycle, tx("Smiling woman writing in her journal at home"), '50% 45%'], [PX.obRemind, tx("Smiling woman looking at her phone in a café"), '50% 30%']]
+const PHOTOS = [[PX.obHello, tx("Woman smiling warmly in golden sunlight"), '50% 35%'], [PX.obName, tx("Smiling woman holding a notebook at home"), '50% 35%'], [PX.obCycle, tx("Smiling woman writing in her journal at home"), '50% 45%'], [PX.obRemind, tx("Smiling woman looking at her phone in a café"), '50% 30%']]
 const STEPS = 4
 
 export default function Onboarding({ onDone }) {

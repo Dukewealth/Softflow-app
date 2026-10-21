@@ -8,8 +8,8 @@ const uses = {}
 const add = (id, where) => (uses[id] ||= []).push(where)
 for (const f of files) { let s = fs.readFileSync(f, 'utf8')
   if (f.endsWith('data.js')) s = s.replace(/export const ID = \{[\s\S]*?\n\}/, '').replace(/export const PX = \{[^}]*\}/, '') // definitions aren't uses
-  s.split('\n').forEach((l, i) => { if (/const PRELOAD/.test(l)) return; for (const m of l.matchAll(/photo-\d+-[0-9a-f]+/g)) add(m[0], `${f}:${i + 1}`); for (const m of l.matchAll(/ID\.(\w+)/g)) alias[m[1]] && add(alias[m[1]], `${f}:${i + 1}`)
-    for (const m of l.matchAll(/PX\.(\w+)/g)) pxAlias[m[1]] && add(pxAlias[m[1]], `${f}:${i + 1}`)
+  s.split('\n').forEach((l, i) => { if (/const PRELOAD/.test(l)) return; const isLocal = /const LOCAL/.test(l); for (const m of l.matchAll(/photo-\d+-[0-9a-f]+/g)) add(m[0], `${f}:${i + 1}`); for (const m of l.matchAll(/ID\.(\w+)/g)) alias[m[1]] && add(alias[m[1]], `${f}:${i + 1}`)
+    if (!isLocal) for (const m of l.matchAll(/PX\.(\w+)/g)) pxAlias[m[1]] && add(pxAlias[m[1]], `${f}:${i + 1}`)
     for (const m of l.matchAll(/images\.pexels\.com\/photos\/(\d+)/g)) add('pexels-' + m[1], `${f}:${i + 1}`)
     for (const m of l.matchAll(/['"`](\/images\/[\w.-]+)/g)) add(m[1], `${f}:${i + 1}`) }) }
 const dup = Object.entries(uses).filter(([, w]) => w.length > 1)

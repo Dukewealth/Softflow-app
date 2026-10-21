@@ -1,9 +1,9 @@
 import { tx } from './i18n.js'
 const u = (id, w = 600, h) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${Math.min(w, 600)}${h ? `&h=${h}` : ''}&q=70`
 export const ID = {
-  joy: 'photo-1508002366005-75a695ee2d17', denim: 'photo-1594744803329-e58b31de8bf5',
+  denim: 'photo-1594744803329-e58b31de8bf5',
   white: 'photo-1611432579699-484f7990b127', warm: 'photo-1567532939604-b6b5b0db2604',
-  office: 'photo-1573496359142-b8d87734a5a2', glasses: 'photo-1580489944761-15a19d654956',
+  glasses: 'photo-1580489944761-15a19d654956',
   sunny: 'photo-1546961329-78bef0414d7c', mug: 'photo-1758273239900-2f0e2e051027',
   water: 'photo-1731605746654-a4142a04ad20', walk: 'photo-1718545776716-786967b902b2', bed: 'photo-1547560444-e3a9cbe4419f',
   forest: 'photo-1688499154258-b15ed38b0dc0',
@@ -15,9 +15,11 @@ export { u }
 export const PX = { cramps: 5938354, back: 7298685, tired: 5591897, bloat: 3807733, obHello: 7186993, obName: 6779625, obCycle: 7005388, obRemind: 4350179,
   pTrack: 33359322, pProducts: 7691887, pHygiene: 6560306, pFood: 6120503, pMove: 7242885, pSex: 3756450, pPms: 6382615, pDoctor: 4266944,
   hBreath: 18208989, hFocus: 5908493, hGrow: 5237975 }
-export const px = (id, w = 600) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`
+// Self-hosted, approved replacements (public/images, webp at 2x). px() returns these for the ids below.
+export const LOCAL = { [PX.cramps]: '/images/care-cramps.webp', [PX.back]: '/images/care-back.webp', [PX.tired]: '/images/care-fatigue.webp', [PX.bloat]: '/images/care-bloating.webp', [PX.pSex]: '/images/lesson-sex.webp', [PX.pPms]: '/images/lesson-pmdd.webp', [PX.pDoctor]: '/images/lesson-checked.webp', [PX.obHello]: '/images/onboard-hello.webp' }
+export const px = (id, w = 600) => LOCAL[id] || `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`
 export const IMG = {
-  hero: u(ID.joy, 600), vinyl: u(ID.forest, 500), examIntro: u(ID.office, 600),
+  hero: '/images/hero.webp', vinyl: u(ID.forest, 500), examIntro: '/images/exam-intro.webp', breastShapes: '/images/breast-shapes.webp',
   avatars: [ID.curls, ID.denimCurls, ID.glasses].map(i => u(i, 80, 80)),
 }
 export const RITUALS = [

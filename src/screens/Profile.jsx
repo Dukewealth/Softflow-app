@@ -113,7 +113,7 @@ export default function Profile({ go }) {
             <li>{tx("Breast self-exam drawings: National Cancer Institute, public domain, via Wikimedia Commons.")}</li>
             <li>{tx("Exam patterns:")}{" "}<a href="https://commons.wikimedia.org/wiki/File:Blausen_0144_BreastSelfExam_3Methods.png" target="_blank" rel="noopener" className="font-bold text-amethyst underline">{tx("Blausen Medical")}</a>{tx(", CC BY 3.0.")}</li>
             <li>{tx("Cycle diagram:")}{" "}<a href="https://commons.wikimedia.org/wiki/File:MenstrualCycle2_en.svg" target="_blank" rel="noopener" className="font-bold text-amethyst underline">{tx("Isometrik")}</a>{tx(", CC BY-SA 3.0. Period lesson photos: Letícia Alvares, Kaboompics, Anna Tarazevich, Alesia Kozik, Blue Bird, Andrea Piacquadio, Liza Summer, Cedric Fauntleroy. Haven photos: José Cango, Kaboompics (Pexels).")}</li>
-            <li>{tx("Free classics from Standard Ebooks (CC0) and Project Gutenberg (public domain in the USA). Book covers from")}{" "}<a href="https://openlibrary.org" target="_blank" rel="noopener" className="font-bold text-amethyst underline">{tx("Open Library")}</a>{tx(". Health information is based on the NHS, ACOG, WHO, Mayo Clinic and the FDA.")}</li>
+            <li>{tx("Free classics from Standard Ebooks (CC0) and Project Gutenberg (public domain in the USA). Some book covers from")}{" "}<a href="https://openlibrary.org" target="_blank" rel="noopener" className="font-bold text-amethyst underline">{tx("Open Library")}</a>{tx(". Health information is based on the NHS, ACOG, WHO, Mayo Clinic and the FDA.")}</li>
           </ul><p className="text-[12px] text-muted mt-1.5">{tx("Thank you to every photographer and illustrator.")}</p>
         </div>
       </Disclosure>

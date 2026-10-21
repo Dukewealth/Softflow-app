@@ -1,6 +1,6 @@
 # Softflow image credits & licenses
 
-## Care symptom photos (Pexels License: free to use, no attribution required; credited anyway). Hotlinked from images.pexels.com with `auto=compress`.
+## Care symptom photos (Pexels License: free to use, no attribution required; credited anyway). Care photos are now self-hosted replacements (see below); the others are hotlinked from images.pexels.com with `auto=compress`.
 | Use | Photo | Photographer | Source |
 |---|---|---|---|
 | Cramps | Woman suffering from a stomach pain | Sora Shimazaki | https://www.pexels.com/photo/woman-suffering-from-a-stomach-pain-5938354/ |
@@ -46,8 +46,25 @@ All four are public domain in the USA. The reader text (`public/books/*.json`) i
 | The Prophet, Kahlil Gibran (1923) | Standard Ebooks, https://standardebooks.org/ebooks/kahlil-gibran/the-prophet | US public domain (published 1923); CC0 1.0 |
 | As a Man Thinketh, James Allen (1903) | Project Gutenberg eBook #4507, https://www.gutenberg.org/ebooks/4507 | US public domain; EPUB distributed under the Project Gutenberg License (included in the file). The in-app cover is typographic and original to Softflow. |
 
+## Approved replacement images (Oct 2026), self-hosted in `public/images/` as WebP at 2x
+Generated for Softflow, several as edited/re-imagined versions of the Pexels photos listed in this file (Pexels License; original photo ids kept in the file names). Originals are kept in `/workspace/softflow-image-replacements/orig/` (not shipped).
+| File | Use | Based on |
+|---|---|---|
+| exam-intro.webp | Breast check cover (`IMG.examIntro`) | Generated photo (breastcheck-cover-option3-photo) |
+| care-cramps.webp, care-back.webp, care-fatigue.webp, care-bloating.webp | Care relief cards and guides | Pexels 5938354, 7298685, 5591897, 3807733 (photographers above) |
+| lesson-sex.webp, lesson-pmdd.webp, lesson-checked.webp | Period lessons: Sex, PMS vs PMDD, Get checked | Pexels 3756450, 6382615, 4266944 |
+| hero.webp | Home hero (`IMG.hero`) | Generated (user-3) |
+| onboard-hello.webp | Onboarding welcome photo | Generated (user-2) |
+| breast-shapes.webp | Body literacy: "Every breast shape is normal" | Original illustration (user-4); a modest variant (user-4-modest) is kept as a fallback and not deployed |
+| cover-9781984818324/9780062870483/9781592858491/9781592408412.webp | Book covers: Burnout, In the FLO, The Gifts of Imperfection, Daring Greatly | Original typographic covers made for Softflow (not the publishers' covers) |
+The promo videos also use six generated scenes (`video-*.jpg`) based on Pexels 5938354, 7005388, 5591897, 33359322, 4350179 and 4266944.
+
+## Attribution lines (CC BY / CC BY-SA)
+- Breast self-exam patterns (`bse-pattern.webp`): "Blausen 0144 BreastSelfExam 3Methods" by Blausen Medical Communications, Inc. (Blausen.com staff, "Medical gallery of Blausen Medical 2014", WikiJournal of Medicine 1(2), doi:10.15347/wjm/2014.010), https://commons.wikimedia.org/wiki/File:Blausen_0144_BreastSelfExam_3Methods.png, licensed CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Cropped and converted to WebP.
+- Cycle diagram (`cycle-diagram.webp`): "MenstrualCycle2 en" by Isometrik, https://commons.wikimedia.org/wiki/File:MenstrualCycle2_en.svg, licensed CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Rasterised to WebP; the WebP is shared under the same CC BY-SA 3.0 licence.
+
 ## Book covers (Haven → Grow)
-Book covers come from the Open Library Covers API (https://openlibrary.org/dev/docs/api/covers) and are hotlinked from covers.openlibrary.org. Tapping a book opens an in-app summary. The summaries, key lessons and "try this" ideas are original Softflow writing, with no quoted text. The optional "Get the book" link goes to Open Library. The covers belong to their publishers and are shown only to identify each book.
+Four book covers are original Softflow designs (see above); the others (Atomic Habits, Period Power, Mindset) come from the Open Library Covers API (https://openlibrary.org/dev/docs/api/covers) and are hotlinked from covers.openlibrary.org. Tapping a book opens an in-app summary. The summaries, key lessons and "try this" ideas are original Softflow writing, with no quoted text. The optional "Get the book" link goes to Open Library. The covers belong to their publishers and are shown only to identify each book.
 
 ## Medical sources (Care → Your period, explained)
 NHS (nhs.uk: periods, heavy periods, period pain, PMS, PMDD, endometriosis, PCOS, TSS, iron-deficiency anaemia, vaginal health), ACOG (acog.org FAQs), WHO (anaemia, menstrual health), Mayo Clinic, and the FDA (tampons and pads). Every lesson links to its sources in-app.
