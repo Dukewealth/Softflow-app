@@ -15,8 +15,8 @@ export const GUIDES = {
   Cramps: { img: px(PX.cramps), pos: '50% 38%', alt: tx("Woman at home holding her lower belly through cramps"), why: tx("Warmth, movement and anti-inflammatories ease the squeezing of the uterine muscle."), tint: TINT.pink, src: [NHS_PAIN, ACOG_DYS, MAYO_CR], steps: [
     ['heat', tx("Warmth on your lower belly"), tx("Place a heat pad or hot-water bottle wrapped in a cloth just below your belly button. Warm, never hot. Keep it on for 15–20 minutes while you do the next steps."), 3, 'heatBelly'],
     ['child', tx("Child’s pose"), tx("Kneel, big toes together, knees wide. Sit back to your heels, reach your arms forward and rest your forehead down. Hold for 5–8 slow breaths, rest, then repeat twice."), 2, 'childPose'],
-    ['knees', 'Knees-to-chest', tx("Lie on your back and hug both knees in. Rock slowly side to side for 30 seconds. Rest, then repeat 3 times."), 2, 'kneesChest'],
-    ['catcow', 'Cat–cow', tx("On hands and knees: breathe in, let your belly drop and look up; breathe out, round your back and tuck your chin. 8–10 slow rounds."), 2, 'catCow'],
+    ['knees', tx("Knees-to-chest"), tx("Lie on your back and hug both knees in. Rock slowly side to side for 30 seconds. Rest, then repeat 3 times."), 2, 'kneesChest'],
+    ['catcow', tx("Cat–cow"), tx("On hands and knees: breathe in, let your belly drop and look up; breathe out, round your back and tuck your chin. 8–10 slow rounds."), 2, 'catCow'],
     ['massage', tx("Clockwise belly massage"), tx("Lie back. With flat fingertips and a little oil, make slow circles clockwise around your belly button, spiralling out to your lower belly. 2–3 minutes, gentle pressure."), 3, 'massageCw'],
     ['nsaid', tx("Pain relief, the smart way"), NSAID, 1, 'nsaid'],
     ['tea', tx("Warm drink and water"), tx("Sip warm water or ginger tea. Ginger has been shown to ease period pain for some people. Keep drinking water through the day."), 2, 'gingerTea']],

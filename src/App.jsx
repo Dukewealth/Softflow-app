@@ -1,20 +1,21 @@
 import { tx } from './i18n.js'
-import { useEffect, useLayoutEffect, useState, useCallback } from 'react'
+import { useEffect, useLayoutEffect, useState, useCallback, lazy, Suspense } from 'react'
 import { hideSplash } from './native'
 import { motion } from 'framer-motion'
 import Nav from './components/Nav'
 import { Blobs } from './components/ui'
 import { CycleProvider } from './cycle'
 import { CycleSheets } from './components/LogSheets'
-import InstallPage from './screens/InstallPage'
-import Privacy from './screens/Privacy'
-import { Support, Terms, Help } from './screens/Legal'
-import Profile from './screens/Profile'
+// Code-split: Home loads first; the other tabs and pages load on demand and are prefetched when the browser is idle.
+const load = { rhythm: () => import('./screens/Rhythm'), relief: () => import('./screens/Relief'), haven: () => import('./screens/Haven'), profile: () => import('./screens/Profile'), install: () => import('./screens/InstallPage'), privacy: () => import('./screens/Privacy'), legal: () => import('./screens/Legal') }
+const InstallPage = lazy(load.install), Privacy = lazy(load.privacy), Profile = lazy(load.profile)
+const Support = lazy(() => load.legal().then(m => ({ default: m.Support }))), Terms = lazy(() => load.legal().then(m => ({ default: m.Terms }))), Help = lazy(() => load.legal().then(m => ({ default: m.Help })))
 import Intro from './components/Intro'
 import { NotifyManager } from './notifyClient'
 import Onboarding, { needsOnboarding } from './components/Onboarding'
 import { Card } from './components/ui'
-import Pulse from './screens/Pulse'; import Rhythm from './screens/Rhythm'; import Relief from './screens/Relief'; import Haven from './screens/Haven'
+import Pulse from './screens/Pulse'
+const Rhythm = lazy(load.rhythm), Relief = lazy(load.relief), Haven = lazy(load.haven)
 import { IMG, PHASES, PX, px } from './data'
 const S = { pulse: Pulse, rhythm: Rhythm, relief: Relief, haven: Haven, profile: Profile }
 const ORDER = ['pulse', 'rhythm', 'relief', 'haven', 'profile']
@@ -33,7 +34,7 @@ export default function App() {
   useEffect(() => { const h = e => { const t = new URL(e.detail, location.origin).searchParams.get('tab'); if (ORDER.includes(t)) setTab(t) }; addEventListener('sf-go', h); return () => removeEventListener('sf-go', h) }, [])
   useEffect(() => {
     const idle = window.requestIdleCallback || (cb => setTimeout(cb, 1200))
-    const id = idle(() => { PRELOAD.forEach(src => { const i = new Image(); i.decoding = 'async'; i.src = src }) })
+    const id = idle(() => { Object.values(load).forEach(f => f()); PRELOAD.forEach(src => { const i = new Image(); i.decoding = 'async'; i.src = src }) })
     return () => (window.cancelIdleCallback || clearTimeout)(id)
   }, [])
   const setTab = useCallback(t => {
@@ -49,16 +50,16 @@ export default function App() {
       <Blobs />
       <div className="relative z-10">
         {onInstall && <main>
-        {path.startsWith('/install') && <InstallPage />}
+        <Suspense fallback={null}>{path.startsWith('/install') && <InstallPage />}
         {onPrivacy && <Privacy />}
         {onSupport && <Support />}
         {onTerms && <Terms />}
-        {onHelp && <Help />}
+        {onHelp && <Help />}</Suspense>
         {lost && <Card className="p-6 mt-10 text-center"><p className="text-4xl">🌸</p><h1 className="text-[22px] font-extrabold text-plum mt-2">{tx("This page drifted away")}</h1><p className="text-sm text-muted mt-1">{tx("The link may be old. Everything you logged is safe.")}</p>
           <button onClick={() => setTab('pulse')} className="mt-4 h-12 px-6 rounded-full bg-amethyst text-white font-bold text-sm shadow-md shadow-violet-300">{tx("Take me home")}</button></Card>}</main>}
         {ORDER.map(k => { if (!visited.has(k)) return null; const Screen = S[k], on = k === tab && !onInstall
           return <motion.main key={k} hidden={!on} aria-hidden={!on} initial={false} animate={{ opacity: on ? 1 : 0 }} transition={{ duration: .15 }}>
-            <Screen go={setTab} active={on} />
+            <Suspense fallback={<div className="min-h-screen" />}><Screen go={setTab} active={on} /></Suspense>
           </motion.main> })}
       </div>
       <Nav tab={onInstall ? '' : tab} setTab={setTab} />

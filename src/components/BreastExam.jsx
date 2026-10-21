@@ -8,7 +8,7 @@ import { Check, ChevronLeft, ChevronRight, Heart, BellRing, BellPlus, RotateCw, 
 import { IMG } from '../data'
 import { Card, SectionHeader, PhotoCard, PrimaryButton, Disclosure, IconMark, Clock, Tag, TINT, rise } from './ui'
 
-const STEPS = [
+export const STEPS = [
   { k: 'mirror', t: tx("Mirror Check"), time: tx("1 min"), img: '/images/bse-mirror.webp', alt: tx("Line drawing: woman standing with hands on hips, looking ahead as in a mirror"), tint: '#F5CFF0', d: tx("Stand relaxed, shoulders straight, hands on hips. Look for changes in size, shape, skin dimpling, redness or swelling.") },
   { k: 'arms', t: tx("Arms Raised"), time: tx("1 min"), img: '/images/bse-arms.webp', alt: tx("Line drawing: woman with both hands raised behind her head"), tint: '#C9B8F5', d: tx("Raise both arms overhead and look again — the same changes, plus any pulling of the skin as you move.") },
   { k: 'lying', t: tx("Lying Down Palpation"), time: tx("2 min"), img: '/images/bse-lying.webp', alt: tx("Line drawing: woman lying back with a folded towel under her shoulder, checking with flat fingers"), tint: '#D7F2E1', d: tx("Lie back with a pillow under one shoulder. Use the flat pads of your 3 middle fingers, with light, medium, then firm pressure.") },

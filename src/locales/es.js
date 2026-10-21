@@ -1390,4 +1390,6 @@ export default {
  "Your window opens in about {0} days.": "Tu ventana se abre en unos {0} días.",
  "z z": "z z",
  "Illustration of different natural breast shapes": "Ilustración de distintas formas naturales de pecho",
+ "Knees-to-chest": "Rodillas al pecho",
+ "Cat–cow": "Gato–vaca",
 }

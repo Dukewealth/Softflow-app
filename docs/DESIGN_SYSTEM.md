@@ -90,3 +90,7 @@ Phone (<600px) is the reference layout and must not change.
 - `wide` = 900px: column up to 960px, carousels/shelves show 3–4 cards.
 - The floating navbar stays centred at its phone width; background blobs fill the viewport.
 Defined in `tailwind.config.js` (`theme.extend.screens`). Use only these two prefixes; no other ad-hoc media queries.
+
+
+## Static /learn pages (SEO)
+The pre-rendered pages (`scripts/seo/prerender.mjs`) can't load the React components, so they use a small CSS block built from the same tokens: base `#F5F3F8` with the lav/blush/sage background blobs, plum text, muted secondary text, amethyst links and the pill primary button, Fraunces for the H1 and Plus Jakarta Sans for everything else, cards as white/72 glass with a 24px radius (rounded-3xl), and the language switcher as Chip-style pills (active = amethyst). Extension: none beyond reusing the tokens. If you change a token in `tailwind.config.js`, update the `CSS` constant there too.

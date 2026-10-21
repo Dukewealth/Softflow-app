@@ -6,7 +6,7 @@ import { Card, SectionHeader, Tag, Chip, TINT, MoreButton } from './ui'
 import { px, PX } from '../data'
 
 // Period education. Sources: NHS, ACOG, WHO, Mayo Clinic, FDA (see CREDITS.md)
-const L = [
+export const L = [
   { k: 'body', short: tx("Your body"), t: tx("What happens during your period"), img: '/images/cycle-diagram.webp', contain: true, alt: tx("Diagram of hormone levels, the ovary and the uterine lining across a 28-day cycle"), tint: TINT.lav,
     b: [tx("Each cycle, estrogen thickens the lining of your uterus, getting it ready for a possible pregnancy."), tx("After ovulation, progesterone keeps the lining in place. If no egg is fertilised, both hormones fall."), tx("That drop lets the lining shed. Your period is blood and tissue leaving through the vagina, usually for 2–7 days."), tx("Prostaglandins make the uterus squeeze to release the lining. Those squeezes are what you feel as cramps.")],
     src: [['ACOG', 'https://www.acog.org/womens-health/faqs/your-changing-body-puberty-in-girls'], ['NHS', 'https://www.nhs.uk/conditions/periods/']] },
@@ -35,7 +35,7 @@ const L = [
     b: [tx("Very heavy bleeding: soaking a pad or tampon every 1–2 hours, needing to double up, or bleeding longer than 7 days."), tx("Severe pain that stops your day, or pain during sex, which can be signs of endometriosis."), tx("No period for 3 months or more when you’re not pregnant."), tx("Irregular periods with acne or extra hair growth, which can point to PCOS.")],
     src: [[tx("NHS endometriosis"), 'https://www.nhs.uk/conditions/endometriosis/'], [tx("NHS PCOS"), 'https://www.nhs.uk/conditions/polycystic-ovary-syndrome-pcos/'], ['ACOG', 'https://www.acog.org/womens-health/faqs/heavy-menstrual-bleeding']], doctor: true },
 ]
-const MYTHS = [
+export const MYTHS = [
   [tx("You can’t get pregnant on your period."), tx("You can. Sperm can live up to 5 days, so sex late in a period can lead to pregnancy.")],
   [tx("Douching keeps you clean."), tx("Your vagina cleans itself. Douching can upset its balance and cause infections.")],
   [tx("You lose litres of blood."), tx("Usually only 20–90 ml in a whole period, about 1–5 tablespoons.")],

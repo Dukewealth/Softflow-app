@@ -7,6 +7,8 @@ export const LANGS = [{ id: 'en', name: 'English' }, { id: 'fr', name: 'Françai
 const DICTS = { fr, es }
 const ls = (() => { try { return globalThis.localStorage } catch { return null } })()
 const detect = () => {
+  const q = (() => { try { return new URLSearchParams(globalThis.location?.search || '').get('lang') } catch { return null } })() // ?lang=fr from the /learn pages and hreflang links
+  if (q && (q === 'en' || DICTS[q])) { ls?.setItem('sf-lang', q); return q }
   const saved = ls?.getItem('sf-lang'); if (saved && (saved === 'en' || DICTS[saved])) return saved
   const nav = [].concat(globalThis.navigator?.languages || globalThis.navigator?.language || [])
   for (const l of nav) { const b = String(l).slice(0, 2).toLowerCase(); if (b === 'en' || DICTS[b]) return b }
