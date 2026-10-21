@@ -1,5 +1,6 @@
 import { tx, LANG } from '../i18n.js'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { track } from '../analytics'
 import { motion } from 'framer-motion'
 import { Check, Sparkles, Crown, Leaf, HeartPulse } from 'lucide-react'
 import { Card, IconMark, Segmented, Tag, PrimaryButton, SecondaryButton, TINT, stagger, rise } from '../components/ui'
@@ -12,6 +13,7 @@ const regionName = cc => { try { return new Intl.DisplayNames([LANG], { type: 'r
 // Plans & prices. While payments are off (FLAGS.payments), prices are shown as "coming soon" and nothing can be bought.
 export default function Plans() {
   const [period, setPeriod] = useState('month')
+  useEffect(() => { track('plans_viewed') }, [])
   const cc = useMemo(() => detectCountry({ langs: [].concat(navigator.languages || navigator.language || []) }), [])
   const p = useMemo(() => priceFor(cc), [cc]), cur = entitlement()
   const money = n => fmtPrice(n, p.currency, LANG, cc)

@@ -7,7 +7,7 @@ Verified by searching all of `src/` and `index.html` for URLs and `fetch(`:
 - `covers.openlibrary.org`: book cover images
 - `fetch()` is only used for files bundled in the app (`/books/*.json`, `/books/*.epub`)
 - Every other domain (nhs.uk, acog.org, mayoclinic.org, who.int, fda.gov, standardebooks.org, gutenberg.org, openlibrary.org, commons.wikimedia.org, unsplash.com, pexels.com) is a **link the user taps**; it opens in the in-app browser.
-- No analytics, crash reporting, ads SDKs, accounts or a backend. No user data is sent anywhere.
+- No crash reporting, ads SDKs, accounts or a backend. **Web only for now:** optional, anonymous usage analytics (PostHog EU, see docs/ANALYTICS.md). Native builds don’t include a PostHog key yet; when they do, declare "App interactions, not linked to the user, analytics, not tracking" in Play Data safety and the iOS privacy manifest.
 - Storage: `localStorage` in the WebView (native: WKWebView / Android WebView) plus `UserDefaults` / SharedPreferences used internally by Capacitor and its plugins (declared in the privacy manifest).
 - Native permissions: notifications, plus camera/photos only when she adds a profile photo (the photo is shrunk and kept in local storage; never uploaded). iOS usage strings: NSCameraUsageDescription, NSPhotoLibraryUsageDescription. Android: INTERNET, POST_NOTIFICATIONS, CAMERA (optional feature), VIBRATE, RECEIVE_BOOT_COMPLETED, WAKE_LOCK (reminders survive reboot). SCHEDULE_EXACT_ALARM is removed explicitly.
 

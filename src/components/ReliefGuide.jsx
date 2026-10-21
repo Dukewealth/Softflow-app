@@ -1,5 +1,6 @@
 import { tx } from '../i18n.js'
 import { useEffect, useState } from 'react'
+import { track } from '../analytics'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { Check, ChevronLeft, ChevronRight, Play, Pause, RotateCcw, AlertCircle, Timer, BookOpen } from 'lucide-react'
 import { Card, PrimaryButton, Tag, Clock, TINT } from './ui'
@@ -82,7 +83,7 @@ export default function ReliefGuide({ sym }) {
   const [done, setDoneAll] = useState(() => { try { return JSON.parse(localStorage.getItem('sf-relief-done') || '{}') } catch { return {} } })
   const mine = done[sym] || [], setMine = f => setDoneAll(d => { const n = { ...d, [sym]: f(d[sym] || []) }; localStorage.setItem('sf-relief-done', JSON.stringify(n)); return n })
   const [mode, setMode] = useState(null), [left, setLeft] = useState(0), [run, setRun] = useState(false) // mode: 'session' | 'step'
-  useEffect(() => { setI(0); setMode(null); setRun(false) }, [sym])
+  useEffect(() => { setI(0); setMode(null); setRun(false); track('feature_used', { feature: 'relief_guide_opened', id: String(sym).toLowerCase().replace(/[^a-z0-9]+/g, '_') }) }, [sym])
   const ends = steps.reduce((a, s) => [...a, (a.at(-1) || 0) + s[3] * 60], []), TOTAL = ends.at(-1)
   useEffect(() => { if (!run) return; const t = setInterval(() => setLeft(l => { if (l <= 1) { setRun(false); try { navigator.vibrate?.(150) } catch {} return 0 } return l - 1 }), 1000); return () => clearInterval(t) }, [run])
   // session: follow the timer through the steps

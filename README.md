@@ -26,6 +26,7 @@ npm run build && npm run preview    # production build on http://localhost:4173
 | [docs/SEO.md](docs/SEO.md) | SEO & AEO: pre-rendered /learn pages, sitemap, robots, llms.txt, JSON-LD, IndexNow, and the Search Console / Bing steps |
 | [docs/PRICING.md](docs/PRICING.md) | Plans, local prices, billing (RevenueCat/Paystack), device trial marker, and what to set up |
 | [docs/ACCOUNTS.md](docs/ACCOUNTS.md) | The soft sign-up card rules and the Supabase accounts setup |
+| [docs/ANALYTICS.md](docs/ANALYTICS.md) | Optional anonymous usage analytics (PostHog EU): what is sent, consent, DAU/MAU/retention dashboards, CSV export |
 | [SECURITY.md](SECURITY.md) | Security headers, input validation, Android/iOS hardening, reporting |
 | [CREDITS.md](CREDITS.md) | Photo, illustration and book credits |
 | [store/README_STORES.md](store/README_STORES.md) | App Store and Google Play submission checklist |

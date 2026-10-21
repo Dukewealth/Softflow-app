@@ -1,10 +1,11 @@
 # Security at Softflow
 
-Softflow has no accounts, no server and no analytics. Everything a user logs stays on her device, so the main risks are the code we ship to it and how that code is delivered.
+Softflow has no accounts and no server of its own. Everything a user logs stays on her device; the only thing that can leave it is optional, anonymous usage counts (see below), so the main risks are the code we ship to it and how that code is delivered.
 
 ## Data
-- Cycle logs, settings and the optional profile photo live only in the app's local storage (the browser, or the iOS/Android WebView). Nothing is sent anywhere.
-- The only network requests are for photos (images.unsplash.com, images.pexels.com), fonts (Google Fonts) and book covers (covers.openlibrary.org, which redirects to archive.org).
+- Cycle logs, settings and the optional profile photo live only in the app's local storage (the browser, or the iOS/Android WebView). None of it is sent anywhere.
+- **Anonymous usage analytics (optional, `src/analytics.js`, details in `docs/ANALYTICS.md`):** PostHog EU cloud (`eu.i.posthog.com`, or `VITE_POSTHOG_HOST`). Off entirely unless `VITE_POSTHOG_KEY` is set at build time, and only sent while the user's "Share anonymous usage" switch is on (off by default in EU/EEA/UK time zones, on elsewhere with a clear note; changeable in onboarding and Profile). Random ID in localStorage, no cookies, no autocapture, no session recording, no heatmaps, no surveys, no external PostHog scripts, no person profiles, GeoIP disabled, IP/URL/referrer/title properties stripped before sending. Events and their properties are allow-listed (`EVENTS`) and values must be short ids (`/^[a-z0-9_.-]{1,40}$/`, no dates), so names, photos, dates, symptoms and notes cannot be sent; `tests/analytics.test.mjs` checks this. Turning the switch off stops sending and clears the PostHog ID.
+- The other network requests are for photos (images.unsplash.com, images.pexels.com), fonts (Google Fonts) and book covers (covers.openlibrary.org, which redirects to archive.org).
 - Backups are files the user saves herself. A restore accepts only a Softflow JSON backup under 5 MB. Keys must look like `sf-…`, values are size-capped, damaged JSON is dropped, cycle entries are repaired (missing lists filled in, entries without valid dates removed), and the photo must be a small inline JPEG/PNG/WebP.
 - Profile photos must be an image type under 20 MB. They are cropped and **re-encoded** to a fresh ≤320 px JPEG, which also strips metadata such as GPS.
 - Android: `allowBackup="false"` plus data-extraction rules, so health data is not copied to cloud backups or device transfers.
@@ -12,7 +13,7 @@ Softflow has no accounts, no server and no analytics. Everything a user logs sta
 
 ## Web delivery (Vercel)
 Headers are set in `vercel.json` for every path. `scripts/security-headers.mjs` generates them and `npm run build` fails if they go stale:
-- **Content-Security-Policy:** `default-src 'self'`. Scripts are limited to our own files plus the two inline boot scripts, allowed by their exact SHA-256 hash. Images, fonts and connections are limited to the CDNs above. `object-src 'none'`, `frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'self'`, `upgrade-insecure-requests`.
+- **Content-Security-Policy:** `default-src 'self'`. Scripts are limited to our own files plus the two inline boot scripts, allowed by their exact SHA-256 hash. Images, fonts and connections are limited to the CDNs above, plus the analytics host in `connect-src`. `object-src 'none'`, `frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'self'`, `upgrade-insecure-requests`.
   - `style-src 'unsafe-inline'` is needed because React and framer-motion set inline style attributes.
 - **HSTS:** two years, includeSubDomains, preload.
 - **Also set:**
@@ -31,7 +32,7 @@ Headers are set in `vercel.json` for every path. `scripts/security-headers.mjs` 
   - WebView debugging is off in release.
 - **iOS:**
   - App Transport Security is on, with no exceptions.
-  - The privacy manifest declares no tracking and no collected data.
+  - The privacy manifest declares no tracking and no collected data. **Before** shipping a native build with a PostHog key, update it (and Google Play's Data safety form) to declare "Product interaction / app interactions, not linked to identity, not used for tracking, analytics purpose".
 - **Signing:** the upload keystore and its password are kept outside the repository (`/home/box/secrets`) and are never committed.
 
 ## Dependencies & secrets

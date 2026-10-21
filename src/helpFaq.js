@@ -21,6 +21,7 @@ export const HELP = [
   { g: tx("Your data"), qs: [
     [tx("Where is my data?"), tx("Only on your phone. Softflow has no account and no server, so we can’t see, recover or reset your logs for you.")],
     [tx("Moving to a new phone"), tx("Open Profile → “Back up my data” to save a small file. On the new phone, open Profile → “Restore or start fresh” → “Restore from backup” and pick that file.")],
+    [tx("Does Softflow collect usage data?"), tx("Only if “Share anonymous usage” is on in Profile: anonymous counts like “the app was opened” or “the Care tab was viewed”, with a random ID, no cookies and no IP address. Never your name, photo, dates, symptoms or notes. It’s off by default in the EU and UK, and you can switch it off any time.")],
     [tx("Does Softflow remember this device?"), tx("Only a tiny, anonymous marker: when Softflow was first opened and whether a free trial was used, so trials stay fair. On Android it’s a one-way hash of the device ID, and on iPhone it’s kept in the Keychain. It holds no name, logs or personal data.")],
     [tx("Merge or Replace?"), tx("When you restore, you’ll see what’s inside the file first. Merge adds the backup to what’s already on this phone. Replace swaps everything for the backup.")],
     [tx("How do I delete everything?"), tx("Profile → “Restore or start fresh” → “Delete all my data”. It removes every log, note, badge and setting from this device and can’t be undone, so back up first if you might want it later.")],

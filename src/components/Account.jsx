@@ -8,6 +8,7 @@ import { IconMark, PrimaryButton, SecondaryButton, TINT, stagger, rise } from '.
 import { FLAGS } from '../flags'
 import { magicLink, oauth, signedIn } from '../auth'
 import { initial, startSession, eligible, markShown } from '../softGate'
+import { track } from '../analytics'
 import { loadMarker } from '../trialMarker'
 import { useCycle, keyOf, diffDays, parseKey } from '../cycle'
 import { phaseOn } from '../notify'
@@ -43,10 +44,10 @@ export function SoftGate({ inRelief, onboarding }) {
   useEffect(() => { let live = true
     loadMarker().then(m => { if (!live) return; const now = Date.now(); let s = load() || initial(m.first); s = { ...s, first: Math.min(s.first, m.first) }
       if (!sessionStorage.getItem('sf-session')) { s = startSession(s, now); sessionStorage.setItem('sf-session', '1') }
-      if (!sessionStorage.getItem('sf-gate-seen') && eligible(s, now, { onPeriod, inRelief, onboarding, signedIn: signedIn() })) { s = markShown(s, now); sessionStorage.setItem('sf-gate-seen', '1'); setTimeout(() => live && setOpen(true), 1500) }
+      if (!sessionStorage.getItem('sf-gate-seen') && eligible(s, now, { onPeriod, inRelief, onboarding, signedIn: signedIn() })) { s = markShown(s, now); sessionStorage.setItem('sf-gate-seen', '1'); setTimeout(() => { if (live) { setOpen(true); track('signup_card_shown') } }, 1500) }
       localStorage.setItem(KEY, JSON.stringify(s)) }).catch(() => {})
     return () => { live = false } }, [onPeriod, inRelief, onboarding])
-  const later = () => { setOpen(false); const s = load(); if (s) localStorage.setItem(KEY, JSON.stringify({ ...s, dismissed: Date.now() })) }
+  const later = () => { setOpen(false); track('signup_card_dismissed'); const s = load(); if (s) localStorage.setItem(KEY, JSON.stringify({ ...s, dismissed: Date.now() })) }
   return <>{createPortal(<AnimatePresence>{open && <Sheet key="gate" title={tx("Make Softflow yours everywhere")} sub={tx("No account is needed to keep using Softflow.")} onClose={later}
     footer={<div className="flex gap-2"><SecondaryButton className="flex-1" onClick={later}>{tx("Maybe later")}</SecondaryButton><PrimaryButton className="flex-1" onClick={() => { setOpen(false); setAcct(true) }}>{tx("Create account")}</PrimaryButton></div>}>
     <motion.div variants={stagger} initial="hidden" animate="show"><Benefits /></motion.div></Sheet>}</AnimatePresence>, document.body)}

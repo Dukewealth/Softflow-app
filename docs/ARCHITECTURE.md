@@ -6,7 +6,7 @@ Softflow is a mobile-first cycle and wellness app. It is a single-page **React**
 - **Android** app (Capacitor 8 wrapper, `app.softflow.cycle`, minSdk 24 / Android 7.0, targetSdk 36).
 - **iOS** app (Capacitor 8 wrapper, built in the cloud; see [RELEASE.md](RELEASE.md)).
 
-There is **no backend, no account and no analytics**. Everything a user logs lives in the browser's / web view's `localStorage` on her device. See [SECURITY.md](../SECURITY.md).
+There is **no backend and no account**; optional anonymous usage counts go to PostHog only with consent (see [ANALYTICS.md](ANALYTICS.md)). Everything a user logs lives in the browser's / web view's `localStorage` on her device. See [SECURITY.md](../SECURITY.md).
 
 ## Stack
 

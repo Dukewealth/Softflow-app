@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node --test tests/notify.test.mjs tests/pricing.test.mjs tests/name.test.mjs tests/predict.test.mjs && node scripts/i18n/check.mjs && vite build && node scripts/seo/prerender.mjs && node scripts/security-headers.mjs",
-    "test": "node --test tests/notify.test.mjs tests/pricing.test.mjs tests/name.test.mjs tests/predict.test.mjs",
+    "build": "node --test tests/notify.test.mjs tests/pricing.test.mjs tests/name.test.mjs tests/analytics.test.mjs tests/predict.test.mjs && node scripts/i18n/check.mjs && vite build && node scripts/seo/prerender.mjs && node scripts/security-headers.mjs",
+    "test": "node --test tests/notify.test.mjs tests/pricing.test.mjs tests/name.test.mjs tests/analytics.test.mjs tests/predict.test.mjs",
     "preview": "vite preview --port 4173"
   },
   "dependencies": {
@@ -25,6 +25,7 @@
     "dompurify": "^3.4.17",
     "framer-motion": "^11.11.0",
     "lucide-react": "^0.453.0",
+    "posthog-js": "^1.438.13",
     "qrcode": "^1.5.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"

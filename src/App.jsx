@@ -16,6 +16,9 @@ import Onboarding, { needsOnboarding } from './components/Onboarding'
 import { Card } from './components/ui'
 import { SoftGate } from './components/Account'
 import { FLAGS } from './flags'
+import { track, pageview, APP_VERSION } from './analytics'
+import { isNative, platformName } from './native'
+import { LANG } from './i18n.js'
 import Pulse from './screens/Pulse'
 const Rhythm = lazy(load.rhythm), Relief = lazy(load.relief), Haven = lazy(load.haven)
 import { IMG, PHASES, PX, px } from './data'
@@ -32,6 +35,8 @@ export default function App() {
   const [path, setPath] = useState(location.pathname)
   const [onboard, setOnboard] = useState(needsOnboarding)
   const scrolls = useState(() => ({}))[0]
+  // anonymous usage (no-op without a key or consent): one app_open per launch, a pageview per tab shown
+  useEffect(() => { const pwa = matchMedia?.('(display-mode: standalone)').matches || navigator.standalone; track('app_open', { platform: isNative ? platformName : pwa ? 'pwa' : 'web', language: LANG, app_version: APP_VERSION }) }, [])
   useEffect(() => { const h = () => { if (location.pathname.startsWith('/profile')) { history.replaceState(null, '', '/?tab=profile'); setPath('/'); setTab('profile'); return } setPath(location.pathname) }; addEventListener('popstate', h); return () => removeEventListener('popstate', h) }, [])
   useEffect(() => { const h = e => { const t = new URL(e.detail, location.origin).searchParams.get('tab'); if (ORDER.includes(t)) setTab(t) }; addEventListener('sf-go', h); return () => removeEventListener('sf-go', h) }, [])
   useEffect(() => {
@@ -46,6 +51,7 @@ export default function App() {
   }, [])
   const onPrivacy = path.startsWith('/privacy'), onSupport = path.startsWith('/support'), onTerms = path.startsWith('/terms'), onHelp = path.startsWith('/help'), onPlans = path.startsWith('/plans') && FLAGS.plansVisible, onDoc = onPrivacy || onSupport || onTerms || onHelp || onPlans, lost = !['/', '/index.html'].includes(path) && !path.startsWith('/install') && !onDoc
   const onInstall = path.startsWith('/install') || onDoc || lost
+  useEffect(() => { if (!onboard && !onInstall) pageview(tab) }, [tab, onInstall, onboard])
   useEffect(() => { document.title = onPrivacy ? tx("Privacy · Softflow") : onSupport ? tx("Help & support · Softflow") : onTerms ? tx("Terms of use · Softflow") : onHelp ? tx("Help & FAQ · Softflow") : onPlans ? tx("Plans · Softflow") : tab === 'profile' ? tx("Your profile · Softflow") : lost ? tx("Page not found · Softflow") : 'Softflow' }, [path, tab])
   // First run: render onboarding ALONE. Home and the tabs aren't mounted until she finishes, so nothing can show through.
   if (onboard) return <CycleProvider><Onboarding onDone={() => { scrollTo(0, 0); setOnboard(false) }} /><Intro /></CycleProvider>

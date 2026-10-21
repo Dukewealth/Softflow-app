@@ -44,7 +44,7 @@ GENTLE REMINDERS
 • Optional reminders before your period, for your fertile window and for your monthly self-exam, scheduled on your phone
 
 PRIVATE BY DESIGN
-• No account, no ads, no analytics, no tracking
+• No account, no ads, no tracking; optional anonymous usage counts only
 • Your logs never leave your phone. Back them up to a file you keep, and restore them on a new phone
 • Delete everything at any time
 

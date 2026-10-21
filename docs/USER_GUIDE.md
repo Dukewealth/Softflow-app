@@ -102,7 +102,7 @@ A quiet corner just for you.
 ## 8. Your privacy
 Your cycle is yours.
 - **Everything stays on your phone.** Softflow has no account and no server holding your logs.
-- **No tracking, no ads, no selling data.**
+- **No ads, no selling data, and never your health data in analytics.** If “Share anonymous usage” is on (Profile → Privacy & about), Softflow sends anonymous counts like “the app was opened”, with no name, dates or health data. It’s off by default in the EU and UK, and you can switch it off any time.
 - Because we never hold a copy, **we can't see, recover or reset your data.** That's why backups matter.
 - Photos and book covers load from image services (Unsplash, Pexels, Open Library). Your health logs are never sent with them.
 - You can read the full note at **Me → Your data stays on your phone**, or at /privacy.

@@ -8,6 +8,9 @@ import { Stepper, Toggle, askNotify } from '../screens/Profile'
 import { useCycle, keyOf, parseKey, addDays, fmt } from '../cycle'
 import { px, PX } from '../data'
 import { AvatarPicker } from '../avatar'
+import { track, consented, setConsent } from '../analytics'
+import { BarChart3 } from 'lucide-react'
+import { LANG } from '../i18n.js'
 import { cleanName, limitName, NAME_INPUT, isSubmitKey } from '../name'
 
 // first run only: no logs yet and never onboarded
@@ -30,7 +33,7 @@ export default function Onboarding({ onDone }) {
   useEffect(() => { const vv = window.visualViewport; if (!vv) return; const h = () => setVh(vv.height < innerHeight - 80 ? vv.height : null); vv.addEventListener('resize', h); return () => vv.removeEventListener('resize', h) }, [])
   // the keyboard only changes bottom padding; nothing above the name field moves while she types
   const kb = vh !== null
-  const [dateErr, setDateErr] = useState(''); const [photoMsg, setPhotoMsg] = useState('')
+  const [usage, setUsage] = useState(consented); const [dateErr, setDateErr] = useState(''); const [photoMsg, setPhotoMsg] = useState('')
   const pickDate = val => { if (!val) { setDateErr(''); return setF(x => ({ ...x, last: '' })) }
     if (val > today) return setDateErr(tx("That date is in the future. Pick today or earlier."))
     if (val < min) return setDateErr(tx("Pick a date in the last 3 months, or tap Not sure."))
@@ -40,7 +43,7 @@ export default function Onboarding({ onDone }) {
       if (name) try { localStorage.setItem('sf-name-set', '1') } catch {}
       setProfile({ name, cycleLen: f.cycleLen, periodLen: f.periodLen, examReminder: f.examReminder, periodReminder: f.periodReminder })
       if (f.last && !f.unsure) { const end = addDays(parseKey(f.last), f.periodLen - 1), today = new Date(); savePeriod({ start: f.last, end: keyOf(end > today ? today : end), flow: 'Medium', symptoms: [], note: '' }) } }
-    try { localStorage.setItem('sf-onboarded', '1') } catch {}; setLeaving(true); setTimeout(onDone, reduce ? 200 : 460) }
+    try { localStorage.setItem('sf-onboarded', '1') } catch {}; track('onboarding_completed', { language: LANG }); setLeaving(true); setTimeout(onDone, reduce ? 200 : 460) }
   const toggle = async k => { const next = !f[k]; setF(x => ({ ...x, [k]: next })); if (next) await askNotify() }
   const v = { enter: d => reduce ? { opacity: 0 } : { opacity: 0, x: d * 48, filter: 'blur(6px)' }, show: { opacity: 1, x: 0, filter: 'blur(0px)' }, exit: d => reduce ? { opacity: 0 } : { opacity: 0, x: d * -48, filter: 'blur(6px)' } }
   const name = cleanName(f.name) || profile.name
@@ -73,7 +76,8 @@ export default function Onboarding({ onDone }) {
       <div className="flex flex-col gap-2 mt-3">
         <Card className="p-3 flex items-center gap-3"><IconMark tint={TINT.pink}><Droplet size={22} className="text-[#C2416B]" /></IconMark><div className="flex-1 min-w-0"><p className="font-bold text-plum text-sm">{tx("Period coming")}</p><p className="text-[11px] text-muted">{tx("About 2 days before")}</p></div><Toggle label={tx("Period coming reminder")} on={f.periodReminder} onClick={() => toggle('periodReminder')} /></Card>
         <Card className="p-3 flex items-center gap-3"><IconMark tint={TINT.sand}><BellRing size={22} className="text-amethyst" /></IconMark><div className="flex-1 min-w-0"><p className="font-bold text-plum text-sm">{tx("Breast check")}</p><p className="text-[11px] text-muted">{tx("3–5 days after your period")}</p></div><Toggle label={tx("Breast check reminder")} on={f.examReminder} onClick={() => toggle('examReminder')} /></Card>
-        <Card className="p-3 flex items-center gap-3" style={{ background: TINT.sage + 'B3' }}><IconMark tint="#FFFFFF"><ShieldCheck size={22} className="text-[#15803D]" /></IconMark><p className="flex-1 text-[12px] text-plum leading-snug"><b>{tx("Your data stays on your phone.")}</b>{" "}{tx("No account, no tracking, nothing sent anywhere.")}</p></Card></div>
+        <Card className="p-3 flex items-center gap-3" style={{ background: TINT.sage + 'B3' }}><IconMark tint="#FFFFFF"><ShieldCheck size={22} className="text-[#15803D]" /></IconMark><p className="flex-1 text-[12px] text-plum leading-snug"><b>{tx("Your data stays on your phone.")}</b>{" "}{tx("No account, and your health data is never sent anywhere.")}</p></Card></div>
+      <Card className="p-3 flex items-center gap-3 mt-2"><IconMark tint={TINT.lav}><BarChart3 size={22} className="text-amethyst" /></IconMark><div className="flex-1 min-w-0"><p className="font-bold text-plum text-sm">{tx("Share anonymous usage")}</p><p className="text-[11px] text-muted">{tx("Anonymous counts help us improve Softflow. Never your name, dates or health data.")}</p></div><Toggle label={tx("Share anonymous usage")} on={usage} onClick={() => { setConsent(!usage); setUsage(!usage) }} /></Card>
       <p className="text-[11px] text-muted mt-2 px-1">{tx("Reminders work while Softflow is open or installed on your home screen.")}</p></>,
   ]
   const done = i === STEPS

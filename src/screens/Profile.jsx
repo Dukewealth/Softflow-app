@@ -9,6 +9,8 @@ import { DeleteData } from '../components/DeleteData'
 import { useCycle, fmt, parseKey, SIGNS } from '../cycle'
 import { IMG } from '../data'
 import { FLAGS } from '../flags'
+import { consented, setConsent } from '../analytics'
+import { BarChart3 } from 'lucide-react'
 import { AccountSheet } from '../components/Account'
 import { signedIn } from '../auth'
 import pkg from '../../package.json'
@@ -18,6 +20,10 @@ import { DailyNotesCard } from '../notifyClient'
 import { InstallRow } from '../components/InstallKit'
 import { isNative, askNotifyNative, shareNative } from '../native'
 export const nav = to => { history.pushState({ sfIn: 1 }, '', to); dispatchEvent(new PopStateEvent('popstate')); scrollTo(0, 0) }
+// Anonymous usage switch (see src/analytics.js): counts app opens and screens only, never health data.
+function UsageRow() { const [on, setOn] = useState(consented)
+  return <div id="usage"><Row tint={TINT.lav} icon={<BarChart3 size={22} className="text-amethyst" />} title={tx("Share anonymous usage")} sub={on ? tx("On · only which screens are opened, never your name, dates or health data") : tx("Off · helps us see how many people use Softflow. Never your name, dates or health data")}
+    right={<Toggle label={tx("Share anonymous usage")} on={on} onClick={() => { setConsent(!on); setOn(!on) }} />} /></div> }
 const Row = ({ icon, tint, title, sub, right }) => <Card className="p-3.5 flex items-center gap-3"><IconMark tint={tint}>{icon}</IconMark>
   <div className="flex-1 min-w-0"><p className="font-bold text-plum text-sm">{title}</p>{sub && <p className="text-[12px] text-muted leading-snug">{sub}</p>}</div>{right}</Card>
 const LinkRow = ({ to, ...p }) => <motion.a variants={rise} whileTap={{ scale: .98 }} href={to} onClick={e => { e.preventDefault(); nav(to) }} className="block"><Row {...p} right={<span className="w-11 h-11 rounded-full bg-amethyst text-white grid place-items-center shadow-md shadow-violet-300 shrink-0"><ArrowUpRight size={16} /></span>} /></motion.a>
@@ -109,7 +115,8 @@ export default function Profile({ go }) {
     <AccountSheet open={acct} onClose={() => setAcct(false)} />
     <SectionHeader title={tx("Privacy & about")} />
     <div className="flex flex-col gap-2.5 tab:grid tab:grid-cols-2 tab:items-start">
-    <LinkRow to="/privacy" tint={TINT.sage} icon={<ShieldCheck size={22} className="text-[#15803D]" />} title={tx("Your data stays on your phone")} sub={tx("No accounts, no tracking. Read the full privacy note.")} />
+    <LinkRow to="/privacy" tint={TINT.sage} icon={<ShieldCheck size={22} className="text-[#15803D]" />} title={tx("Your data stays on your phone")} sub={tx("Your health data never leaves this phone. Read the full privacy note.")} />
+    <UsageRow />
     <LinkRow to="/help" tint={TINT.lav} icon={<MessageCircleQuestion size={22} className="text-amethyst" />} title={tx("Help & FAQ")} sub={tx("Answers about logging, predictions, reminders and backups")} />
     <LinkRow to="/support" tint={TINT.sand} icon={<LifeBuoy size={22} className="text-amethyst" />} title={tx("Support & terms")} sub={tx("How to reach us, and the terms of use")} />
       {!isNative && <InstallRow />}

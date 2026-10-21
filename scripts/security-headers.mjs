@@ -7,13 +7,15 @@ import crypto from 'crypto'
 const html = fs.readFileSync('dist/index.html', 'utf8')
 const hashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${crypto.createHash('sha256').update(m[1]).digest('base64')}'`)
 const IMG = ['https://images.unsplash.com', 'https://images.pexels.com', 'https://covers.openlibrary.org', 'https://archive.org', 'https://*.archive.org']
+// Anonymous usage analytics (src/analytics.js): PostHog EU by default, or VITE_POSTHOG_HOST
+const PH = (process.env.VITE_POSTHOG_HOST || 'https://eu.i.posthog.com').replace(/\/+$/, '')
 const csp = [
   "default-src 'self'",
   `script-src 'self' ${hashes.join(' ')}`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com", // React/framer-motion set style attributes
   `img-src 'self' data: blob: ${IMG.join(' ')}`,
   "font-src 'self' https://fonts.gstatic.com",
-  `connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com ${IMG.join(' ')}`, // the service worker caches these
+  `connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com ${IMG.join(' ')} ${PH}`, // SW caches the image hosts; PH = analytics endpoint
   "media-src 'self' blob:", "worker-src 'self'", "manifest-src 'self'",
   "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-src 'none'", "frame-ancestors 'none'", 'upgrade-insecure-requests',
 ].join('; ')

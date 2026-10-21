@@ -7,6 +7,7 @@ import { px, PX } from '../data'
 import { Card, SectionHeader, Chip, Clock, Tag, LazyMount, TINT, stagger, rise, Segmented, Pane, EntryCard } from '../components/ui'
 import SoftSheet from '../components/SoftSheet'
 import BreastExam from '../components/BreastExam'
+import { track } from '../analytics'
 import PeriodEd from '../components/PeriodEd'
 import BodyLiteracy from '../components/BodyLiteracy'
 
@@ -27,7 +28,7 @@ const FLAGS = [
 
 export default function Relief() {
   const name = useName()
-  const [sym, setSym] = useState('Cramps'); const [view, setView] = useState('relief'); const [doc, setDoc] = useState(false)
+  const [sym, setSym] = useState('Cramps'); const [view, setView] = useState('relief'); useEffect(() => { if (view !== 'relief') track('feature_used', { feature: view === 'breast' ? 'breast_check_opened' : 'lessons_opened' }) }, [view]); const [doc, setDoc] = useState(false)
   useEffect(() => { const h = () => setDoc(true); addEventListener('sf-doctor', h); return () => removeEventListener('sf-doctor', h) }, [])
   return (<motion.div variants={stagger} initial="hidden" animate="show">
     <header><p className="text-xs text-muted">{tx("Care for you, {0}", [name])}</p>
