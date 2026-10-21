@@ -169,6 +169,6 @@ export function FocusSection() {
         <motion.span animate={{ rotate: open ? 180 : 0 }} className="w-9 h-9 rounded-full bg-white/70 grid place-items-center text-muted"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="m6 9 6 6 6-6"/></svg></motion.span></button>
     </Card>
     <AnimatePresence initial={false}>{open && <motion.div id="focus-body" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 30 }} className="overflow-hidden">
-      <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-2.5 pt-2.5"><Habits /><EnergyPlan /><FocusTimer /></motion.div></motion.div>}</AnimatePresence>
+      <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-2.5 pt-2.5 wide:grid wide:grid-cols-2 wide:items-start"><Habits /><EnergyPlan /><FocusTimer /></motion.div></motion.div>}</AnimatePresence>
   </>
 }

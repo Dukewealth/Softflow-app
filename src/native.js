@@ -22,6 +22,8 @@ export async function nativeInit() {
     const b = e.target.closest?.('button, [role=switch], [role=radio]'); if (!b || b.disabled) return
     if (b.matches('[aria-pressed], [role=switch], [role=radio], [aria-checked]') || /\bbg-amethyst\b/.test(b.className)) haptic()
   }, { passive: true })
+  try { const { LocalNotifications } = await import('@capacitor/local-notifications')
+    LocalNotifications.addListener('localNotificationActionPerformed', a => { const r = a?.notification?.extra?.route; if (r) dispatchEvent(new CustomEvent('sf-go', { detail: r })) }) } catch {}
   App.addListener('backButton', ({ canGoBack }) => { if (canGoBack && location.pathname !== '/') history.back(); else App.minimizeApp() })
 }
 export async function hideSplash() { if (!isNative) return; try { const { SplashScreen } = await import('@capacitor/splash-screen'); await SplashScreen.hide({ fadeOutDuration: 0 }) } catch {} }
@@ -61,4 +63,14 @@ export async function saveFileNative(name, text) {
   const [{ Filesystem, Directory, Encoding }, { Share }] = await Promise.all([import('@capacitor/filesystem'), import('@capacitor/share')])
   const r = await Filesystem.writeFile({ path: name, data: text, directory: Directory.Cache, encoding: Encoding.UTF8 })
   await Share.share({ title: 'Softflow backup', files: [r.uri], dialogTitle: 'Save your Softflow backup' })
+}
+
+// daily cycle notes (ids 2000+), planned by src/notify.js; replaces the previous schedule each time
+export async function scheduleDailyNative(list) {
+  if (!isNative) return
+  const { LocalNotifications } = await import('@capacitor/local-notifications')
+  try { const pend = await LocalNotifications.getPending(); const old = pend.notifications.filter(n => n.id >= 2000 && n.id < 2200).map(n => ({ id: n.id })); if (old.length) await LocalNotifications.cancel({ notifications: old }) } catch {}
+  if (!list.length) return
+  const p = await LocalNotifications.checkPermissions(); if (p.display !== 'granted') return
+  await LocalNotifications.schedule({ notifications: list.slice(0, 55).map(n => ({ id: n.id, title: n.title, body: n.body, extra: { route: n.route }, schedule: { at: n.at, allowWhileIdle: true } })) })
 }

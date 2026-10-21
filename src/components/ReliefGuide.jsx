@@ -105,7 +105,7 @@ export default function ReliefGuide({ sym }) {
           {mode === 'session' && run ? <><Pause size={15} />Pause</> : <><Play size={15} />{mode === 'session' && left ? 'Resume' : 'Start'}</>}</motion.button>
       </div>
     </div>
-    <div className="relative h-[220px] overflow-hidden" style={{ background: flagSlide ? '#FBE4EE' : '#F1ECFB' }}>
+    <div className="relative h-[220px] tab:h-[280px] overflow-hidden" style={{ background: flagSlide ? '#FBE4EE' : '#F1ECFB' }}>
       <AnimatePresence initial={false} custom={dir} mode="popLayout">
         <motion.div key={sym + i} className="absolute inset-0 grid place-items-center" drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={.25}
           onDragEnd={(_, { offset }) => { if (offset.x < -60) go(i + 1); else if (offset.x > 60) go(i - 1) }}

@@ -1,11 +1,12 @@
 {
   "name": "softflow",
   "private": true,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/security-headers.mjs",
+    "build": "node --test tests/notify.test.mjs && vite build && node scripts/security-headers.mjs",
+    "test": "node --test tests/notify.test.mjs",
     "preview": "vite preview --port 4173"
   },
   "dependencies": {

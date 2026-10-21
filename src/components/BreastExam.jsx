@@ -48,7 +48,7 @@ export default function BreastExam() {
       <PrimaryButton onClick={() => { setStarted(true); setI(Math.min(done.length, STEPS.length - 1)) }} className="mt-3 w-full flex items-center justify-center gap-2"><Heart size={16} className="fill-white" />{done.length && !complete ? 'Continue your check' : 'Start your check'}</PrimaryButton>
     </PhotoCard> :
     <Card className="overflow-hidden" data-shot="exam">
-      <div className="relative h-[300px] overflow-hidden">
+      <div className="relative h-[300px] tab:h-[400px] overflow-hidden">
         <AnimatePresence initial={false} custom={dir} mode="popLayout">
           <motion.div key={i} custom={dir} className="absolute inset-0" drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={.25}
             onDragEnd={(_, { offset }) => { if (offset.x < -60) go(i + 1); else if (offset.x > 60) go(i - 1) }}
@@ -74,7 +74,7 @@ export default function BreastExam() {
       </div>
     </Card>}
 
-    <div className="flex flex-col gap-2.5 mt-3">
+    <div className="flex flex-col gap-2.5 mt-3 tab:grid tab:grid-cols-2 tab:items-start">
       <Disclosure title="Your checklist" sub={status} icon={<IconMark tint={TINT.lav}><ListChecks size={22} className="text-amethyst" /></IconMark>} open={openList} setOpen={setOpenList}>
         <div className="relative px-3 pb-3">
           <div className="flex flex-col gap-1">{STEPS.map((x, n) => { const on = done.includes(x.k)

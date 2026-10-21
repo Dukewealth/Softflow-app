@@ -18,7 +18,7 @@ export default function Privacy() {
     <header><button onClick={() => history.state?.sfIn ? history.back() : goHome()} className="text-xs font-semibold text-amethyst min-h-[44px]">← Back to Softflow</button>
       <h1 className="text-[28px] font-extrabold text-plum tracking-tight leading-tight">Privacy & your data</h1>
       <p className="text-sm text-muted">Short, honest and in plain words. Last updated October 2026.</p></header>
-    <div className="flex flex-col gap-2.5 mt-4">{ITEMS.map(([I, t, h, b]) => <Card key={h} className="p-4 flex gap-3"><IconMark tint={t}><I size={22} className="text-amethyst" /></IconMark>
+    <div className="flex flex-col gap-2.5 mt-4 tab:grid tab:grid-cols-2 tab:items-start">{ITEMS.map(([I, t, h, b]) => <Card key={h} className="p-4 flex gap-3"><IconMark tint={t}><I size={22} className="text-amethyst" /></IconMark>
       <div><p className="font-bold text-plum text-sm">{h}</p><p className="text-[12px] text-muted mt-1 leading-relaxed">{b}</p></div></Card>)}</div>
     <SectionHeader title="Back up, restore or delete" />
     <motion.a variants={rise} whileTap={{ scale: .98 }} href="/profile" onClick={e => { e.preventDefault(); history.pushState({ sfIn: 1 }, '', '/profile'); dispatchEvent(new PopStateEvent('popstate')); setTimeout(() => document.getElementById('backup')?.scrollIntoView({ block: 'start' }), 300) }} className="block">

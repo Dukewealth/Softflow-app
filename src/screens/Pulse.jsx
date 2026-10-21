@@ -9,6 +9,7 @@ import { useCycle, useName } from '../cycle'
 import { LogActions } from '../components/LogSheets'
 import { InstallCard } from '../components/InstallKit'
 import { isNative } from '../native'
+import { NotifyInvite } from '../notifyClient'
 import { BackupNudge } from '../components/Backup'
 import { useSvgId, Card, Avatars, SectionTitle, SectionHeader, StatTile, PhotoCard, TINT as T, WeekStrip, Clock, ArrowBtn, stagger, rise, press, CycleRing, DropFill, Spark } from '../components/ui'
 
@@ -39,7 +40,7 @@ export default function Pulse({ go, active = true }) {
     </header>
     <WeekStrip />
 
-    <motion.div variants={rise} className="mt-4 relative h-[212px] rounded-[32px] overflow-hidden shadow-sm" style={{ background: 'linear-gradient(135deg,#B8A2F0,#9C82EA)' }}>
+    <motion.div variants={rise} className="mt-4 relative h-[212px] tab:h-[300px] wide:h-[340px] rounded-[32px] overflow-hidden shadow-sm" style={{ background: 'linear-gradient(135deg,#B8A2F0,#9C82EA)' }}>
       <div className="absolute -right-14 -top-10 w-64 h-64 rounded-full bg-white/15" />
       <img decoding="async" fetchpriority="high" src={IMG.hero} alt="Smiling woman" className="absolute right-0 bottom-0 h-full w-[46%] object-cover object-top [mask-image:linear-gradient(to_right,transparent,black_30%)]" />
       <div className="relative p-5 flex flex-col h-full w-[60%] min-w-0">
@@ -54,6 +55,7 @@ export default function Pulse({ go, active = true }) {
 
     <LogActions className="mt-3" />
     {!isNative && <InstallCard />}
+    <NotifyInvite />
     <BackupNudge onGo={() => { history.pushState({ sfIn: 1 }, '', '/profile'); dispatchEvent(new PopStateEvent('popstate')); setTimeout(() => document.getElementById('backup')?.scrollIntoView({ block: 'start' }), 350) }} />
 
     <SectionHeader title="Today for you" />
@@ -74,7 +76,7 @@ export default function Pulse({ go, active = true }) {
           <span className={`relative text-[10px] font-semibold mt-1 leading-none ${on ? 'text-amethyst' : 'text-muted'}`}>{count(f.k)} {count(f.k) === 1 ? 'idea' : 'ideas'}</span>
         </motion.button> })}
     </motion.div>
-    <motion.div layout className="flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-pl-4 -mx-4 px-4 pt-3 pb-2">
+    <motion.div layout className="flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-pl-4 -mx-4 px-4 pt-3 pb-2 tab:grid tab:grid-cols-2 wide:grid-cols-3 tab:overflow-visible tab:mx-0 tab:px-0 tab:[&>*]:w-auto">
       <AnimatePresence mode="popLayout">
         {list.map((c, i) => { const on = added.includes(c.id)
           return <PhotoCard layout key={c.id} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0, transition: { delay: i * .05 } }} exit={{ opacity: 0, scale: .94 }}
@@ -111,7 +113,7 @@ function CheckIn({ onClose, onSave, initial }) {
   return (<>
     <motion.div className="fixed inset-0 bg-plum/30 backdrop-blur-sm z-[60]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
     <motion.div role="dialog" aria-label="Daily check-in" initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-      className="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto bg-white rounded-t-[32px] z-[70] p-5" style={{ paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))' }}>
+      className="fixed bottom-0 left-0 right-0 max-w-[430px] tab:max-w-[560px] mx-auto bg-white rounded-t-[32px] z-[70] p-5" style={{ paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))' }}>
       <div className="w-10 h-1.5 bg-gray-200 rounded-full mx-auto mb-3" />
       <div className="flex justify-between items-center"><h3 className="text-xl font-extrabold text-plum">Hi {name}, how are you?</h3>
         <button onClick={onClose} aria-label="Close" className="w-11 h-11 rounded-full bg-base grid place-items-center"><X size={18} /></button></div>

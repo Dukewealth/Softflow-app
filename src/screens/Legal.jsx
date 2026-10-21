@@ -14,7 +14,7 @@ const Page = ({ title, sub, items, children }) => <motion.div variants={stagger}
   <header><button onClick={back} className="text-xs font-semibold text-amethyst min-h-[44px]">← Back to Softflow</button>
     <h1 className="text-[28px] font-extrabold text-plum tracking-tight leading-tight">{title}</h1>
     <p className="text-sm text-muted">{sub}</p></header>
-  <div className="flex flex-col gap-2.5 mt-4">{items.map(x => <Item key={x.h} {...x} />)}</div>
+  <div className="flex flex-col gap-2.5 mt-4 tab:grid tab:grid-cols-2 tab:items-start">{items.map(x => <Item key={x.h} {...x} />)}</div>
   {children}
 </motion.div>
 
@@ -65,7 +65,7 @@ const Q = ({ q, a, t }) => { const [open, setOpen] = useState(false)
 export function Help() {
   return <Page title="Help & FAQ" sub="Gentle answers to the questions we hear most." items={[]}>
     {HELP.map((g, gi) => <section key={g.g}><SectionHeader title={g.g} />
-      <div className="flex flex-col gap-2.5">{g.qs.map(([q, a]) => <Q key={q} q={q} a={a} t={TINTS[gi % 4]} />)}</div></section>)}
+      <div className="flex flex-col gap-2.5 tab:grid tab:grid-cols-2 tab:items-start">{g.qs.map(([q, a]) => <Q key={q} q={q} a={a} t={TINTS[gi % 4]} />)}</div></section>)}
     <SectionHeader title="Still stuck?" />
     <div className="flex flex-col gap-2.5">
       <DocLink to="/support" I={LifeBuoy} t={TINT.lav} h="Help & support" sub="How to reach us" />

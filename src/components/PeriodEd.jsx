@@ -64,7 +64,7 @@ export default function PeriodEd() {
     <div role="group" aria-label="Period lessons" className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 pb-3">
       {L.map((x, n) => <Chip key={x.k} group="lesson" aria-pressed={n === i} active={n === i} onClick={() => go(n)}>{x.short}</Chip>)}</div>
     <Card className="overflow-hidden" data-shot="period">
-      <div className="relative h-[190px] overflow-hidden" style={{ background: l.contain ? '#fff' : l.tint }}>
+      <div className="relative h-[190px] tab:h-[260px] overflow-hidden" style={{ background: l.contain ? '#fff' : l.tint }}>
         <AnimatePresence initial={false} custom={dir} mode="popLayout">
           <motion.div key={i} custom={dir} className="absolute inset-0" drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={.25}
             onDragEnd={(_, { offset }) => { if (offset.x < -60) go(i + 1); else if (offset.x > 60) go(i - 1) }}

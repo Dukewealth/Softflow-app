@@ -76,7 +76,7 @@ export default function Onboarding({ onDone }) {
   return <motion.div role="dialog" aria-label="Welcome to Softflow setup" ref={box} className="fixed inset-x-0 top-0 z-[150] bg-base overflow-y-auto overscroll-contain" initial={false} style={{ height: vh ?? '100dvh', pointerEvents: leaving ? 'none' : 'auto' }}
     animate={leaving ? (reduce ? { opacity: 0 } : { opacity: 0, scale: 1.03, filter: 'blur(8px)' }) : { opacity: 1 }} transition={{ duration: reduce ? .2 : .45, ease: [.4, 0, .2, 1] }}>
     <Blobs />
-    <div className="relative max-w-[430px] mx-auto min-h-full px-4 flex flex-col" style={{ paddingTop: 'calc(1rem + env(safe-area-inset-top))' }}>
+    <div className="relative max-w-[430px] tab:max-w-[560px] mx-auto min-h-full px-4 flex flex-col" style={{ paddingTop: 'calc(1rem + env(safe-area-inset-top))' }}>
       <div className="flex items-center gap-3 h-11">
         {!done && <div className="flex-1 flex gap-1.5" role="progressbar" aria-label="Setup progress" aria-valuemin={1} aria-valuemax={STEPS} aria-valuenow={i + 1}>
           {Array.from({ length: STEPS }).map((_, n) => <span key={n} className="flex-1 h-1.5 rounded-full bg-lav overflow-hidden"><motion.span className="block h-full bg-amethyst rounded-full" initial={false} animate={{ width: n <= i ? '100%' : '0%' }} transition={{ type: 'spring', stiffness: 200, damping: 30 }} /></span>)}</div>}

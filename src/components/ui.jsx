@@ -48,7 +48,7 @@ export function WeekStrip({ active, onPick }) {
       <span className={`relative text-[10px] ${on ? 'text-white' : 'text-muted'}`}>{d.toLocaleDateString('en', { weekday: 'short' })}</span>
       <span className="relative text-[15px] font-bold">{d.getDate()}</span></motion.button> })}</motion.div>
 }
-export const Blobs = () => <div aria-hidden className="pointer-events-none fixed inset-0 max-w-[430px] mx-auto overflow-hidden -z-0">
+export const Blobs = () => <div aria-hidden className="pointer-events-none fixed inset-0 max-w-[430px] tab:max-w-none mx-auto overflow-hidden -z-0">
   {[['#D9C9FF','-8%','-6%',260],['#FFD3E4','55%','18%',240],['#C9F0DA','-10%','52%',260],['#E4D8FF','60%','72%',280]].map(([c,x,y,s],i)=>
   <motion.div key={i} className="absolute rounded-full blur-3xl opacity-70" style={{ background: c, left: x, top: y, width: s, height: s }} />)}</div>
 
@@ -66,7 +66,7 @@ export const SectionHeader = ({ title, sub, action, onAction, right }) => (
 export const Tag = ({ children, className = '' }) => <span className={`text-[10px] font-bold bg-white/85 text-plum px-2.5 py-1 rounded-full whitespace-nowrap ${className}`}>{children}</span>
 export const PhotoCard = ({ img, alt = '', tint = TINT.lav, tag, badge, title, meta, children, className = '', w = 'w-[min(78vw,300px)]', ...p }) => (
   <motion.div {...p} className={`relative snap-start shrink-0 ${w} rounded-[28px] overflow-hidden shadow-sm border border-white/60 flex flex-col ${className}`} style={{ background: tint }}>
-    <div className="relative h-[140px] shrink-0"><img decoding="async" loading="lazy" src={img} alt={alt} className="absolute inset-0 w-full h-full object-cover object-[50%_25%]" />
+    <div className="relative h-[140px] tab:h-[170px] shrink-0"><img decoding="async" loading="lazy" src={img} alt={alt} className="absolute inset-0 w-full h-full object-cover object-[50%_25%]" />
       {tag && <Tag className="absolute left-3 top-3">{tag}</Tag>}{badge && <span className="absolute right-3 top-3">{badge}</span>}</div>
     <div className="p-4 flex flex-col flex-1 min-h-0">
       <div className="flex items-center justify-between gap-2"><h3 className="font-extrabold text-plum text-[16px] leading-tight">{title}</h3>{meta && <Clock>{meta}</Clock>}</div>

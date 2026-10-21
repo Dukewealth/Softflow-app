@@ -1,0 +1,92 @@
+// Daily cycle notes: warm, brief, no medical claims. Every note = greeting + one kind line + a check-in + an invite into the app.
+// Edit freely; keep each pool at 7+ lines so consecutive days never repeat.
+export const GREET = {
+  morning: n => `Good morning, ${n} 🌸`,
+  afternoon: n => `Hi ${n}, just checking in 💜`,
+  evening: n => `Good evening, ${n} 🌙`,
+}
+export const LINES = {
+  'period-morning': [
+    'Go gently today. Your body is doing real work.',
+    'A warm drink and a slow start are more than allowed.',
+    'Today can be soft. Small steps count.',
+    'Keep something warm close by and take it easy.',
+    'Rest is productive today, love.',
+    'Comfy clothes, water nearby, kindness on.',
+    'You don’t have to push through. Let today be lighter.',
+    'Your period is here. Be extra kind to yourself.',
+  ],
+  'period-afternoon': [
+    'A quick sip of water and a stretch could feel nice.',
+    'A warm pad and five slow breaths can be a lovely pause.',
+    'Halfway through the day. You’re doing well.',
+    'If you can, step outside for a little fresh air.',
+    'A gentle snack and a moment to sit down are welcome.',
+    'Loosen your shoulders, unclench your jaw, breathe out.',
+    'It’s okay to say no to one thing today.',
+    'A little movement, like a slow walk, can feel soothing.',
+  ],
+  'period-evening': [
+    'Time to wind down. Something warm and an early night?',
+    'You made it through today. That’s enough.',
+    'A cosy blanket and a calm playlist are calling.',
+    'Let the evening be slow and soft.',
+    'Lights low, screens down, rest well tonight.',
+    'Thank your body for today, and let it rest.',
+    'A warm shower and a gentle stretch before bed may help.',
+    'Tomorrow is a fresh, gentle start.',
+  ],
+  follicular: [
+    'Fresh energy is often rising this week.',
+    'A lovely time to start something new.',
+    'Ideas may flow easily now. Jot one down.',
+    'Your inner spring is here. Plan something you love.',
+    'A good week to try a new class, recipe or route.',
+    'Curious and lighter? Follow that feeling today.',
+    'Little plans, big possibilities. Enjoy the lift.',
+    'Say yes to something that excites you this week.',
+  ],
+  ovulation: [
+    'Many feel bright and confident around now. Enjoy it.',
+    'Your inner summer is here. Let yourself shine.',
+    'A lovely day for big conversations and connection.',
+    'Your fertile window may be open around now.',
+    'Glowing and social? Make space for joy today.',
+    'You might notice extra energy. Use it kindly.',
+    'Share your ideas today. You’ve got this.',
+    'Feeling confident? Wear something that makes you smile.',
+  ],
+  luteal: [
+    'Your inner autumn is here. Slower is wise.',
+    'Cravings are normal now. Be gentle with yourself.',
+    'A cosy evening and fewer plans may feel just right.',
+    'Finish, tidy and protect your peace this week.',
+    'Feeling more sensitive? That’s okay. Go easy.',
+    'An earlier night could feel lovely this week.',
+    'Nourishing food and a slow walk are good friends now.',
+    'Kindness first, to-do list second.',
+  ],
+  pre: [
+    'Heads-up: your period may arrive in a day or two.',
+    'Your period may be close. Pack something soft for you.',
+    'A gentle heads-up: your period could start soon.',
+    'Your period may be on its way. Stock up on comfort.',
+    'Nearly period time. Plan a little extra rest.',
+    'Your period may arrive soon. Be kind to yourself.',
+    'A soft reminder: your period could be a day or two away.',
+  ],
+}
+export const CHECKINS = [
+  'How are you feeling today?',
+  'How’s your body feeling?',
+  'How’s your heart today?',
+  'How’s your energy right now?',
+  'How are you, really?',
+  'What do you need most today?',
+  'How did you sleep?',
+  'What would feel good right now?',
+]
+export const INVITES = {
+  relief: ['Tap for relief tips.', 'Tap for gentle comfort ideas.', 'Tap for a soothing step-by-step.', 'Tap to find what may help.', 'Tap for cosy self-care ideas.'],
+  cycle: ['Learn what’s happening in your body today.', 'Tap to see your phase today.', 'Tap to learn about this phase.', 'See what your cycle is up to.', 'Tap for today’s cycle tips.'],
+}

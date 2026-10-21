@@ -38,7 +38,7 @@ export function Sheet({ title, sub, onClose, children, footer }) {
   return <>
     <motion.div className="fixed inset-0 bg-plum/30 backdrop-blur-sm z-[90]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
     <motion.div role="dialog" aria-modal="true" aria-label={title} initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%', pointerEvents: 'none' }} transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-      className="fixed left-0 right-0 max-w-[430px] mx-auto bg-[#F5F3F8] rounded-t-[32px] z-[100] flex flex-col shadow-[0_-10px_40px_-10px_rgba(42,36,56,.25)]" style={{ bottom: kb, maxHeight: kb ? `calc(100dvh - ${kb}px - 12px)` : '92dvh' }}>
+      className="fixed left-0 right-0 max-w-[430px] tab:max-w-[560px] mx-auto bg-[#F5F3F8] rounded-t-[32px] z-[100] flex flex-col shadow-[0_-10px_40px_-10px_rgba(42,36,56,.25)]" style={{ bottom: kb, maxHeight: kb ? `calc(100dvh - ${kb}px - 12px)` : '92dvh' }}>
       <div className="px-5 pt-3 pb-2"><div className="w-10 h-1.5 bg-plum/15 rounded-full mx-auto mb-3" />
         <div className="flex justify-between items-start gap-3"><div><h3 className="text-[20px] font-extrabold text-plum leading-tight">{title}</h3>{sub && <p className="text-[12px] text-muted mt-0.5">{sub}</p>}</div>
           <button onClick={onClose} aria-label="Close" className="w-11 h-11 rounded-full glass grid place-items-center text-plum shrink-0"><X size={18} /></button></div></div>

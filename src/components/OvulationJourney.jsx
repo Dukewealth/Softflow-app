@@ -107,7 +107,7 @@ export function JourneyPanel({ j, sel, ov = 14, len = 28 }) {
 // Academy: the five lesson cards, as the same swipeable PhotoCards, inside a sheet
 export function AcademyCards({ j }) {
   const { quiz, answer } = j
-  return <div className="flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-pl-5 -mx-5 px-5 pt-1 pb-2" data-shot="academy">
+  return <div className="flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-pl-5 -mx-5 px-5 pt-1 pb-2 tab:grid tab:grid-cols-2 tab:overflow-visible tab:mx-0 tab:px-0 tab:[&>*]:w-auto" data-shot="academy">
       {LESSONS.map((l, i) => { const ans = quiz[i], right = ans === l.a
         return <PhotoCard key={l.t} img={LESSON_IMG[i]} alt="Smiling woman" tint={[TINT.lav, TINT.pink, TINT.sage, TINT.sand, TINT.lav][i]} tag={`Lesson ${i + 1}`} meta="1 min" title={l.t}>
           <p className="text-[12px] text-plum/75 mt-1 leading-snug">{l.b}</p>

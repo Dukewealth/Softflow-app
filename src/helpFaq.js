@@ -13,6 +13,7 @@ export const HELP = [
   ] },
   { g: 'Reminders', qs: [
     ['Reminders don’t arrive', 'Turn the reminder on in Profile and allow notifications when asked. If you said no before, allow Softflow under your phone’s Settings → Notifications. Reminders are planned from your last logged period, so keep it up to date.'],
+    ['What are daily notes?', 'Short, kind check-ins that follow your cycle: three on period days (morning, afternoon, evening) and one good-morning note on other days. Each asks how you are and links to relief tips or your phase. Turn them on, pick the times or choose period days only in Profile → Reminders.'],
     ['Why do reminders work differently on the web?', 'In the Softflow app, reminders are scheduled on your phone and arrive even when the app is closed. On the web, they can only show while Softflow is open or installed on your home screen.'],
   ] },
   { g: 'Your data', qs: [

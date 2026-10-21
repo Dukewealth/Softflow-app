@@ -14,7 +14,7 @@ export default function Haven() {
     <div className="mt-4"><MoodCheck /></div>
     <SectionHeader title="Calm" sub={calm === 'affirm' ? 'Kind words, said daily, become how you speak to yourself.' : calm === 'sounds' ? 'Let a soundscape hold you for a while.' : 'Settle your body in about a minute.'} />
     <Segmented label="Calm" group="calm" tabs={[['breathe', 'Breathe'], ['sounds', 'Sounds'], ['affirm', 'Affirmations']]} value={calm} onChange={setCalm} />
-    <div className="mt-3"><Pane group="calm" k={calm}>{calm === 'breathe' ? <Breathe /> : calm === 'sounds' ? <VinylPlayer /> : <div className="flex flex-col gap-2.5"><QuoteCard /><Affirmations /></div>}</Pane></div>
+    <div className="mt-3"><Pane group="calm" k={calm}>{calm === 'breathe' ? <Breathe /> : calm === 'sounds' ? <VinylPlayer /> : <div className="flex flex-col gap-2.5 tab:grid tab:grid-cols-2 tab:items-start"><QuoteCard /><Affirmations /></div>}</Pane></div>
     <LazyMount minH={700}>
       <SectionHeader title="Your day" sub="Tiny habits, a plan that fits your energy, and a focus timer." />
       <FocusSection />

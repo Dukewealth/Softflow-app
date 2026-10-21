@@ -24,7 +24,7 @@ const Cover = ({ b, layout }) => b.cover
       <span className="font-serif italic text-[18px] leading-tight">{b.t}</span><span className="text-[11px] font-semibold text-lav">{b.a}</span></motion.div>
 
 function Shelf({ items, onOpen, badge }) {
-  return <div className="flex gap-3 overflow-x-auto no-scrollbar snap-x -mx-4 px-4 pb-2">{items.map(b => <motion.button key={b.id} whileTap={{ scale: .97 }} onClick={() => onOpen(b)}
+  return <div className="flex gap-3 overflow-x-auto no-scrollbar snap-x -mx-4 px-4 pb-2 tab:grid tab:grid-cols-4 wide:grid-cols-5 tab:overflow-visible tab:mx-0 tab:px-0 tab:[&>*]:w-auto">{items.map(b => <motion.button key={b.id} whileTap={{ scale: .97 }} onClick={() => onOpen(b)}
     className="snap-start shrink-0 w-[140px] glass rounded-3xl p-2.5 flex flex-col text-left">
     <div className="relative h-[180px]"><Cover b={b} layout={`cover-${b.id}`} />{badge?.(b)}</div>
     <p className="font-extrabold text-plum text-[13px] leading-tight mt-2">{b.t}</p><p className="text-[11px] text-muted">{b.a}</p><p className="text-[11px] text-plum mt-1 leading-snug flex-1">{b.why}</p>

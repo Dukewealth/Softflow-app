@@ -122,7 +122,7 @@ export default function Rhythm({ active }) {
     <div className="mt-3"><Pane group="explore" k={view}>
       {view === 'calendar' && <CycleCalendarCard />}
       {view === 'seasons' && <>
-    <div ref={el => { seasons.current = el; if (el && !el.dataset.init) { el.dataset.init = 1; const c = el.querySelector(`[data-season="${PHASES[phaseOf(sel)].name}"]`); if (c) el.scrollLeft = c.offsetLeft - el.offsetLeft - 16 } }} className="flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-pl-4 -mx-4 px-4 pt-1 pb-2">
+    <div ref={el => { seasons.current = el; if (el && !el.dataset.init) { el.dataset.init = 1; const c = el.querySelector(`[data-season="${PHASES[phaseOf(sel)].name}"]`); if (c) el.scrollLeft = c.offsetLeft - el.offsetLeft - 16 } }} className="flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-pl-4 -mx-4 px-4 pt-1 pb-2 tab:grid tab:grid-cols-2 tab:overflow-visible tab:mx-0 tab:px-0 tab:[&>*]:w-auto">
       {PHASES.map((p2, i) => <SeasonCard key={p2.name} i={i} p={p2} here={phaseOf(sel) === i} onPick={() => { const [a, b] = range(i); setSel(a + Math.floor((b - a) / 2)) }} />)}
     </div>
     <div className="flex items-center gap-4 text-[11px] text-muted px-1 mt-1"><span className="flex items-center gap-1.5"><span className="w-4 h-[2px] bg-[#F4A6C0]" />Estrogen</span><span className="flex items-center gap-1.5"><span className="w-4 border-t-2 border-dashed border-amethyst" />Progesterone</span></div>
@@ -155,7 +155,7 @@ export default function Rhythm({ active }) {
     </Pane></div>
 
     <SectionHeader title="Learn & look back" />
-    <div className="flex flex-col gap-2.5">
+    <div className="flex flex-col gap-2.5 tab:grid tab:grid-cols-2 tab:items-start">
       <EntryCard tint={TINT.pink} icon={<GraduationCap size={22} className="text-amethyst" />} title="Learn about ovulation" sub={`5 one-minute lessons with a tiny quiz · ${j.learned}/${LESSON_COUNT} learned`} onClick={() => setSheet('academy')} />
       <EntryCard tint={TINT.sage} icon={<History size={22} className="text-amethyst" />} title="History & logs" sub={cy.lens.length ? `Your last ${Math.min(6, cy.lens.length)} cycle${cy.lens.length > 1 ? 's' : ''} · avg ${cy.len} days · edit any entry` : 'Sample cycles until you log · edit any entry'} onClick={() => setSheet('history')} />
     </div>

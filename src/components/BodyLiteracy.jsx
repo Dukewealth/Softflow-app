@@ -9,7 +9,7 @@ const FACTS = [
 export default function BodyLiteracy() {
   return <>
     <SectionHeader title="Body literacy" sub="What’s normal for breasts, so changes are easier to notice." />
-    <div className="flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-pl-4 -mx-4 px-4 pt-1 pb-2" role="list" aria-label="Body literacy facts">
+    <div className="flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-pl-4 -mx-4 px-4 pt-1 pb-2 tab:grid tab:grid-cols-2 wide:grid-cols-3 tab:overflow-visible tab:mx-0 tab:px-0 tab:[&>*]:w-auto" role="list" aria-label="Body literacy facts">
       {FACTS.map((f, i) => <motion.div variants={rise} role="listitem" key={f.t} className="snap-start shrink-0 w-[min(78vw,300px)] rounded-[28px] border border-white/60 shadow-sm p-4" style={{ background: f.tint }}>
         <div className="flex items-center gap-3"><span className="bg-white/70 rounded-2xl"><FactMark k={i} tint="transparent" c={f.c} /></span><h3 className="font-extrabold text-plum text-[16px] leading-tight">{f.t}</h3></div>
         <p className="text-[12px] text-plum/75 leading-relaxed mt-3">{f.b}</p></motion.div>)}

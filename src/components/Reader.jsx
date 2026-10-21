@@ -20,7 +20,7 @@ export default function Reader({ b, onClose }) {
   useEffect(save, [ch, chs])
   const go = n => { if (!chs || n < 0 || n >= chs.length) return; setCh(n); setToc(false) }
   const th = THEMES[pref.theme], c = chs?.[ch]
-  return <motion.div role="dialog" aria-modal="true" aria-label={`Reading ${b.t}`} className="fixed inset-0 z-[120] max-w-[430px] mx-auto flex flex-col" style={{ background: th.bg }}
+  return <motion.div role="dialog" aria-modal="true" aria-label={`Reading ${b.t}`} className="fixed inset-0 z-[120] max-w-[430px] tab:max-w-[720px] mx-auto flex flex-col" style={{ background: th.bg }}
     initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 40 }} transition={{ type: 'spring', damping: 30, stiffness: 300 }}>
     <header className="glass !rounded-none flex items-center gap-2 px-3 pb-2" style={{ paddingTop: 'calc(.5rem + env(safe-area-inset-top))' }}>
       <button onClick={() => { save(); onClose() }} aria-label="Close reader" className="w-11 h-11 rounded-full glass grid place-items-center text-plum"><X size={18} /></button>

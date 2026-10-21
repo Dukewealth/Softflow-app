@@ -10,6 +10,7 @@ import Privacy from './screens/Privacy'
 import { Support, Terms, Help } from './screens/Legal'
 import Profile from './screens/Profile'
 import Intro from './components/Intro'
+import { NotifyManager } from './notifyClient'
 import Onboarding, { needsOnboarding } from './components/Onboarding'
 import { Card } from './components/ui'
 import Pulse from './screens/Pulse'; import Rhythm from './screens/Rhythm'; import Relief from './screens/Relief'; import Haven from './screens/Haven'
@@ -28,6 +29,7 @@ export default function App() {
   const [onboard, setOnboard] = useState(needsOnboarding)
   const scrolls = useState(() => ({}))[0]
   useEffect(() => { const h = () => { if (location.pathname.startsWith('/profile')) { history.replaceState(null, '', '/?tab=profile'); setPath('/'); setTab('profile'); return } setPath(location.pathname) }; addEventListener('popstate', h); return () => removeEventListener('popstate', h) }, [])
+  useEffect(() => { const h = e => { const t = new URL(e.detail, location.origin).searchParams.get('tab'); if (ORDER.includes(t)) setTab(t) }; addEventListener('sf-go', h); return () => removeEventListener('sf-go', h) }, [])
   useEffect(() => {
     const idle = window.requestIdleCallback || (cb => setTimeout(cb, 1200))
     const id = idle(() => { PRELOAD.forEach(src => { const i = new Image(); i.decoding = 'async'; i.src = src }) })
@@ -42,7 +44,7 @@ export default function App() {
   const onInstall = path.startsWith('/install') || onDoc || lost
   useEffect(() => { document.title = onPrivacy ? 'Privacy · Softflow' : onSupport ? 'Help & support · Softflow' : onTerms ? 'Terms of use · Softflow' : onHelp ? 'Help & FAQ · Softflow' : tab === 'profile' ? 'Your profile · Softflow' : lost ? 'Page not found · Softflow' : 'Softflow' }, [path, tab])
   return (<CycleProvider>
-    <div className="max-w-[430px] mx-auto min-h-dvh relative bg-[#F5F3F8] pb-24 pt-4 px-4 safe overflow-x-hidden">
+    <div className="max-w-[430px] tab:max-w-[760px] wide:max-w-[960px] tab:px-8 mx-auto min-h-dvh relative bg-[#F5F3F8] pb-24 pt-4 px-4 safe overflow-x-hidden">
       <Blobs />
       <div className="relative z-10">
         {onInstall && <main>
@@ -60,6 +62,7 @@ export default function App() {
       </div>
       <Nav tab={onInstall ? '' : tab} setTab={setTab} />
       <CycleSheets />
+      <NotifyManager />
       {onboard && <Onboarding onDone={() => { setOnboard(false); scrollTo(0, 0) }} />}
       <Intro />
     </div></CycleProvider>)

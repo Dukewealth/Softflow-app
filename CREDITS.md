@@ -55,3 +55,18 @@ NHS (nhs.uk: periods, heavy periods, period pain, PMS, PMDD, endometriosis, PCOS
 ## Everything else
 Lifestyle photos of smiling women: Unsplash (https://unsplash.com/license), hotlinked from images.unsplash.com. IDs are in `src/data.js` (`ID`).
 App icons and iOS splash screens (regenerated Oct 2026 in the #6633D1 / #E9E3F7 / #F5F3F8 palette), OG image and illustrations drawn in code: original to Softflow.
+
+## Promo & walkthrough video (Oct 2026)
+Files: `/workspace/softflow-video/` (not shipped in the app).
+- **Photos** (Pexels License, free for commercial use, no attribution required; credited anyway), downloaded from images.pexels.com:
+  | Scene | Photographer | Source |
+  |---|---|---|
+  | "Late again?" | Arina Krasnikova | https://www.pexels.com/photo/a-happy-woman-writing-on-a-notebook-7005388/ |
+  | "Cramps, and no clear relief" | Sora Shimazaki | https://www.pexels.com/photo/woman-suffering-from-a-stomach-pain-5938354/ |
+  | "Ovulation? Fertile days?" | Letícia Alvares | https://www.pexels.com/photo/33359322/ |
+  | "Never really taught" | Cedric Fauntleroy | https://www.pexels.com/photo/4266944/ |
+  | "Mood dips. Energy dips." | RDNE Stock project | https://www.pexels.com/photo/a-tired-woman-sitting-on-a-couch-5591897/ |
+  | "Who's reading my data?" | Ketut Subiyanto | https://www.pexels.com/photo/4350179/ |
+- **Music:** "Heartwarming" by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Heartwarming.mp3. Credit shown on the end card; keep it in ad/post descriptions too.
+- **Voice:** synthesised with Kokoro-82M (Apache-2.0), voice "af_heart", generated locally on the box.
+- **App footage:** screen recordings of the live app (softflow-olive.vercel.app) with demo data for a sample user "Amara"; logo and wordmark are Softflow's own.

@@ -9,6 +9,7 @@ import { IMG } from '../data'
 import pkg from '../../package.json'
 
 import { AvatarPicker, useAvatar, setAvatar } from '../avatar'
+import { DailyNotesCard } from '../notifyClient'
 import { InstallRow } from '../components/InstallKit'
 import { isNative, askNotifyNative, shareNative } from '../native'
 export const nav = to => { history.pushState({ sfIn: 1 }, '', to); dispatchEvent(new PopStateEvent('popstate')); scrollTo(0, 0) }
@@ -66,7 +67,7 @@ export default function Profile({ go }) {
     </Card>
 
     <SectionHeader title="Your cycle" sub={few ? 'Used for predictions until you’ve logged a few cycles.' : `Your logs now guide predictions (average ${c.len} days).`} />
-    <div className="flex flex-col gap-2.5">
+    <div className="flex flex-col gap-2.5 tab:grid tab:grid-cols-2 tab:items-start">
       <Row tint={TINT.lav} icon={<CalendarHeart size={22} className="text-amethyst" />} title="Cycle length" sub={few ? 'Most cycles are 21–35 days' : `Logged average: ${c.len} days`}
         right={<Stepper label="cycle length" unit="days" value={profile.cycleLen} min={21} max={45} onChange={v => setProfile({ cycleLen: v })} />} />
       <Row tint={TINT.pink} icon={<Droplet size={22} className="text-[#C2416B]" />} title="Period length" sub="Usually 3–7 days"
@@ -76,23 +77,24 @@ export default function Profile({ go }) {
     </div>
 
     <SectionHeader title="Reminders" sub="Gentle nudges, sent from your phone, never from a server." />
-    <div className="flex flex-col gap-2.5">
+    <div className="flex flex-col gap-2.5 tab:grid tab:grid-cols-2 tab:items-start">
       <Row tint={TINT.sand} icon={profile.examReminder ? <BellRing size={22} className="text-amethyst" /> : <BellPlus size={22} className="text-amethyst" />} title="Breast check reminder" sub={profile.examReminder ? 'On · 3–5 days after your period' : 'A gentle nudge each month'}
         right={<Toggle label="Breast check reminder" on={profile.examReminder} onClick={() => toggle('examReminder', 'We’ll gently remind you 3–5 days after your period')} />} />
       <Row tint={TINT.pink} icon={<Droplet size={22} className="text-[#C2416B]" />} title="Period coming" sub={profile.periodReminder ? 'On · about 2 days before' : 'A heads-up about 2 days before'}
         right={<Toggle label="Period coming reminder" on={profile.periodReminder} onClick={() => toggle('periodReminder', 'We’ll let you know about 2 days before')} />} />
       <Row tint={TINT.lav} icon={<CalendarHeart size={22} className="text-amethyst" />} title="Fertile window" sub={profile.ovulationReminder ? 'On · the day it may begin' : 'A note when your fertile window may begin'}
         right={<Toggle label="Fertile window reminder" on={profile.ovulationReminder} onClick={() => toggle('ovulationReminder', 'We’ll let you know when your fertile window may begin')} />} />
+      <DailyNotesCard say={say} />
       <p className="text-[12px] text-muted px-1 leading-relaxed">{isNative ? 'Reminders are scheduled on this phone, even when Softflow is closed. Nothing is sent to a server.' : 'Honest note: on the web, reminders work while Softflow is open or installed on your home screen. The Softflow app can remind you even when it’s closed.'}</p>
     </div>
 
     <SectionHeader title="Your data" sub="Back it up, bring it back, or start fresh." />
-    <div id="backup" className="flex flex-col gap-2.5 scroll-mt-6"><BackupData />
+    <div id="backup" className="flex flex-col gap-2.5 scroll-mt-6 tab:grid tab:grid-cols-2 tab:items-start"><BackupData />
       <Disclosure title="Restore or start fresh" sub="Bring back a backup file, or delete everything" icon={<IconMark tint={TINT.lav}><DatabaseBackup size={22} className="text-amethyst" /></IconMark>} open={dataMore} setOpen={setDataMore}>
         <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-2.5 px-3 pb-3"><RestoreData /><DeleteData /></motion.div></Disclosure></div>
 
     <SectionHeader title="Privacy & about" />
-    <div className="flex flex-col gap-2.5">
+    <div className="flex flex-col gap-2.5 tab:grid tab:grid-cols-2 tab:items-start">
     <LinkRow to="/privacy" tint={TINT.sage} icon={<ShieldCheck size={22} className="text-[#15803D]" />} title="Your data stays on your phone" sub="No accounts, no tracking. Read the full privacy note." />
     <LinkRow to="/help" tint={TINT.lav} icon={<MessageCircleQuestion size={22} className="text-amethyst" />} title="Help & FAQ" sub="Answers about logging, predictions, reminders and backups" />
     <LinkRow to="/support" tint={TINT.sand} icon={<LifeBuoy size={22} className="text-amethyst" />} title="Support & terms" sub="How to reach us, and the terms of use" />

@@ -46,3 +46,10 @@ All content is plain JavaScript data or JSX text inside the components. Nothing 
 - Base facts on the NHS, ACOG, WHO, Mayo Clinic or the FDA (the sources credited in-app).
 - Keep "not medical advice" framing. Anything that might need care should point to a healthcare provider, and emergencies to local emergency services.
 - Never present predictions as contraception.
+
+## Daily notes (notifications)
+- Messages: `src/notifyMessages.js`. Each note is **greeting** (`GREET`, with her name or "love") + **one kind line** (`LINES[phase or period-slot]`) + **check-in** (`CHECKINS`) + **invite** (`INVITES.relief` on period days, `INVITES.cycle` otherwise).
+- Pools: `period-morning`, `period-afternoon`, `period-evening`, `follicular`, `ovulation`, `luteal`, `pre` (1–2 days before the predicted period). Keep at least 7 lines per pool, under 70 characters, warm, and free of medical claims. Rotation is by calendar day, so consecutive days never repeat.
+- Logic: `src/notify.js` (`phaseOn`, `compose`, `plan`), tested by `tests/notify.test.mjs` (runs in `npm run build`).
+- Tapping a note opens Care → Relief on period days, or Cycle otherwise.
+- Native: scheduled for the next 21 days (ids 2000+) and rescheduled whenever logs, name or settings change. Web: best effort (shown when Softflow is opened, or while it's open); true web push would need a server.
