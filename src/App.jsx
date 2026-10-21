@@ -50,7 +50,7 @@ export default function App() {
   return (<CycleProvider>
     <div className="max-w-[430px] tab:max-w-[760px] wide:max-w-[960px] tab:px-8 mx-auto min-h-dvh relative bg-[#F5F3F8] pb-24 pt-4 px-4 safe overflow-x-hidden">
       <Blobs />
-      <div className="relative z-10">
+      <div className="relative z-10" inert={onboard ? '' : undefined}>
         {onInstall && <main>
         <Suspense fallback={null}>{path.startsWith('/install') && <InstallPage />}
         {onPrivacy && <Privacy />}
@@ -64,7 +64,7 @@ export default function App() {
             <Suspense fallback={<div className="min-h-screen" />}><Screen go={setTab} active={on} /></Suspense>
           </motion.main> })}
       </div>
-      <Nav tab={onInstall ? '' : tab} setTab={setTab} />
+      <div inert={onboard ? '' : undefined}><Nav tab={onInstall ? '' : tab} setTab={setTab} /></div>
       <CycleSheets />
       <NotifyManager />
       {!onboard && tab === 'pulse' && !onInstall && <SoftGate inRelief={false} onboarding={onboard} />}

@@ -1,3 +1,4 @@
+import { cleanName, limitName, NAME_INPUT, isSubmitKey } from '../name'
 import { tx } from '../i18n.js'
 import { useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -35,7 +36,7 @@ export default function Profile({ go }) {
   const { profile, setProfile, c, periods, ovulations, signs } = useCycle()
   const [acct, setAcct] = useState(false)
   const [editing, setEditing] = useState(false); const [draft, setDraft] = useState(profile.name); const [msg, setMsg] = useState('')
-  const saveName = () => { const n = draft.trim().replace(/\s+/g, ' ').slice(0, 24); if (n) { setProfile({ name: n }); try { localStorage.setItem('sf-name-set', '1') } catch {} } else setDraft(profile.name); setEditing(false) }
+  const saveName = () => { const n = cleanName(draft); if (n) { setProfile({ name: n }); try { localStorage.setItem('sf-name-set', '1') } catch {} } else setDraft(profile.name); setEditing(false) }
   const stats = useMemo(() => { let badges = []; try { badges = JSON.parse(localStorage.getItem('sf-badges') || '[]') } catch {}
     const days = new Set([...c.logged.keys(), ...ovulations.map(o => o.date), ...Object.keys(signs).filter(k => signs[k].length)])
     const petals = Object.values(signs).flat().reduce((a, k) => a + (SIGNS.find(s => s.k === k)?.pts || 0), 0) + badges.length * 5
@@ -55,7 +56,7 @@ export default function Profile({ go }) {
         <div className="flex-1 min-w-0">
           <AnimatePresence mode="wait" initial={false}>
             {editing ? <motion.form key="e" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onSubmit={e => { e.preventDefault(); saveName() }} className="flex items-center gap-1.5">
-              <input autoFocus value={draft} maxLength={24} onChange={e => setDraft(e.target.value)} onBlur={saveName} aria-label={tx("Your name")} className="min-w-0 flex-1 h-11 px-3.5 rounded-2xl bg-white/90 border border-white text-plum font-extrabold text-[17px] outline-none focus:ring-2 focus:ring-amethyst" />
+              <input autoFocus {...NAME_INPUT} enterKeyHint="done" value={draft} onChange={e => setDraft(limitName(e.target.value))} onKeyDown={e => { if (e.key === 'Enter' && !isSubmitKey(e)) e.preventDefault() }} onBlur={saveName} aria-label={tx("Your name")} className="min-w-0 flex-1 h-11 px-3.5 rounded-2xl bg-white/90 border border-white text-plum font-extrabold text-[17px] outline-none focus:ring-2 focus:ring-amethyst" />
               <button type="submit" onMouseDown={e => e.preventDefault()} aria-label={tx("Save name")} className="w-11 h-11 rounded-full bg-amethyst text-white grid place-items-center shrink-0"><Check size={18} /></button></motion.form>
               : <motion.button key="v" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => { setDraft(profile.name); setEditing(true) }} aria-label={profile.name ? tx("Edit your name, {0}", [profile.name]) : tx("Add your name")} className="flex items-center gap-2 min-h-[44px] text-left">
                 <span className="text-[22px] font-extrabold text-plum leading-tight truncate">{profile.name || tx("Add your name")}</span><span className="w-8 h-8 rounded-full bg-white/80 grid place-items-center text-amethyst shrink-0"><Pencil size={14} /></span></motion.button>}

@@ -1,3 +1,4 @@
+import { cleanName } from './name.js'
 import { tx, LOCALE } from './i18n.js'
 import { isNative, scheduleNative } from './native'
 import { createContext, useContext, useEffect, useMemo, useState, useCallback } from 'react'
@@ -27,7 +28,7 @@ const load = () => { try { const s = JSON.parse(localStorage.getItem('sf-cycle')
 const loadProfile = () => { let p = {}; try { p = JSON.parse(localStorage.getItem('sf-profile')) || {} } catch {}
   // older builds saved a sample name as the default; ask for her own instead
   if (p.name && p.name === ['C','heensum'].join('') && !localStorage.getItem('sf-name-set')) p.name = ''
-  return { name: (p.name || '').slice(0, 24), cycleLen: +p.cycleLen || 28, periodLen: +p.periodLen || 5, examReminder: localStorage.getItem('sf-reminder') === '1', periodReminder: localStorage.getItem('sf-period-reminder') === '1', ovulationReminder: localStorage.getItem('sf-ov-reminder') === '1' } }
+  return { name: cleanName(p.name), cycleLen: +p.cycleLen || 28, periodLen: +p.periodLen || 5, examReminder: localStorage.getItem('sf-reminder') === '1', periodReminder: localStorage.getItem('sf-period-reminder') === '1', ovulationReminder: localStorage.getItem('sf-ov-reminder') === '1' } }
 export const useName = () => useContext(Ctx).profile.name || tx('love')
 const uid = () => Math.random().toString(36).slice(2, 9)
 

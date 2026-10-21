@@ -8,6 +8,7 @@ import { Stepper, Toggle, askNotify } from '../screens/Profile'
 import { useCycle, keyOf, parseKey, addDays, fmt } from '../cycle'
 import { px, PX } from '../data'
 import { AvatarPicker } from '../avatar'
+import { cleanName, limitName, NAME_INPUT, isSubmitKey } from '../name'
 
 // first run only: no logs yet and never onboarded
 export const needsOnboarding = () => { try { if (location.pathname !== '/' || localStorage.getItem('sf-onboarded')) return false
@@ -27,34 +28,35 @@ export default function Onboarding({ onDone }) {
   // follow the visible viewport so the on-screen keyboard never covers the input or the Continue button
   const [vh, setVh] = useState(null)
   useEffect(() => { const vv = window.visualViewport; if (!vv) return; const h = () => setVh(vv.height < innerHeight - 80 ? vv.height : null); vv.addEventListener('resize', h); return () => vv.removeEventListener('resize', h) }, [])
-  const [typing, setTyping] = useState(false)
-  const kb = vh !== null || (typing && innerHeight < 720)
+  // the keyboard only changes bottom padding; nothing above the name field moves while she types
+  const kb = vh !== null
   const [dateErr, setDateErr] = useState(''); const [photoMsg, setPhotoMsg] = useState('')
   const pickDate = val => { if (!val) { setDateErr(''); return setF(x => ({ ...x, last: '' })) }
     if (val > today) return setDateErr(tx("That date is in the future. Pick today or earlier."))
     if (val < min) return setDateErr(tx("Pick a date in the last 3 months, or tap Not sure."))
     setDateErr(''); setF(x => ({ ...x, last: val, unsure: false })) }
   const finish = (save = true) => { if (leaving) return
-    if (save) { const name = f.name.trim().replace(/\s+/g, ' ').slice(0, 24) || profile.name
+    if (save) { const name = cleanName(f.name) || profile.name
       if (name) try { localStorage.setItem('sf-name-set', '1') } catch {}
       setProfile({ name, cycleLen: f.cycleLen, periodLen: f.periodLen, examReminder: f.examReminder, periodReminder: f.periodReminder })
       if (f.last && !f.unsure) { const end = addDays(parseKey(f.last), f.periodLen - 1), today = new Date(); savePeriod({ start: f.last, end: keyOf(end > today ? today : end), flow: 'Medium', symptoms: [], note: '' }) } }
     try { localStorage.setItem('sf-onboarded', '1') } catch {}; setLeaving(true); setTimeout(onDone, reduce ? 200 : 460) }
   const toggle = async k => { const next = !f[k]; setF(x => ({ ...x, [k]: next })); if (next) await askNotify() }
   const v = { enter: d => reduce ? { opacity: 0 } : { opacity: 0, x: d * 48, filter: 'blur(6px)' }, show: { opacity: 1, x: 0, filter: 'blur(0px)' }, exit: d => reduce ? { opacity: 0 } : { opacity: 0, x: d * -48, filter: 'blur(6px)' } }
-  const name = f.name.trim() || profile.name
-  const needName = i === 1 && !f.name.trim()
+  const name = cleanName(f.name) || profile.name
+  const needName = i === 1 && !cleanName(f.name)
   const body = [
     <><p className="text-xs font-semibold text-amethyst">{tx("Welcome to Softflow")}</p><h1 className="text-[28px] font-extrabold text-plum tracking-tight leading-tight mt-1">{tx("Hi, we’re so glad you’re here")}</h1>
       <p className="text-sm text-muted mt-2 leading-relaxed">{tx("A gentle companion for your cycle, your body and your heart. Four tiny questions and your space is ready.")}</p>
       <LanguagePicker className="mt-5" /></>,
     <><h1 className="text-[28px] font-extrabold text-plum tracking-tight leading-tight">{tx("What should we call you?")}</h1><p className="text-sm text-muted mt-1">{tx("We’ll use it to greet you. Only you will see it.")}</p>
-      <label className="block mt-4"><span className="sr-only">{tx("Your name")}</span><input value={f.name} maxLength={24} autoComplete="given-name" onChange={e => setF(x => ({ ...x, name: e.target.value }))} enterKeyHint="next" onFocus={() => setTyping(true)} onBlur={() => setTimeout(() => setTyping(false), 350)} onKeyDown={e => e.key === 'Enter' && f.name.trim() && go(2)}
-        className="w-full h-14 px-5 rounded-2xl bg-white/90 border border-white text-plum font-extrabold text-[18px] outline-none focus:ring-2 focus:ring-amethyst shadow-sm" placeholder={tx("Your name")} /></label>
-      {!f.name.trim() && <p id="ob-need" className="text-[12px] text-muted mt-1.5 px-1">{tx("Type your name to continue. A nickname is perfect.")}</p>}
+      <label className="block mt-4"><span className="sr-only">{tx("Your name")}</span><input id="ob-name" {...NAME_INPUT} value={f.name} onChange={e => { const v = limitName(e.target.value); setF(x => ({ ...x, name: v })) }} enterKeyHint="next" aria-describedby="ob-need"
+        onBlur={() => setF(x => ({ ...x, name: cleanName(x.name) }))} onKeyDown={e => { if (isSubmitKey(e)) { e.preventDefault(); if (cleanName(f.name)) go(2) } }}
+        className="w-full h-14 px-5 scroll-mt-24 scroll-mb-28 rounded-2xl bg-white/90 border border-white text-plum font-extrabold text-[18px] outline-none focus:ring-2 focus:ring-amethyst shadow-sm" placeholder={tx("Your name")} /></label>
+      <p id="ob-need" aria-hidden={!needName} className={`text-[12px] text-muted mt-1.5 px-1 ${needName ? '' : 'invisible'}`}>{tx("Type your name to continue. A nickname is perfect.")}</p>
       <p className="text-sm font-bold text-plum mt-5">{tx("Add a photo")}{" "}<span className="font-medium text-muted">{tx("(optional)")}</span></p>
       <p className="text-[12px] text-muted mb-3">{tx("It becomes your Profile icon. It stays on this phone only.")}</p>
-      <Card className="p-4"><AvatarPicker size={84} name={f.name} onSay={setPhotoMsg} /></Card>
+      <Card className="p-4"><AvatarPicker size={84} name={cleanName(f.name)} onSay={setPhotoMsg} /></Card>
       {photoMsg && <p role="status" className="text-[12px] text-muted mt-2 px-1">{photoMsg}</p>}</>,
     <><h1 className="text-[26px] font-extrabold text-plum tracking-tight leading-tight">{tx("When did your last period start?")}</h1><p className="text-sm text-muted mt-1">{tx("A rough date is perfect. You can change it any time in Cycle.")}</p>
       <div className="mt-3 flex gap-2"><label className="flex-1"><span className="sr-only">{tx("First day of your last period")}</span>
@@ -75,7 +77,7 @@ export default function Onboarding({ onDone }) {
       <p className="text-[11px] text-muted mt-2 px-1">{tx("Reminders work while Softflow is open or installed on your home screen.")}</p></>,
   ]
   const done = i === STEPS
-  return <motion.div role="dialog" aria-label={tx("Welcome to Softflow setup")} ref={box} className="fixed inset-x-0 top-0 z-[150] bg-base overflow-y-auto overscroll-contain" initial={false} style={{ height: vh ?? '100dvh', pointerEvents: leaving ? 'none' : 'auto' }}
+  return <motion.div role="dialog" aria-modal="true" aria-label={tx("Welcome to Softflow setup")} ref={box} className="fixed inset-x-0 top-0 z-[150] bg-base overflow-y-auto overscroll-contain" initial={false} style={{ height: vh ?? '100dvh', pointerEvents: leaving ? 'none' : 'auto' }}
     animate={leaving ? (reduce ? { opacity: 0 } : { opacity: 0, scale: 1.03, filter: 'blur(8px)' }) : { opacity: 1 }} transition={{ duration: reduce ? .2 : .45, ease: [.4, 0, .2, 1] }}>
     <Blobs />
     <div className="relative max-w-[430px] tab:max-w-[560px] mx-auto min-h-full px-4 flex flex-col" style={{ paddingTop: 'calc(1rem + env(safe-area-inset-top))' }}>
@@ -84,12 +86,12 @@ export default function Onboarding({ onDone }) {
           {Array.from({ length: STEPS }).map((_, n) => <span key={n} className="flex-1 h-1.5 rounded-full bg-lav overflow-hidden"><motion.span className="block h-full bg-amethyst rounded-full" initial={false} animate={{ width: n <= i ? '100%' : '0%' }} transition={{ type: 'spring', stiffness: 200, damping: 30 }} /></span>)}</div>}
         {!done && <button onClick={() => finish(i > 0)} className="min-h-[44px] px-3 text-xs font-bold text-muted">{tx("Skip")}</button>}
       </div>
-      {!done && !kb && <motion.div layoutId="ob-photo" className="relative mt-3 h-[clamp(120px,30svh,260px)] shrink-0 rounded-[28px] overflow-hidden shadow-sm border border-white/60" style={{ background: TINT.lav }}>
+      {!done && <motion.div layoutId="ob-photo" className={`relative mt-3 ${i === 1 ? 'h-[clamp(96px,20svh,200px)]' : 'h-[clamp(120px,30svh,260px)]'} shrink-0 rounded-[28px] overflow-hidden shadow-sm border border-white/60`} style={{ background: TINT.lav }}>
         <AnimatePresence initial={false}><motion.img key={i} src={px(PHOTOS[i][0], 700)} alt={PHOTOS[i][1]} decoding="async" fetchpriority={i === 0 ? 'high' : undefined} style={{ objectPosition: PHOTOS[i][2] }}
           initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: .5 }} className="absolute inset-0 w-full h-full object-cover" /></AnimatePresence>
         <span className="absolute left-3 top-3 px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-bold text-plum">{tx("{0} of {1}", [i + 1, STEPS])}</span>
       </motion.div>}
-      <div className={`relative flex-1 ${kb ? 'mt-2' : 'mt-5'}`}>
+      <div className="relative flex-1 mt-5">
         <AnimatePresence mode="wait" custom={dir} initial={false}>
           <motion.div key={i} custom={dir} variants={v} initial="enter" animate="show" exit="exit" transition={{ type: 'spring', stiffness: 260, damping: 30 }}>
             {done ? <div className="flex flex-col items-center text-center pt-[8svh]">
