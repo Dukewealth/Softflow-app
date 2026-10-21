@@ -13,9 +13,10 @@ const collect = async (p, where) => { if (mode !== 'pseudo') { (await p.evaluate
     document.querySelectorAll('[aria-label],[alt],[placeholder],[title]').forEach(e => ['aria-label', 'alt', 'placeholder', 'title'].forEach(a => { const v = e.getAttribute(a); if (v && /[A-Za-z]{2}/.test(v) && !/⟦/.test(v)) r.push('@' + a + ': ' + v) }))
     return r })
   out.forEach(s => leftovers.has(s) || leftovers.set(s, where)) }
-const overflow = async (p, where) => { const r = await p.evaluate(() => { const W = innerWidth; return [...document.querySelectorAll('button, [role=tab], a, h1, h2, h3, p, span, label')].filter(e => { const st = getComputedStyle(e); if (st.display === 'none' || e.closest('.overflow-x-auto,[hidden]')) return false; const r = e.getBoundingClientRect(); if (!r.width) return false
-      return (r.right > W + 1 && st.position !== 'fixed') || (e.scrollWidth > e.clientWidth + 2 && /hidden|clip/.test(st.overflow + st.overflowX) && e.clientWidth > 0 && st.textOverflow !== 'ellipsis' && !e.querySelector('img,svg')) }).map(e => e.textContent.trim().slice(0, 50)) })
-  r.forEach(t => over.push(`${where}: ${t}`)) }
+const overflow = async (p, where) => { const r = await p.evaluate((DETAIL) => { const W = innerWidth; return [...document.querySelectorAll('button, [role=tab], a, h1, h2, h3, p, span, label')].filter(e => { const st = getComputedStyle(e); if (e.closest('.sr-only') || (!e.textContent.trim() && e.closest('[aria-hidden=true], .pointer-events-none, .absolute'))) return false; if (st.display === 'none' || e.closest('.overflow-x-auto,[hidden]')) return false; const r = e.getBoundingClientRect(); if (!r.width) return false
+      return (r.right > W + 1 && st.position !== 'fixed') || (e.scrollWidth > e.clientWidth + 2 && /hidden|clip/.test(st.overflow + st.overflowX) && e.clientWidth > 0 && st.textOverflow !== 'ellipsis' && !e.querySelector('img,svg')) }).map(e => e.textContent.trim().slice(0, 50) + (DETAIL ? ` [${e.tagName} ${e.className.baseVal ?? e.className} sw=${e.scrollWidth} cw=${e.clientWidth} r=${Math.round(e.getBoundingClientRect().right)}]` : '')) }, !!process.env.QA_DETAIL)
+  r.forEach(t => over.push(`${where}: ${t}`))
+  const sx = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (sx > 1) over.push(`${where}: PAGE SCROLLS SIDEWAYS by ${sx}px`) }
 const ctxFor = async (onb) => { const ctx = await b.newContext({ viewport: { width: +W, height: +H }, deviceScaleFactor: 1, hasTouch: true })
   await ctx.addInitScript(([s, mode, onb]) => { if (sessionStorage.getItem('x')) return; sessionStorage.setItem('x', 1); localStorage.clear()
     if (!onb) for (const [a, v] of Object.entries(s)) localStorage.setItem(a, typeof v === 'string' ? v : JSON.stringify(v))
