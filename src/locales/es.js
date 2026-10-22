@@ -1720,4 +1720,10 @@ export default {
  "Every day, three short, kind check-ins (morning, afternoon and evening) that follow your phase. Each asks how you are, offers one small way to care for your body (water, rest, movement, food, breathing, sleep) and links to a lesson, relief guide, Haven or Grow. They’re on by default in the Android app; turn each one on or off, change its time or choose period days only in Profile → Daily check-ins.": "Cada día, tres mensajes breves y amables (mañana, tarde y noche) que siguen tu fase. Cada uno te pregunta cómo estás, te propone un pequeño gesto para tu cuerpo (agua, descanso, movimiento, comida, respiración, sueño) y te lleva a una lección, una guía de alivio, Refugio o Crecer. Vienen activados en la app de Android; activa o desactiva cada uno, cambia su hora o elige solo días de regla en Perfil → Mensajes del día.",
  "My check-ins arrive late or stop": "Mis mensajes llegan tarde o dejan de llegar",
  "Android may delay a note a few minutes to save battery. If they stop, open Softflow once (it plans the next weeks again) and allow Softflow in your phone’s battery settings.": "Android puede retrasar una nota unos minutos para ahorrar batería. Si dejan de llegar, abre Softflow una vez (vuelve a planificar las próximas semanas) y permite Softflow en los ajustes de batería de tu teléfono.",
+ "Welcome to Softflow, {0}": "Te damos la bienvenida a Softflow, {0}",
+ "Congratulations on downloading Softflow. It’s a kind step for your body. Whenever you’re ready, a short first lesson is waiting for you.": "Felicidades por descargar Softflow. Es un paso amable por tu cuerpo. Cuando quieras, te espera una primera lección corta.",
+ "Congratulations, {0}": "Felicidades, {0}",
+ "Congratulations": "Felicidades",
+ "You downloaded Softflow and took a kind step for your body. Explore at your own pace: start with a short lesson, or simply look around.": "Descargaste Softflow y diste un paso amable por tu cuerpo. Explora a tu ritmo: empieza con una lección corta o simplemente echa un vistazo.",
+ "Start a short lesson": "Empezar una lección corta",
 }

@@ -12,6 +12,7 @@ const Plans = lazy(load.plans), InstallPage = lazy(load.install), Privacy = lazy
 const Support = lazy(() => load.legal().then(m => ({ default: m.Support }))), Terms = lazy(() => load.legal().then(m => ({ default: m.Terms }))), Help = lazy(() => load.legal().then(m => ({ default: m.Help })))
 import Intro from './components/Intro'
 import { NotifyManager } from './notifyClient'
+import { WelcomeManager } from './welcomeClient'
 import Onboarding, { needsOnboarding } from './components/Onboarding'
 import { Card } from './components/ui'
 import { SoftGate } from './components/Account'
@@ -77,7 +78,7 @@ export default function App() {
       </div>
       <Nav tab={onInstall ? '' : tab} setTab={setTab} />
       <CycleSheets />
-      <NotifyManager />
+      <NotifyManager /><WelcomeManager />
       {tab === 'pulse' && !onInstall && <SoftGate inRelief={false} onboarding={false} />}
       <Intro />
     </div></CycleProvider>)

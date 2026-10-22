@@ -23,7 +23,7 @@ export default defineConfig({
     },
     workbox: {
       globPatterns: ['**/*.{js,css,html,svg,woff2}', '*.png', 'images/*.webp', 'books/*.webp'], globIgnores: ['**/splash-*.png', '**/screenshots/**'],
-      navigateFallback: null, skipWaiting: true, clientsClaim: true, cleanupOutdatedCaches: true,
+      importScripts: ['/sw-notify.js'], navigateFallback: null, skipWaiting: true, clientsClaim: true, cleanupOutdatedCaches: true,
       runtimeCaching: [{ urlPattern: /\/books\/[\w-]+\.json$/, handler: 'CacheFirst', options: { cacheName: 'books', cacheableResponse: { statuses: [200] } } },
         { urlPattern: ({ request }) => request.mode === 'navigate', handler: 'NetworkFirst',
         options: { cacheName: 'pages', networkTimeoutSeconds: 3, precacheFallback: { fallbackURL: '/index.html' }, cacheableResponse: { statuses: [200] } } },

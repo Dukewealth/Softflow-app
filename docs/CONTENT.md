@@ -57,5 +57,11 @@ All content is plain JavaScript data or JSX text inside the components. Nothing 
 - **Web:** a PWA can't schedule background local notifications; notes only show while Softflow is open, and Settings says daily check-ins need the Android app.
 - Tests: `tests/notify.test.mjs` (3/day × 14 days, phase match, no repeats within 14 days, FR/ES coverage, migration).
 
+## Welcome (congrats on downloading)
+- Logic `src/welcome.js` (tested in `tests/welcome.test.mjs`), UI `src/welcomeClient.jsx`. Decided once at start-up: a fresh install is `new`; anyone with earlier data (onboarded, periods, prefs, profile, or a restored backup) is `legacy` and never gets it. State is saved in `sf-welcome`, so it can't fire twice.
+- After onboarding (or on first open if there was none), Softflow asks for notification permission once. Android app + granted: one local notification (id 1990) ~90 s later, tap opens a starter lesson. Denied: the Home card instead. Web: always the Home card, plus the same text through `registration.showNotification` ~1 min later while open if permission is granted (`public/sw-notify.js` handles the tap).
+- The daily check-in scheduler skips any slot within 30 minutes of the welcome note (`plan({ avoid })`).
+- Text: "Welcome to Softflow, {name}" / "Congratulations on downloading Softflow. It’s a kind step for your body. Whenever you’re ready, a short first lesson is waiting for you." Card: "Congratulations, {name}" + "Start a short lesson".
+
 ## Translations
 All text above is written in English in the code and translated in `src/locales/fr.js` and `src/locales/es.js`. When you edit or add an English string, add the French and Spanish versions too, or `npm run build` will stop and list them. See [I18N.md](I18N.md).

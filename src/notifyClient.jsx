@@ -6,6 +6,8 @@ import { Bell, BellRing, Smartphone } from 'lucide-react'
 import { useCycle, keyOf } from './cycle'
 import { plan, compose, phaseOn, dayNum, migratePrefs, DAYS_AHEAD, DEFAULT_PREFS } from './notify.js'
 import { isNative, platformName, scheduleDailyNative, askNotifyNative, notifyPermission, onResume } from './native'
+import { readWelcome } from './welcomeClient'
+import { welcomeAvoid } from './welcome.js'
 import { Card, IconMark, PrimaryButton, TINT, rise } from './components/ui'
 const KEY = 'sf-notify', SHOWN = 'sf-notify-shown'
 const read = () => { let raw = null; try { raw = JSON.parse(localStorage.getItem(KEY) || 'null') } catch {}
@@ -34,11 +36,13 @@ function showWeb(n) { try { const x = new Notification(n.title, { body: n.body, 
 const cycleOf = c => c.sample ? null : { start: c.start, len: c.len, periodLen: c.periodLen, ov: c.ov, luteal: c.luteal }
 // mounted once in App: keeps the schedule rolling forward on open, on resume and whenever her logs, name or settings change
 export function NotifyManager() {
-  const { c, profile } = useCycle(); const [p] = useNotifyPrefs(); const perm = usePermission(); const [wake, setWake] = useState(0)
+  const { c, profile } = useCycle(); const [p] = useNotifyPrefs(); const perm = usePermission(); const [wake, setWake] = useState(0); const [wv, setWv] = useState(0)
+  useEffect(() => { const h = e => e.detail === 'sf-welcome' && setWv(v => v + 1); addEventListener('sf-store', h); return () => removeEventListener('sf-store', h) }, [])
+  const avoid = welcomeAvoid(readWelcome())
   useEffect(() => { let off, live = true; onResume(() => setWake(w => w + 1)).then(f => { off = f; if (!live) f() }); return () => { live = false; off?.() } }, [])
-  const cy = cycleOf(c), sig = [JSON.stringify(p), perm, wake, keyOf(), profile.name, c.periodLen, cy && keyOf(cy.start), c.len, c.ov, c.luteal].join('|')
+  const cy = cycleOf(c), sig = [JSON.stringify(p), perm, wake, wv, keyOf(), profile.name, c.periodLen, cy && keyOf(cy.start), c.len, c.ov, c.luteal].join('|')
   useEffect(() => {
-    if (isNative) { if (perm === 'unknown') return; scheduleDailyNative(plan({ cycle: cy, prefs: p, name: profile.name, days: DAYS_AHEAD[platformName] || 18 })); return }
+    if (isNative) { if (perm === 'unknown') return; scheduleDailyNative(plan({ cycle: cy, prefs: p, name: profile.name, days: DAYS_AHEAD[platformName] || 18, avoid })); return }
     // web can't schedule background notes: show today's latest due one (within 3 h) and time the rest of today while Softflow is open
     if (!p.on || perm !== 'granted') return
     const now = new Date(), today = keyOf(now), list = plan({ cycle: cy, prefs: p, name: profile.name, now: new Date(now.getFullYear(), now.getMonth(), now.getDate()), days: 1 })

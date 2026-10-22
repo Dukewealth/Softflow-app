@@ -1720,4 +1720,10 @@ export default {
  "Every day, three short, kind check-ins (morning, afternoon and evening) that follow your phase. Each asks how you are, offers one small way to care for your body (water, rest, movement, food, breathing, sleep) and links to a lesson, relief guide, Haven or Grow. They’re on by default in the Android app; turn each one on or off, change its time or choose period days only in Profile → Daily check-ins.": "Chaque jour, trois petits mots doux (matin, après-midi et soir) qui suivent ta phase. Chacun te demande comment tu vas, propose un petit geste pour ton corps (eau, repos, mouvement, alimentation, respiration, sommeil) et mène à une leçon, un guide de soulagement, Refuge ou Grandir. Ils sont activés par défaut dans l’app Android ; active ou coupe chacun, change son heure ou choisis les jours de règles uniquement dans Profil → Petits mots du jour.",
  "My check-ins arrive late or stop": "Mes petits mots arrivent en retard ou plus du tout",
  "Android may delay a note a few minutes to save battery. If they stop, open Softflow once (it plans the next weeks again) and allow Softflow in your phone’s battery settings.": "Android peut retarder un mot de quelques minutes pour économiser la batterie. S’ils s’arrêtent, ouvre Softflow une fois (il replanifie les semaines suivantes) et autorise Softflow dans les réglages de batterie de ton téléphone.",
+ "Welcome to Softflow, {0}": "Bienvenue sur Softflow, {0}",
+ "Congratulations on downloading Softflow. It’s a kind step for your body. Whenever you’re ready, a short first lesson is waiting for you.": "Félicitations pour avoir téléchargé Softflow. C’est un beau geste pour ton corps. Quand tu veux, une courte première leçon t’attend.",
+ "Congratulations, {0}": "Félicitations, {0}",
+ "Congratulations": "Félicitations",
+ "You downloaded Softflow and took a kind step for your body. Explore at your own pace: start with a short lesson, or simply look around.": "Tu as téléchargé Softflow et fait un beau pas pour ton corps. Explore à ton rythme : commence par une courte leçon, ou fais simplement le tour.",
+ "Start a short lesson": "Commencer une courte leçon",
 }

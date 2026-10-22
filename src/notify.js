@@ -52,7 +52,8 @@ export function compose({ phase, slot, name, day, breast = false }) {
   return { title: pick(GREET[slot], day + s)(n), body: `${text} ${pick(CHECKINS[slot], day * 3 + s)} ${pick(INVITES[to], day + s)}`, route: ROUTES[to], phase: phase || 'none', slot, line: text }
 }
 // plan check-ins for the next `days` days from `now` (only times still in the future); ids 2000 + day*3 + slot
-export function plan({ cycle, prefs = {}, name, now = new Date(), days = 21 }) {
+// avoid: times of other one-off notes (the welcome note); a check-in within 30 min of one is skipped
+export function plan({ cycle, prefs = {}, name, now = new Date(), days = 21, avoid = [] }) {
   const p = migratePrefs(prefs); if (!p.on) return []
   const out = []
   for (let i = 0; i < days; i++) {
@@ -63,7 +64,7 @@ export function plan({ cycle, prefs = {}, name, now = new Date(), days = 21 }) {
     SLOTS.forEach((slot, si) => { if (p.slots?.[slot] === false) return
       const t = okTime(p[slot]) ? p[slot] : DEFAULT_PREFS[slot]; const [h, m] = t.split(':').map(Number)
       const at = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m)
-      if (at <= now) return
+      if (at <= now || avoid.some(a => Math.abs(a - at) < 30 * 6e4)) return
       const breast = ph === 'follicular' && slot === 'afternoon' && cd === (cycle.periodLen || 5) + 3 // once a cycle, a few days after her period
       out.push({ id: 2000 + i * 3 + si, at, ...compose({ phase: ph, slot, name, day: dayNum(d), breast }) }) })
   }
