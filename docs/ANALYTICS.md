@@ -10,7 +10,7 @@ Softflow can count how many people use it (DAU/WAU/MAU, retention, growth) **wit
    - Data retention: as short as you need (e.g. 12 months).
 3. In Vercel → Project `softflow` → Settings → Environment Variables (Production): `VITE_POSTHOG_KEY = phc_…`. Optional: `VITE_POSTHOG_HOST` (default `https://eu.i.posthog.com`; if you change it, the CSP picks it up at build time).
 4. Redeploy (`scripts/deploy.sh`, then promote). Without the key the code is a no-op: nothing is loaded or sent.
-5. Android/iOS builds read the same variable at build time. Before shipping a native build with the key, update Google Play **Data safety** and the iOS privacy manifest (see SECURITY.md).
+5. Native builds read the same variable at build time: `VITE_POSTHOG_KEY="$POSTHOG_KEY" npm run build && npx cap sync android` (Android 1.0.6+ ships with it; Play Data safety is updated in `store/privacy-answers.md`). iOS: not yet; update the privacy manifest first (see SECURITY.md). Check: `node scripts/qa-posthog-apk.mjs` runs the APK's web assets with a stubbed Android bridge and confirms `platform=android`, a 200 from PostHog and a stable ID.
 
 ## What is sent
 | Event | Properties | When |

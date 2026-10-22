@@ -32,7 +32,8 @@ Headers are set in `vercel.json` for every path. `scripts/security-headers.mjs` 
   - WebView debugging is off in release.
 - **iOS:**
   - App Transport Security is on, with no exceptions.
-  - The privacy manifest declares no tracking and no collected data. **Before** shipping a native build with a PostHog key, update it (and Google Play's Data safety form) to declare "Product interaction / app interactions, not linked to identity, not used for tracking, analytics purpose".
+  - The privacy manifest declares no tracking and no collected data (iOS builds don't include the PostHog key yet). Before adding it, declare Product Interaction, not linked, not tracking, analytics.
+- **Android 1.0.6+** bakes `VITE_POSTHOG_KEY` into the bundled web app, so the optional anonymous analytics above also run there (`platform=android`). No CSP applies inside the WebView (the bundled app loads no remote code); the network config allows HTTPS only. Play Data safety: App interactions + Device or other IDs, collected, optional, analytics (`store/privacy-answers.md`).
 - **Signing:** the upload keystore and its password are kept outside the repository (`/home/box/secrets`) and are never committed.
 
 ## Dependencies & secrets

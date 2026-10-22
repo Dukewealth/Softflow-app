@@ -41,7 +41,7 @@ The token can't write `.github/workflows/`; workflow files are kept in `store/ci
 ## 4. Android build
 ```bash
 export PATH=/home/box/node22/bin:/home/box/jdk21/bin:$PATH JAVA_HOME=/home/box/jdk21 ANDROID_HOME=/home/box/android-sdk
-npm run build && npx cap sync android
+VITE_POSTHOG_KEY="$POSTHOG_KEY" npm run build && npx cap sync android   # analytics key baked in (1.0.6+); never print it
 cd android && ./gradlew assembleRelease bundleRelease
 ```
 Outputs: `android/app/build/outputs/apk/release/app-release.apk` and `.../bundle/release/app-release.aab`.
