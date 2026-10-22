@@ -1739,4 +1739,9 @@ export default {
  "Women embracing and smiling together": "Mujeres abrazadas sonriendo juntas",
  "Change language": "Cambiar idioma",
  "Five women walking arm in arm through a sunny park": "Cinco mujeres caminando del brazo por un parque soleado",
+  "Woman with eyes closed pressing her fingers to her temple": "Mujer con los ojos cerrados presionando la sien con los dedos",
+  "Woman wrapped in a blanket holding a warm mug": "Mujer envuelta en una manta sosteniendo una taza caliente",
+  "Woman resting under a blanket on the sofa with a cup of tea nearby": "Mujer descansando bajo una manta en el sofá con una taza de té al lado",
+  "Woman in a pink sweater resting her hands gently on her chest": "Mujer con suéter rosa apoyando suavemente las manos en el pecho",
+  "Smiling woman with curly hair standing in warm sunlight": "Mujer sonriente de pelo rizado de pie bajo un sol cálido",
 }

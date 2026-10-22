@@ -7,7 +7,11 @@
 | Lower back | A woman having a back pain | Kindel Media | https://www.pexels.com/photo/a-woman-having-a-back-pain-7298685/ |
 | Fatigue | A tired woman sitting on a couch | RDNE Stock project | https://www.pexels.com/photo/a-tired-woman-sitting-on-a-couch-5591897/ |
 | Bloating | Woman suffering from a stomach pain (sitting on bed) | Andrea Piacquadio | https://www.pexels.com/photo/woman-suffering-from-a-stomach-pain-3807733/ |
-| Onboarding: welcome | Smiling woman in warm sunlight | Wagner Santos | https://www.pexels.com/photo/smiling-woman-with-black-hair-7186993/ |
+| Headache | Woman Touching Her Temple with Her Eyes Closed | Mikael Blomkvist | https://www.pexels.com/photo/4153230/ |
+| Low mood | Woman Holding White Ceramic Mug | RDNE Stock project | https://www.pexels.com/photo/6670109/ |
+| Nausea | Woman Resting | Pavel Danilyuk | https://www.pexels.com/photo/6753226/ |
+| Tender breasts | Crop woman with hands on chest | Puwadon Sang-ngern | https://www.pexels.com/photo/5340282/ |
+| Onboarding: welcome | Sunlit Portrait of Smiling Woman Outdoors | Mayara Caroline Mombelli | https://www.pexels.com/photo/31987740/ |
 | Onboarding: name | Smiling woman holding a notebook | Artem Podrez | https://www.pexels.com/photo/smiling-woman-holding-a-notebook-6779625/ |
 | Onboarding: cycle | A happy woman writing on a notebook | Arina Krasnikova | https://www.pexels.com/photo/a-happy-woman-writing-on-a-notebook-7005388/ |
 | Onboarding: reminders | Smiling young woman using smartphone in café | Ketut Subiyanto | https://www.pexels.com/photo/smiling-young-asian-woman-sitting-in-cafe-with-chin-on-hand-and-using-smartphone-4350179/ |
@@ -54,7 +58,8 @@ Generated for Softflow, several as edited/re-imagined versions of the Pexels pho
 | care-cramps.webp, care-back.webp, care-fatigue.webp, care-bloating.webp | Care relief cards and guides | Pexels 5938354, 7298685, 5591897, 3807733 (photographers above) |
 | lesson-sex.webp, lesson-pmdd.webp, lesson-checked.webp | Period lessons: Sex, PMS vs PMDD, Get checked | Pexels 3756450, 6382615, 4266944 |
 | hero-women.webp, hero-women-800.webp | Home hero (`IMG.hero`) | Darina Belonogova, Pexels, “Happy Women Hugging Each Other”, https://www.pexels.com/photo/happy-women-hugging-each-other-9167344/ (Pexels License) |
-| onboard-hello.webp | Onboarding welcome photo | Generated (user-2) |
+| onboard-hello-smile.webp | Onboarding welcome photo | Pexels 31987740 (Mayara Caroline Mombelli) |
+| care-headache.webp, care-lowmood.webp, care-nausea.webp, care-tender.webp | Relief guide headers | Pexels 4153230, 6670109, 6753226, 5340282 (photographers above) |
 | breast-shapes.webp | Body literacy: "Every breast shape is normal" | Original illustration (user-4); a modest variant (user-4-modest) is kept as a fallback and not deployed |
 | cover-9781984818324/9780062870483/9781592858491/9781592408412.webp | Book covers: Burnout, In the FLO, The Gifts of Imperfection, Daring Greatly | Original typographic covers made for Softflow (not the publishers' covers) |
 The promo videos also use six generated scenes (`video-*.jpg`) based on Pexels 5938354, 7005388, 5591897, 33359322, 4350179 and 4266944.
