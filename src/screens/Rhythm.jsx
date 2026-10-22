@@ -91,7 +91,7 @@ export default function Rhythm({ active }) {
   useEffect(() => { const r = ribbon.current, b = r?.querySelector(`[data-d="${sel}"]`); if (r && b && r.offsetParent) r.scrollTo({ left: b.offsetLeft - r.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' }) }, [sel])
   useEffect(() => { const el = seasons.current?.querySelector(`[data-season="${PHASES[phaseOf(sel)].name}"]`); if (el && seasons.current) seasons.current.scrollTo({ left: el.offsetLeft - seasons.current.offsetLeft - 16, behavior: 'smooth' }) }, [phaseOf(sel)])
   const ph = PHASES[phaseOf(sel)], p = chance(sel), toPeriod = CYCLE + 1 - sel, isToday = sel === cy.day
-  const level = p > .15 ? ['Higher', tx("Your fertile window is open")] : p > .05 ? ['Some', tx("Near your fertile window")] : ['Lower', tx("Outside your fertile window")]
+  const level = p > .15 ? [tx("Higher"), tx("Your fertile window is open")] : p > .05 ? [tx("Some"), tx("Near your fertile window")] : [tx("Lower"), tx("Outside your fertile window")]
   // gauge
   const G = 64, gC = Math.PI * G, frac = Math.min(1, p / .3)
   const W = 320, H = 120, X = d => (d - 1) / (CYCLE - 1) * W, Y = v => H - 14 - v / .32 * (H - 30)

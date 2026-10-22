@@ -1,3 +1,7 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="100" android:viewportHeight="100">
-  <path android:fillColor="#FFFFFFFF" android:pathData="M50,16C50,16 26,44 26,62a24,24 0 0,0 48,0C74,44 50,16 50,16Z"/>
+<!-- Notification small icon: Softflow logo (ring with drop cut-out) as a white-on-transparent silhouette. Android tints it with LocalNotifications.iconColor. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="720" android:viewportHeight="720">
+  <group android:translateX="-152" android:translateY="-171">
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+      android:pathData="M512,193a338,338 0 1,0 0.01,0Z M512,225C420,340 297,500 297,612a215,215 0 0,0 430,0C727,500 604,340 512,225Z"/>
+  </group>
 </vector>

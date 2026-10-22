@@ -30,3 +30,4 @@
 -keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod,JavascriptInterface
 -keep class app.softflow.cycle.** { *; }
 -dontwarn org.apache.cordova.**
+-keep class com.getcapacitor.community.** { *; }

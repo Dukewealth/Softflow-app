@@ -1,6 +1,6 @@
 import { tx, LOCALE, LANG, LANGS, setLang } from '../i18n.js'
 import { motion, AnimatePresence } from 'framer-motion'
-import { useEffect, useRef, useState, useId } from 'react'
+import { Component, useEffect, useRef, useState, useId } from 'react'
 import { Volume2, VolumeX, Square, Languages, Check } from 'lucide-react'
 import { speak, stop as voiceStop, useVoiceOn } from '../voice'
 // unique, url()-safe ids for inline SVG defs (screens stay mounted, so fixed ids would collide)
@@ -117,11 +117,20 @@ export function Segmented({ label, tabs, value, onChange, group, className = '' 
     {tabs.map(([k, t]) => <Chip key={k} group={group} active={value === k} onClick={() => onChange(k)} role="tab" id={`${group}-tab-${k}`} aria-selected={value === k} aria-controls={`${group}-panel`} tabIndex={value === k ? 0 : -1}>{t}</Chip>)}
   </motion.div>
 }
-/* the panel under a Segmented control: soft cross-fade + rise, like the onboarding steps */
-export const Pane = ({ group, k, children }) => <AnimatePresence mode="wait" initial={false}>
-  <motion.div key={k} id={`${group}-panel`} role="tabpanel" aria-labelledby={`${group}-tab-${k}`} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ type: 'spring', stiffness: 260, damping: 26 }}>
-    <motion.div variants={stagger} initial="hidden" animate="show">{children}</motion.div></motion.div>
-</AnimatePresence>
+/* the panel under a Segmented control. Plain keyed div + CSS fade-in (.sf-pane), no AnimatePresence "wait":
+   the new pane mounts at once and is visible even if an animation never runs (Android WebView, battery saver, rapid taps).
+   Each pane sits in its own error boundary, so one failing section never blanks the screen. */
+export class PaneBoundary extends Component {
+  state = { err: null }
+  static getDerivedStateFromError(err) { return { err } }
+  componentDidCatch(err) { try { console.warn('[pane]', err?.message) } catch {} }
+  componentDidUpdate(prev) { if (prev.k !== this.props.k && this.state.err) this.setState({ err: null }) }
+  render() { return this.state.err ? <div role="alert" className="mt-3 rounded-3xl bg-white/80 p-5 text-center"><p className="font-extrabold text-plum">{tx("This section didn’t load")}</p>
+    <p className="text-[13px] text-muted mt-1">{tx("Please try again. Your data is safe.")}</p>
+    <button onClick={() => this.setState({ err: null })} className="mt-3 min-h-[44px] px-5 rounded-full bg-amethyst text-white text-sm font-bold">{tx("Try again")}</button></div> : this.props.children }
+}
+export const Pane = ({ group, k, children }) => <div key={k} id={`${group}-panel`} role="tabpanel" aria-labelledby={`${group}-tab-${k}`} className="sf-pane">
+  <PaneBoundary k={k}><motion.div variants={stagger} initial={false} animate="show">{children}</motion.div></PaneBoundary></div>
 /* a row card that opens a sheet: same as Profile's link rows (IconMark + text + amethyst arrow) */
 export const EntryCard = ({ icon, tint = TINT.lav, title, sub, onClick, right, className = '' }) => <motion.button variants={rise} whileTap={{ scale: .98 }} onClick={onClick} aria-haspopup="dialog" className={`block w-full text-left ${className}`}>
   <span className="glass rounded-3xl p-4 flex items-center gap-3"><IconMark tint={tint}>{icon}</IconMark><span className="flex-1 min-w-0"><span className="block font-bold text-plum text-sm">{title}</span>{sub && <span className="block text-[12px] text-muted leading-snug">{sub}</span>}</span>

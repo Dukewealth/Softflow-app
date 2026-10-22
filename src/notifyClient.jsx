@@ -1,3 +1,4 @@
+import { NATIVE_ICON, WEB_ICON } from './notifyIcon.js'
 import { tx } from './i18n.js'
 // Daily check-ins: prefs (v2, on by default), scheduling (native) / best-effort notes while open (web), Profile settings and the Home permission invite
 import { useEffect, useState } from 'react'
@@ -32,7 +33,7 @@ export async function askPermission() {
   dispatchEvent(new Event('sf-perm')); return ok
 }
 const go = route => dispatchEvent(new CustomEvent('sf-go', { detail: route }))
-function showWeb(n) { try { const x = new Notification(n.title, { body: n.body, icon: '/icon-192.png', tag: 'sf-daily' }); x.onclick = () => { focus(); go(n.route); x.close() } } catch {} }
+function showWeb(n) { try { const x = new Notification(n.title, { body: n.body, ...WEB_ICON, tag: 'sf-daily' }); x.onclick = () => { focus(); go(n.route); x.close() } } catch {} }
 const cycleOf = c => c.sample ? null : { start: c.start, len: c.len, periodLen: c.periodLen, ov: c.ov, luteal: c.luteal }
 // mounted once in App: keeps the schedule rolling forward on open, on resume and whenever her logs, name or settings change
 export function NotifyManager() {
@@ -63,7 +64,7 @@ export function DailyNotesCard({ say }) {
     say?.(ok ? tx("Daily check-ins are on") : isNative ? tx("Notifications are blocked. You can allow them in your phone’s settings.") : tx("Daily check-ins need the Softflow Android app")) }
   const test = async () => { const ok = await askPermission(); if (!ok) return say?.(tx("Please allow notifications first"))
     const cy = cycleOf(c), now = new Date(), n = compose({ phase: cy ? phaseOn(now, cy) : null, slot: 'morning', name: profile.name, day: dayNum(now) })
-    if (isNative) { try { const { LocalNotifications } = await import('@capacitor/local-notifications'); await LocalNotifications.schedule({ notifications: [{ id: 1999, title: n.title, body: n.body, extra: { route: n.route }, schedule: { at: new Date(Date.now() + 3000), allowWhileIdle: true }, isExactNotification: false }] }); say?.(tx("A test note arrives in a few seconds")) } catch { say?.(tx("Couldn’t send a test note")) } }
+    if (isNative) { try { const { LocalNotifications } = await import('@capacitor/local-notifications'); await LocalNotifications.schedule({ notifications: [{ id: 1999, title: n.title, body: n.body, extra: { route: n.route }, schedule: { at: new Date(Date.now() + 3000), allowWhileIdle: true }, ...NATIVE_ICON, isExactNotification: false }] }); say?.(tx("A test note arrives in a few seconds")) } catch { say?.(tx("Couldn’t send a test note")) } }
     else { showWeb(n); say?.(tx("Test note sent")) } }
   const Row = ({ k }) => { const on = p.slots?.[k] !== false
     return <div className="flex items-center justify-between gap-2 min-h-[48px]"><span className="text-[13px] font-semibold text-plum flex-1">{SLOT_LABEL[k]()}</span>

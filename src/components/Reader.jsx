@@ -1,17 +1,17 @@
-import { tx } from '../i18n.js'
+import { tx, LANG } from '../i18n.js'
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, ChevronLeft, ChevronRight, List, Minus, Plus, Sun, Coffee } from 'lucide-react'
 
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }
-const THEMES = { soft: { bg: '#F5F3F8', name: 'Soft', icon: Sun }, warm: { bg: '#FDF1DC', name: 'Warm', icon: Coffee } }
+const THEMES = { soft: { bg: '#F5F3F8', name: tx("Soft"), icon: Sun }, warm: { bg: '#FDF1DC', name: tx("Warm"), icon: Coffee } }
 export default function Reader({ b, onClose }) {
-  const [chs, setChs] = useState(null), [err, setErr] = useState(false)
+  const [chs, setChs] = useState(null), [err, setErr] = useState(false), [tr, setTr] = useState(false)
   const saved = load('sf-read', {})[b.id] || { ch: 0, y: 0, pct: 0 }
   const [ch, setCh] = useState(saved.ch), [toc, setToc] = useState(false)
   const [pref, setPref] = useState(() => load('sf-reader', { size: 18, theme: 'warm' }))
   const box = useRef(null), first = useRef(true)
-  useEffect(() => { fetch(`/books/${b.id}.json`).then(r => r.ok ? r.json() : Promise.reject()).then(d => { if (!Array.isArray(d)) throw 0; setChs(d.slice(0, 500).filter(c => c && typeof c.t === 'string' && Array.isArray(c.p)).map(c => ({ t: c.t.slice(0, 200), p: c.p.filter(x => typeof x === 'string') }))) }).catch(() => setErr(true)) }, [b.id])
+  useEffect(() => { (LANG !== 'en' ? fetch(`/books/${b.id}.${LANG}.json`).then(r => { if (!r.ok) throw 0; setTr(true); return r }).catch(() => fetch(`/books/${b.id}.json`)) : fetch(`/books/${b.id}.json`)).then(r => r.ok ? r.json() : Promise.reject()).then(d => { if (!Array.isArray(d)) throw 0; setChs(d.slice(0, 500).filter(c => c && typeof c.t === 'string' && Array.isArray(c.p)).map(c => ({ t: c.t.slice(0, 200), p: c.p.filter(x => typeof x === 'string') }))) }).catch(() => setErr(true)) }, [b.id])
   useEffect(() => { localStorage.setItem('sf-reader', JSON.stringify(pref)) }, [pref])
   useEffect(() => { const h = document.body.style; h.overflow = 'hidden'; return () => { h.overflow = '' } }, [])
   useEffect(() => { if (!chs || !box.current) return; const el = box.current
@@ -39,7 +39,8 @@ export default function Reader({ b, onClose }) {
     <div ref={box} onScroll={() => { clearTimeout(box.t); box.t = setTimeout(save, 250) }} className="flex-1 overflow-y-auto overscroll-contain px-6 pb-8">
       {err && <p className="text-sm text-plum mt-8 text-center">{tx("This book needs a connection the first time you open it. Once opened, it stays available offline.")}</p>}
       {!chs && !err && <div className="space-y-3 mt-6">{[0, 1, 2, 3].map(i => <div key={i} className="h-4 rounded-full bg-plum/10" style={{ width: `${90 - i * 12}%` }} />)}</div>}
-      {c && <article className="mt-2"><h2 className="font-serif text-[26px] text-plum leading-tight mb-4">{c.t}</h2>
+      {c && LANG !== 'en' && !tr && <p lang={LANG} className="text-[12px] text-muted mt-3 mb-1 rounded-2xl bg-white/60 px-3 py-2">{tx("This free classic is only available in its original English edition.")}</p>}
+      {c && <article lang={LANG !== 'en' && !tr ? 'en' : undefined} className="mt-2"><h2 className="font-serif text-[26px] text-plum leading-tight mb-4">{c.t}</h2>
         {c.p.map((p, i) => <p key={i} className="font-serif text-plum mb-4" style={{ fontSize: pref.size, lineHeight: 1.65 }}>{p}</p>)}
         <div className="flex items-center gap-2 mt-6">
           <button onClick={() => go(ch - 1)} disabled={!ch} className="flex-1 h-12 rounded-full glass text-plum text-sm font-bold flex items-center justify-center gap-1 disabled:opacity-30"><ChevronLeft size={16} />{tx("Previous")}</button>

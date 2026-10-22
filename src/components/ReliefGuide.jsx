@@ -1,5 +1,5 @@
 import { tx } from '../i18n.js'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { track } from '../analytics'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { Check, ChevronLeft, ChevronRight, Play, Pause, RotateCcw, AlertCircle, Timer, BookOpen } from 'lucide-react'
@@ -7,6 +7,7 @@ import { Card, PrimaryButton, Tag, Clock, TINT, VoiceToggle } from './ui'
 import { speak, stop as voiceStop } from '../voice'
 import StepArt from './StepArt'
 import { px, PX } from '../data'
+import { tick, ends as flowEnds, startStep as flowStep, startSession as flowSession } from '../reliefFlow.js'
 
 const NHS_PAIN = ['NHS', 'https://www.nhs.uk/conditions/period-pain/'], ACOG_DYS = ['ACOG', 'https://www.acog.org/womens-health/faqs/dysmenorrhea-painful-periods'], MAYO_CR = [tx("Mayo Clinic"), 'https://www.mayoclinic.org/diseases-conditions/menstrual-cramps/diagnosis-treatment/drc-20374944']
 const NHS_PMS = [tx("NHS PMS"), 'https://www.nhs.uk/conditions/pre-menstrual-syndrome/'], MAYO_PMS = [tx("Mayo Clinic PMS"), 'https://www.mayoclinic.org/diseases-conditions/premenstrual-syndrome/diagnosis-treatment/drc-20376787']
@@ -80,22 +81,26 @@ export const GUIDES = {
 const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
 export default function ReliefGuide({ sym }) {
   const g = GUIDES[sym], steps = g.steps, N = steps.length + 1, reduce = useReducedMotion()
-  const [i, setI] = useState(0), [dir, setDir] = useState(1)
+  const [dir, setDir] = useState(1)
   const [done, setDoneAll] = useState(() => { try { return JSON.parse(localStorage.getItem('sf-relief-done') || '{}') } catch { return {} } })
   const mine = done[sym] || [], setMine = f => setDoneAll(d => { const n = { ...d, [sym]: f(d[sym] || []) }; localStorage.setItem('sf-relief-done', JSON.stringify(n)); return n })
-  const [mode, setMode] = useState(null), [left, setLeft] = useState(0), [run, setRun] = useState(false) // mode: 'session' | 'step'
-  useEffect(() => { setI(0); setMode(null); setRun(false); track('feature_used', { feature: 'relief_guide_opened', id: String(sym).toLowerCase().replace(/[^a-z0-9]+/g, '_') }) }, [sym])
-  const ends = steps.reduce((a, s) => [...a, (a.at(-1) || 0) + s[3] * 60], []), TOTAL = ends.at(-1)
-  useEffect(() => { if (!run) return; const t = setInterval(() => setLeft(l => { if (l <= 1) { setRun(false); try { navigator.vibrate?.(150) } catch {} return 0 } return l - 1 }), 1000); return () => clearInterval(t) }, [run])
-  // session: follow the timer through the steps
-  useEffect(() => { if (mode !== 'session') return; const el = TOTAL - left, s = left === 0 ? steps.length : ends.findIndex(e => el < e)
-    if (s !== i && s >= 0) { if (s > 0 && s <= steps.length) setMine(m => m.includes(steps[s - 1][0]) ? m : [...m, steps[s - 1][0]]); setDir(1); setI(s) } }, [left, mode])
-  const go = n => { if (n < 0 || n >= N) return; setDir(n > i ? 1 : -1); setI(n); if (mode) { setMode(null); setRun(false) } }
-  const startSession = () => { setMode('session'); setLeft(TOTAL - (i < steps.length && i ? ends[i - 1] : 0)); setRun(true) }
-  const startStep = () => { setMode('step'); setLeft(steps[i][3] * 60); setRun(true) }
-  // voice: read the shown step while a timer runs; silence on pause, reset, step change by hand, symptom switch or leaving
-  useEffect(() => { if (!run || !mode) return; const st = steps[i]; if (st) speak(`${st[1]}. ${st[2]}`) }, [i, mode, run])
-  useEffect(() => { if (!run) voiceStop() }, [run])
+  // timer state lives in one object driven by the pure tick() in src/reliefFlow.js (step mode auto-advances to the next step)
+  const [st, setSt] = useState({ mode: null, i: 0, left: 0, run: false }), { mode, left, run } = st
+  const i = st.i, setI = n => setSt(x => ({ ...x, i: typeof n === 'function' ? n(x.i) : n }))
+  const ends = flowEnds(steps), TOTAL = ends.at(-1)
+  // speak a slide right away (call from the tap itself so mobile browsers allow it)
+  const say = n => { const t = steps[n]; if (t) speak(`${t[1]}. ${t[2]}`); else if (n === steps.length) speak(`${tx("When to see a doctor")}. ${g.flags.join('. ')}`) }
+  useEffect(() => { setSt({ mode: null, i: 0, left: 0, run: false }); voiceStop(); track('feature_used', { feature: 'relief_guide_opened', id: String(sym).toLowerCase().replace(/[^a-z0-9]+/g, '_') }) }, [sym])
+  useEffect(() => { if (!run) return; const t = setInterval(() => setSt(x => tick(x, steps)), 1000); return () => clearInterval(t) }, [run])
+  // the timer moved on by itself: mark the finished step, slide forward, buzz and read the new step
+  const prevI = useRef(i)
+  useEffect(() => { const from = prevI.current; prevI.current = i; if (!mode || i <= from) return
+    if (from < steps.length) setMine(m => m.includes(steps[from][0]) ? m : [...m, steps[from][0]]); setDir(1); try { navigator.vibrate?.(150) } catch {}
+    if (i < steps.length) say(i) }, [i, mode])
+  const go = n => { if (n < 0 || n >= N) return; setDir(n > i ? 1 : -1); setSt(x => ({ ...x, i: n, mode: null, run: false })); prevI.current = n; say(n) }
+  const startSession = () => { setSt(x => flowSession(x, steps)); say(i < steps.length ? i : 0) }
+  const startStep = () => { setSt(x => flowStep(x, steps)); say(i) }
+  const toggle = () => { if (run) { voiceStop(); setSt(x => ({ ...x, run: false })) } else { setSt(x => ({ ...x, run: true })); say(i) } }
   useEffect(() => () => { voiceStop() }, [])
   const mins = Math.round(TOTAL / 60)
   const flagSlide = i === steps.length, s = steps[i]
@@ -108,14 +113,14 @@ export default function ReliefGuide({ sym }) {
       <div className="mt-3 rounded-2xl bg-white/80 p-2.5 flex items-center gap-2.5">
         <div className="flex-1 min-w-0"><p className="text-[20px] font-extrabold text-plum tabular-nums leading-none">{mode === 'session' ? fmt(left) : fmt(TOTAL)}</p>
           <p className="text-[11px] text-muted truncate mt-1">{mode === 'session' ? (left ? tx("Step {0} of {1} · follow along", [Math.min(i + 1, steps.length), steps.length]) : tx("Beautifully done, love")) : tx("{0}-minute guided session", [mins])}</p></div>
-        {mode === 'session' && <button onClick={() => { setMode(null); setRun(false); setI(0) }} aria-label={tx("Reset session")} className="w-11 h-11 rounded-full bg-white border border-white grid place-items-center text-plum"><RotateCcw size={16} /></button>}
-        <motion.button whileTap={{ scale: .95 }} onClick={() => mode === 'session' && left ? setRun(r => !r) : startSession()} className="h-11 px-4 rounded-full bg-amethyst text-white font-bold text-sm flex items-center gap-1.5 shadow-md shadow-violet-300">
+        {mode === 'session' && <button onClick={() => { voiceStop(); setSt({ mode: null, i: 0, left: 0, run: false }); prevI.current = 0 }} aria-label={tx("Reset session")} className="w-11 h-11 rounded-full bg-white border border-white grid place-items-center text-plum"><RotateCcw size={16} /></button>}
+        <motion.button whileTap={{ scale: .95 }} onClick={() => mode === 'session' && left ? toggle() : startSession()} className="h-11 px-4 rounded-full bg-amethyst text-white font-bold text-sm flex items-center gap-1.5 shadow-md shadow-violet-300">
           {mode === 'session' && run ? <><Pause size={15} />{tx("Pause")}</> : <><Play size={15} />{mode === 'session' && left ? tx("Resume") : tx("Start")}</>}</motion.button>
       </div>
     </div>
     <div className="relative h-[220px] tab:h-[280px] overflow-hidden" style={{ background: flagSlide ? '#FBE4EE' : '#F1ECFB' }}>
       <AnimatePresence initial={false} custom={dir} mode="popLayout">
-        <motion.div key={sym + i} className="absolute inset-0 grid place-items-center" drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={.25}
+        <motion.div key={sym + i} onClick={() => say(i)} className="absolute inset-0 grid place-items-center cursor-pointer" drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={.25}
           onDragEnd={(_, { offset }) => { if (offset.x < -60) go(i + 1); else if (offset.x > 60) go(i - 1) }}
           initial={reduce ? { opacity: 0 } : { x: `${dir * 100}%`, opacity: .4 }} animate={{ x: 0, opacity: 1 }} exit={reduce ? { opacity: 0 } : { x: `${-dir * 100}%`, opacity: .4 }} transition={{ type: 'spring', stiffness: 260, damping: 30 }}>
           {flagSlide ? <div className="text-center px-6"><AlertCircle size={40} className="mx-auto text-[#C2416B]" /><p className="font-extrabold text-plum text-[18px] mt-2">{tx("When to see a doctor")}</p><p className="text-[12px] text-plum mt-1">{tx("Please don’t push through these. You deserve care.")}</p></div>
@@ -132,7 +137,7 @@ export default function ReliefGuide({ sym }) {
         <button onClick={() => dispatchEvent(new Event('sf-doctor'))} className="mt-2 min-h-[44px] text-xs font-bold text-amethyst">{tx("See all signs in “When to see a doctor” ↓")}</button></>
         : <><div className="flex items-start justify-between gap-2"><h3 className="font-extrabold text-plum text-[16px] leading-tight">{s[1]}</h3><Clock>{tx("{0} min", [s[3]])}</Clock></div>
           <p className="text-[13px] text-plum mt-1.5 leading-snug">{s[2]}</p>
-          <button onClick={() => mode === 'step' && left ? setRun(r => !r) : startStep()} className="mt-2 min-h-[44px] px-3 rounded-full bg-white/80 border border-white text-plum text-xs font-bold flex items-center gap-1.5">
+          <button onClick={() => mode === 'step' && left ? toggle() : startStep()} className="mt-2 min-h-[44px] px-3 rounded-full bg-white/80 border border-white text-plum text-xs font-bold flex items-center gap-1.5">
             <Timer size={14} className="text-amethyst" />{mode === 'step' ? `${fmt(left)} · ${run ? tx("Pause") : left ? tx("Resume") : tx("Again")}` : tx("Time this step ({0} min)", [s[3]])}</button></>}
       <div className="flex items-center gap-2 mt-3">
         <button onClick={() => go(i - 1)} disabled={!i} aria-label={tx("Previous step")} className="w-11 h-11 rounded-full bg-white/80 border border-white text-plum grid place-items-center disabled:opacity-30"><ChevronLeft size={18} /></button>

@@ -1,3 +1,4 @@
+import { NATIVE_ICON } from './notifyIcon.js'
 import { tx } from './i18n.js'
 // Native (Capacitor) bridge. Every plugin is imported lazily so the web/PWA bundle stays lean,
 // and every helper falls back to the web behaviour in a normal browser.
@@ -53,7 +54,7 @@ export async function scheduleNative({ profile, c }) {
   if (profile.examReminder) { const last = c.periods.at(-1); let d = at(addD(last ? last.end || last.start : c.start, 4), 10); if (d < now) d = at(addD(c.nextPeriod, c.periodLen + 3), 10)
     list.push({ id: 103, title: tx("Softflow"), body: tx("Time for your monthly breast self-check. Eight loving minutes for you."), schedule: { at: d, allowWhileIdle: true }, isExactNotification: false }) }
   // inexact on purpose: we never ask for the exact-alarm permission, so Android may shift a note by a few minutes (and Doze/battery savers may batch them)
-  if (list.length) { try { await LocalNotifications.schedule({ notifications: list.map(n => ({ ...n, isExactNotification: false })) }) } catch {} }
+  if (list.length) { try { await LocalNotifications.schedule({ notifications: list.map(n => ({ ...n, ...NATIVE_ICON, isExactNotification: false })) }) } catch {} }
 }
 export async function shareNative({ title, text, url }) {
   if (isNative) { const { Share } = await import('@capacitor/share'); try { await Share.share({ title, text, url, dialogTitle: title }) } catch {} return true }
@@ -77,7 +78,7 @@ export async function scheduleDailyNative(list) {
   // inexact + allowWhileIdle: no exact-alarm permission needed (never opens "Alarms & reminders"); Doze may delay a note a little
   // iOS keeps at most 64 pending per app: the planner sends ≤ 54 there, leaving room for the 3 cycle reminders
   const items = list.slice(0, platformName === 'ios' ? 54 : 90).filter(n => n.id >= 2000 && n.id < 2200)
-    .map(n => ({ id: n.id, title: n.title, body: n.body, extra: { route: n.route }, schedule: { at: n.at, allowWhileIdle: true }, isExactNotification: false }))
+    .map(n => ({ id: n.id, title: n.title, body: n.body, extra: { route: n.route }, schedule: { at: n.at, allowWhileIdle: true }, ...NATIVE_ICON, isExactNotification: false }))
   try { await LocalNotifications.schedule({ notifications: items }); return { ok: true, count: items.length } }
   catch { try { for (let i = 0; i < items.length; i += 15) await LocalNotifications.schedule({ notifications: items.slice(i, i + 15) }); return { ok: true, count: items.length } } catch { return { ok: false, reason: 'error' } } }
 }

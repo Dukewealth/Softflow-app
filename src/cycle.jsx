@@ -1,3 +1,4 @@
+import { WEB_ICON } from './notifyIcon.js'
 import { cleanName } from './name.js'
 import { tx, LOCALE } from './i18n.js'
 import { isNative, scheduleNative } from './native'
@@ -90,7 +91,7 @@ export function CycleProvider({ children }) {
   // period-coming reminder: a local notification while the app is open or installed (no server)
   useEffect(() => { if (isNative || !profile.periodReminder || c.sample || c.toPeriod > 2) return
     const k = keyOf(c.nextPeriod); if (localStorage.getItem('sf-period-notified') === k) return
-    if ('Notification' in window && Notification.permission === 'granted') { try { new Notification('Softflow', { body: tx("Your period may start in about {0} day{1}. Pack something soft for you, love.", [c.toPeriod, c.toPeriod > 1 ? 's' : '']), icon: '/icon-192.png' }) } catch {} }
+    if ('Notification' in window && Notification.permission === 'granted') { try { new Notification('Softflow', { ...WEB_ICON, body: tx("Your period may start in about {0} day{1}. Pack something soft for you, love.", [c.toPeriod, c.toPeriod > 1 ? 's' : '']), icon: '/icon-192.png' }) } catch {} }
     localStorage.setItem('sf-period-notified', k) }, [profile.periodReminder, c])
   const value = useMemo(() => ({ ...data, c, savePeriod, saveOvulation, remove, toggleSign, profile, setProfile }), [data, c, profile])
   const open = useCallback((kind, entry) => setSheet({ kind, entry }), []), close = useCallback(() => setSheet(null), [])

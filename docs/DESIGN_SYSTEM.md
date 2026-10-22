@@ -124,3 +124,9 @@ No new colours, type sizes or spacing values.
 
 ## Home hero
 - Real photo (Pexels 9167344), `srcSet` 800/1600, `object-[50%_22%]` keeps all three faces in the right-hand 46% slot at phone and tablet.
+
+## Segmented panes (`Pane`, `PaneBoundary` in src/components/ui.jsx)
+Panes under a `Segmented` control mount immediately and fade in with the CSS class `.sf-pane` (no fill-mode, so a pane is visible even if the animation never runs). Don't wrap panes in `AnimatePresence mode="wait"`. Each pane has its own error boundary with a translated "Try again" card. Inner `rise` children render in their final state.
+
+## Notification icons (`src/notifyIcon.js`)
+Native: `ic_stat_softflow` (white silhouette vector, tinted #6633D1) + `ic_notify_large` (colour logo); both are listed in `res/raw/keep_notification_icons.xml` so resource shrinking keeps them. Web: `icon: /icon-192.png`, `badge: /badge-96.png`. Every notification call spreads `NATIVE_ICON` / `WEB_ICON`.

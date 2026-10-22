@@ -1,3 +1,4 @@
+import { NATIVE_ICON, WEB_ICON } from './notifyIcon.js'
 // Welcome: a one-time notification ~90 s after onboarding (native, permission granted), else a one-time Home card
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
@@ -19,8 +20,8 @@ if (typeof navigator !== 'undefined') navigator.serviceWorker?.addEventListener(
 async function showWebWelcome(name) {
   if (!webDue(W) || typeof Notification === 'undefined' || Notification.permission !== 'granted') return
   save({ ...W, webShown: true }); const n = welcomeNote(name)
-  try { const reg = await navigator.serviceWorker?.ready; if (reg?.showNotification) return await reg.showNotification(n.title, { body: n.body, icon: '/icon-192.png', tag: 'sf-welcome', data: { route: n.route } }) } catch {}
-  try { const x = new Notification(n.title, { body: n.body, icon: '/icon-192.png', tag: 'sf-welcome' }); x.onclick = () => { focus(); dispatchEvent(new CustomEvent('sf-go', { detail: n.route })); x.close() } } catch {}
+  try { const reg = await navigator.serviceWorker?.ready; if (reg?.showNotification) return await reg.showNotification(n.title, { body: n.body, ...WEB_ICON, tag: 'sf-welcome', data: { route: n.route } }) } catch {}
+  try { const x = new Notification(n.title, { body: n.body, ...WEB_ICON, tag: 'sf-welcome' }); x.onclick = () => { focus(); dispatchEvent(new CustomEvent('sf-go', { detail: n.route })); x.close() } } catch {}
 }
 function webTimer(name) { if (isNative || timer || !webDue(W)) return; timer = setTimeout(() => showWebWelcome(name), Math.max(0, W.webAt - Date.now())) }
 // mounted in the main app (after onboarding, or on first open if there was none)
@@ -31,7 +32,7 @@ export function WelcomeManager() {
       const granted = await askPermission() // onboarding just ended: the one moment we ask
       const next = decideWelcome(W, { native: isNative, granted })
       if (next.state === 'scheduled') { try { const { LocalNotifications } = await import('@capacitor/local-notifications'); const n = welcomeNote(name)
-        await LocalNotifications.schedule({ notifications: [{ id: n.id, title: n.title, body: n.body, extra: { route: n.route }, schedule: { at: new Date(next.at), allowWhileIdle: true }, isExactNotification: false }] }); save(next) } catch { save({ state: 'card' }) } }
+        await LocalNotifications.schedule({ notifications: [{ id: n.id, title: n.title, body: n.body, extra: { route: n.route }, schedule: { at: new Date(next.at), allowWhileIdle: true }, ...NATIVE_ICON, isExactNotification: false }] }); save(next) } catch { save({ state: 'card' }) } }
       else save(next)
       webTimer(name)
     })() }, [])

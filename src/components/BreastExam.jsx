@@ -1,3 +1,4 @@
+import { WEB_ICON } from '../notifyIcon.js'
 import { tx } from '../i18n.js'
 import { askNotify } from '../screens/Profile'
 import { isNative } from '../native'
@@ -36,7 +37,7 @@ export default function BreastExam() {
     if (!next) return setMsg(tx("Reminder turned off"))
     let note = tx("We’ll gently remind you 3–5 days after your period")
     const ok = await askNotify(); if (!ok) note += ' (in-app)'
-    else if (!isNative && 'Notification' in window) { try { new Notification('Softflow', { body: tx("Your monthly self-exam reminder is on. You’re taking such good care of you."), icon: '/icon-192.png' }) } catch {} }
+    else if (!isNative && 'Notification' in window) { try { new Notification('Softflow', { ...WEB_ICON, body: tx("Your monthly self-exam reminder is on. You’re taking such good care of you."), icon: '/icon-192.png' }) } catch {} }
     setMsg(note)
   }
   const status = complete ? tx("Done this month 💜") : done.length ? tx("{0} of {1} steps done", [done.length, STEPS.length]) : tx("Not started this month")

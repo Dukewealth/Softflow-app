@@ -13,3 +13,6 @@ nav.glass{-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur
 @font-face{font-family:"Jakarta Fallback";src:local("Arial"),local("Helvetica"),local("Liberation Sans");size-adjust:104%;ascent-override:96%;descent-override:24%;line-gap-override:0%}
 @font-face{font-family:"Fraunces Fallback";src:local("Georgia"),local("Times New Roman"),local("Liberation Serif");size-adjust:102%;ascent-override:95%;descent-override:25%;line-gap-override:0%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Segmented panes: quick fade + rise; no fill-mode, so a pane whose animation never runs is still fully visible */
+@keyframes sf-pane-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sf-pane{animation:sf-pane-in .28s cubic-bezier(.2,.8,.2,1)}

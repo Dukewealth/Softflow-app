@@ -1744,4 +1744,13 @@ export default {
   "Woman resting under a blanket on the sofa with a cup of tea nearby": "Mujer descansando bajo una manta en el sofá con una taza de té al lado",
   "Woman in a pink sweater resting her hands gently on her chest": "Mujer con suéter rosa apoyando suavemente las manos en el pecho",
   "Smiling woman with curly hair standing in warm sunlight": "Mujer sonriente de pelo rizado de pie bajo un sol cálido",
+  "Higher": "Más alta",
+  "Some": "Alguna",
+  "Lower": "Más baja",
+  "Soft": "Suave",
+  "Warm": "Cálido",
+  "This free classic is only available in its original English edition.": "Este clásico gratuito solo está disponible en su edición original en inglés.",
+  "This section didn’t load": "Esta sección no se cargó",
+  "Please try again. Your data is safe.": "Inténtalo de nuevo. Tus datos están a salvo.",
+  "Try again": "Reintentar",
 }

@@ -10,7 +10,7 @@ for (const mode of ['mock', 'absent']) for (const lang of ['en', 'fr', 'es']) {
     if (m === 'absent') { delete window.speechSynthesis; delete window.SpeechSynthesisUtterance; return }
     window.__said = []; window.__cancel = 0
     window.SpeechSynthesisUtterance = function (t) { this.text = t }
-    Object.defineProperty(window, 'speechSynthesis', { value: { speak: u => { __said.push([u.text, u.lang, u.rate]) }, cancel: () => { __cancel++ }, getVoices: () => [], onvoiceschanged: null } }) }, [seed, lang, mode])
+    Object.defineProperty(window, 'speechSynthesis', { value: { speak: u => { if (u.text.trim()) __said.push([u.text, u.lang, u.rate]) }, cancel: () => { __cancel++ }, getVoices: () => [], onvoiceschanged: null } }) }, [seed, lang, mode])
   const p = await c.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message))
   await p.goto(U + '/?tab=relief&view=relief', { waitUntil: 'networkidle' }); await p.waitForTimeout(3500)
   const card = p.locator('[data-shot=protocol]')
