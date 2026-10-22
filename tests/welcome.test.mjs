@@ -31,6 +31,7 @@ test('first-day check-in within 30 min of the welcome note is skipped', () => {
   assert.ok(l.every(n => Math.abs(n.at - (w.at)) >= 30 * 6e4))
 })
 test('text: named, calm, no emoji, translated', () => {
+  assert.equal(welcomeNote('').title, 'You did it, superstar!'); assert.equal(welcomeCard('Amara').cta, 'Come say hi')
   const n = welcomeNote('Amara'), c = welcomeCard('Amara'); assert.match(n.title, /Amara/); assert.match(c.title, /Amara/); assert.equal(n.route, '/?tab=relief&view=learn')
   for (const t of [n.title, n.body, c.title, c.body, c.cta]) assert.doesNotMatch(t, /\p{Extended_Pictographic}/u)
   const keys = [...fs.readFileSync(new URL('../src/welcome.js', import.meta.url), 'utf8').matchAll(/tx\("((?:[^"\\]|\\.)*)"/g)].map(m => m[1])

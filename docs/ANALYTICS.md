@@ -65,3 +65,9 @@ All of these use **Product analytics → New insight**. Use the event `app_open`
 - Clearing browser data or reinstalling creates a new anonymous ID (counts as a new user).
 - Ad blockers may block PostHog; numbers are a floor, not an exact count.
 - Automated/headless browsers are ignored by PostHog.
+
+## Dashboard script
+`scripts/posthog/dashboard.mjs` creates the "Softflow growth" dashboard. It needs `POSTHOG_PERSONAL_KEY` (never print it) and `POSTHOG_PROJECT_ID` (Softflow's project: `315549`); it stops if the project id isn't set.
+```bash
+POSTHOG_PROJECT_ID=315549 node scripts/posthog/dashboard.mjs
+```

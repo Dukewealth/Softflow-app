@@ -61,7 +61,7 @@ All content is plain JavaScript data or JSX text inside the components. Nothing 
 - Logic `src/welcome.js` (tested in `tests/welcome.test.mjs`), UI `src/welcomeClient.jsx`. Decided once at start-up: a fresh install is `new`; anyone with earlier data (onboarded, periods, prefs, profile, or a restored backup) is `legacy` and never gets it. State is saved in `sf-welcome`, so it can't fire twice.
 - After onboarding (or on first open if there was none), Softflow asks for notification permission once. Android app + granted: one local notification (id 1990) ~90 s later, tap opens a starter lesson. Denied: the Home card instead. Web: always the Home card, plus the same text through `registration.showNotification` ~1 min later while open if permission is granted (`public/sw-notify.js` handles the tap).
 - The daily check-in scheduler skips any slot within 30 minutes of the welcome note (`plan({ avoid })`).
-- Text: "Welcome to Softflow, {name}" / "Congratulations on downloading Softflow. It’s a kind step for your body. Whenever you’re ready, a short first lesson is waiting for you." Card: "Congratulations, {name}" + "Start a short lesson".
+- Text (playful, same in notification and card): "You did it, {name}!" / "Softflow is officially on your team. Your body called, it says thanks. Come say hi!" Card button: "Come say hi". No name yet: "superstar" (FR "championne", ES "campeona").
 
 ## Translations
 All text above is written in English in the code and translated in `src/locales/fr.js` and `src/locales/es.js`. When you edit or add an English string, add the French and Spanish versions too, or `npm run build` will stop and list them. See [I18N.md](I18N.md).

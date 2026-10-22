@@ -3,7 +3,7 @@
 const H = 'https://eu.posthog.com', K = process.env.POSTHOG_PERSONAL_KEY
 if (!K) { console.error('POSTHOG_PERSONAL_KEY missing'); process.exit(2) }
 const api = async (path, opt = {}) => { const r = await fetch(H + path, { ...opt, headers: { Authorization: `Bearer ${K}`, 'Content-Type': 'application/json' } }); const t = await r.text(); if (!r.ok) throw new Error(`${r.status} ${path}: ${t.slice(0, 300)}`); return t ? JSON.parse(t) : {} }
-const projects = (await api('/api/projects/')).results; const proj = projects.find(p => /softflow/i.test(p.name)) || projects[0]
+const proj = process.env.POSTHOG_PROJECT_ID ? { id: process.env.POSTHOG_PROJECT_ID, name: 'env' } : (() => { throw new Error('set POSTHOG_PROJECT_ID') })()
 console.log('project', proj.id, proj.name)
 const P = `/api/projects/${proj.id}`
 const NOTEST = [{ type: 'event', key: '$viewport_width', operator: 'is_not', value: [391] }]

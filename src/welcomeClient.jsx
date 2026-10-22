@@ -5,7 +5,7 @@ import { Heart, X } from 'lucide-react'
 import { initialWelcome, decideWelcome, webDue, welcomeNote, welcomeCard, WELCOME_KEY, WELCOME_ROUTE } from './welcome.js'
 import { isNative } from './native'
 import { askPermission } from './notifyClient'
-import { useName } from './cycle'
+import { useCycle } from './cycle'
 import { Card, IconMark, PrimaryButton, TINT, rise } from './components/ui'
 // decided at module load, i.e. before onboarding can mark her as onboarded
 let W = typeof localStorage === 'undefined' ? { state: 'legacy' } : initialWelcome(localStorage)
@@ -25,7 +25,7 @@ async function showWebWelcome(name) {
 function webTimer(name) { if (isNative || timer || !webDue(W)) return; timer = setTimeout(() => showWebWelcome(name), Math.max(0, W.webAt - Date.now())) }
 // mounted in the main app (after onboarding, or on first open if there was none)
 export function WelcomeManager() {
-  const name = useName()
+  const name = useCycle().profile.name
   useEffect(() => { if (W.state !== 'new' || running) return; running = true
     ;(async () => {
       const granted = await askPermission() // onboarding just ended: the one moment we ask
@@ -39,7 +39,7 @@ export function WelcomeManager() {
   return null
 }
 export function WelcomeCard() {
-  const w = useWelcome(), name = useName(); if (w.state !== 'card') return null
+  const w = useWelcome(), name = useCycle().profile.name; if (w.state !== 'card') return null
   const t = welcomeCard(name), done = () => save({ state: 'done' })
   return <motion.div variants={rise} initial="hidden" animate="show"><Card className="p-3.5 mt-3" id="welcome">
     <div className="flex items-start gap-3"><IconMark tint={TINT.pink}><Heart size={22} className="text-amethyst" /></IconMark>

@@ -1726,4 +1726,8 @@ export default {
  "Congratulations": "Felicidades",
  "You downloaded Softflow and took a kind step for your body. Explore at your own pace: start with a short lesson, or simply look around.": "Descargaste Softflow y diste un paso amable por tu cuerpo. Explora a tu ritmo: empieza con una lección corta o simplemente echa un vistazo.",
  "Start a short lesson": "Empezar una lección corta",
+ "You did it, {0}!": "¡Lo hiciste, {0}!",
+ "Softflow is officially on your team. Your body called, it says thanks. Come say hi!": "Softflow ya es oficialmente parte de tu equipo. Tu cuerpo llamó y dice gracias. ¡Ven a saludar!",
+ "Come say hi": "Ven a saludar",
+ "superstar": "campeona",
 }

@@ -22,14 +22,11 @@ export function decideWelcome(w, { native, granted, now = Date.now() }) {
 // web note still owed? (not shown yet, and not stale: if she left before it fired, show it on the next open within a day)
 export const webDue = (w, now = Date.now()) => !!w?.webAt && !w.webShown && now - w.webAt < 864e5
 export const welcomeAvoid = w => { const t = w?.state === 'scheduled' ? w.at : w?.webAt; return t ? [new Date(t)] : [] }
+// playful, once. No name yet → a kind, playful fallback
+const who = name => (name || '').trim() || tx("superstar")
 export function welcomeNote(name) {
-  const n = (name || '').trim()
-  return { id: WELCOME_ID, title: n ? tx("Welcome to Softflow, {0}", [n]) : tx("Welcome to Softflow"),
-    body: tx("Congratulations on downloading Softflow. It’s a kind step for your body. Whenever you’re ready, a short first lesson is waiting for you."), route: WELCOME_ROUTE }
+  return { id: WELCOME_ID, title: tx("You did it, {0}!", [who(name)]), body: tx("Softflow is officially on your team. Your body called, it says thanks. Come say hi!"), route: WELCOME_ROUTE }
 }
 export function welcomeCard(name) {
-  const n = (name || '').trim()
-  return { title: n ? tx("Congratulations, {0}", [n]) : tx("Congratulations"),
-    body: tx("You downloaded Softflow and took a kind step for your body. Explore at your own pace: start with a short lesson, or simply look around."),
-    cta: tx("Start a short lesson"), close: tx("Close") }
+  const n = welcomeNote(name); return { title: n.title, body: n.body, cta: tx("Come say hi"), close: tx("Close") }
 }

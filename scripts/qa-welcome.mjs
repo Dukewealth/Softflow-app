@@ -10,7 +10,7 @@ for (const lang of ['en', 'fr', 'es']) {
   await p.getByRole('button', { name: /^(Skip|Passer|Saltar)$/ }).click(); await p.waitForTimeout(2500)
   const card = p.locator('#welcome'); r[lang] = await card.innerText().catch(() => 'MISSING')
   await card.scrollIntoViewIfNeeded().catch(() => {}); await p.screenshot({ path: `shots/welcome/${tag}-card-${lang}.png` })
-  if (lang === 'en') { r.state = await p.evaluate(() => localStorage.getItem('sf-welcome')); await p.waitForTimeout(64000)
+  if (lang === 'en') { r.state = await p.evaluate(() => localStorage.getItem('sf-welcome')); await p.waitForTimeout(+process.env.WAIT || 64000)
     r.webNote = await p.evaluate(async () => (await (await navigator.serviceWorker.ready).getNotifications()).map(n => n.title + ' | ' + n.body))
     await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(2000); r.afterReload = await p.evaluate(() => localStorage.getItem('sf-welcome'))
     await p.locator('#welcome button[aria-label]').first().click(); await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(1500); r.cardAfterDismiss = await p.locator('#welcome').count() }
