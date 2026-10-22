@@ -18,11 +18,11 @@ test('decided once and persisted: never fires twice (reopen, reinstall with rest
   s.setItem('sf-onboarded', '1'); assert.equal(initialWelcome(s).state, 'scheduled')
   const done = mem({ [WELCOME_KEY]: '{"state":"done"}' }); assert.equal(initialWelcome(done).state, 'done')
 })
-test('denied → Home card; web → card plus one browser note ~1 min later if granted', () => {
+test('denied → quiet Home card; granted web → system note a few seconds later, no card', () => {
   assert.deepEqual(decideWelcome({ state: 'new' }, { native: true, granted: false }), { state: 'card' })
   assert.deepEqual(decideWelcome({ state: 'new' }, { native: false, granted: false }), { state: 'card' })
-  const w = decideWelcome({ state: 'new' }, { native: false, granted: true, now: 0 }); assert.equal(w.state, 'card'); assert.equal(w.webAt, 6e4)
-  assert.ok(webDue(w, 6e4)); assert.ok(!webDue({ ...w, webShown: true }, 6e4)); assert.ok(!webDue(w, 2 * 864e5))
+  const w = decideWelcome({ state: 'new' }, { native: false, granted: true, now: 0 }); assert.equal(w.state, 'webnote'); assert.equal(w.webAt, 4e3)
+  assert.ok(webDue(w, 4e3)); assert.ok(!webDue({ ...w, webShown: true }, 4e3)); assert.ok(!webDue(w, 2 * 864e5))
 })
 test('first-day check-in within 30 min of the welcome note is skipped', () => {
   const now = new Date(2026, 9, 22, 7, 45), w = decideWelcome({ state: 'new' }, { native: true, granted: true, now: +now })
@@ -36,4 +36,9 @@ test('text: named, calm, no emoji, translated', () => {
   for (const t of [n.title, n.body, c.title, c.body, c.cta]) assert.doesNotMatch(t, /\p{Extended_Pictographic}/u)
   const keys = [...fs.readFileSync(new URL('../src/welcome.js', import.meta.url), 'utf8').matchAll(/tx\("((?:[^"\\]|\\.)*)"/g)].map(m => m[1])
   for (const d of [fr, es]) for (const k of keys) { assert.ok(k in d, k); assert.notEqual(d[k], k) }
+})
+test('native welcome arrives within seconds; every native note uses the high-importance channel', async () => {
+  assert.ok(WELCOME_DELAY <= 10e3); const { NATIVE_ICON, CHANNEL_ID } = await import('../src/notifyIcon.js'); assert.equal(NATIVE_ICON.channelId, CHANNEL_ID)
+  const src = fs.readFileSync(new URL('../src/native.js', import.meta.url), 'utf8'); assert.match(src, /createChannel\(\{ id: CHANNEL_ID[^}]*importance: 4/)
+  const { welcomeAsk } = await import('../src/welcome.js'); assert.match(welcomeAsk('Amara').title, /Amara/)
 })

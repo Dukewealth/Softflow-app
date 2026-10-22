@@ -33,7 +33,8 @@ export async function askPermission() {
   dispatchEvent(new Event('sf-perm')); return ok
 }
 const go = route => dispatchEvent(new CustomEvent('sf-go', { detail: route }))
-function showWeb(n) { try { const x = new Notification(n.title, { body: n.body, ...WEB_ICON, tag: 'sf-daily' }); x.onclick = () => { focus(); go(n.route); x.close() } } catch {} }
+async function showWeb(n) { try { const reg = await navigator.serviceWorker?.ready; if (reg?.showNotification) return await reg.showNotification(n.title, { body: n.body, ...WEB_ICON, tag: 'sf-daily', data: { route: n.route } }) } catch {}
+  try { const x = new Notification(n.title, { body: n.body, ...WEB_ICON, tag: 'sf-daily' }); x.onclick = () => { focus(); go(n.route); x.close() } } catch {} }
 const cycleOf = c => c.sample ? null : { start: c.start, len: c.len, periodLen: c.periodLen, ov: c.ov, luteal: c.luteal }
 // mounted once in App: keeps the schedule rolling forward on open, on resume and whenever her logs, name or settings change
 export function NotifyManager() {

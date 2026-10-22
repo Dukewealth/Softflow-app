@@ -1756,4 +1756,8 @@ export default {
   "This section didn’t load": "Cette section ne s’est pas chargée",
   "Please try again. Your data is safe.": "Réessaie, s’il te plaît. Tes données sont en sécurité.",
   "Try again": "Réessayer",
+  "Can we send you a little hello, {0}?": "On peut t’envoyer un petit coucou, {0} ?",
+  "Allow notifications and your welcome note lands on your phone, followed by three gentle check-ins a day. You can change this anytime in Profile.": "Autorise les notifications et ton mot de bienvenue arrive sur ton téléphone, suivi de trois petites attentions par jour. Tu peux changer ça à tout moment dans Moi.",
+  "Softflow notes": "Notes Softflow",
+  "Your welcome note, daily check-ins and cycle reminders": "Ton mot de bienvenue, tes attentions du jour et tes rappels de cycle",
 }

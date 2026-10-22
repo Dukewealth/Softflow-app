@@ -1,4 +1,4 @@
-import { NATIVE_ICON } from './notifyIcon.js'
+import { NATIVE_ICON, CHANNEL_ID } from './notifyIcon.js'
 import { tx } from './i18n.js'
 // Native (Capacitor) bridge. Every plugin is imported lazily so the web/PWA bundle stays lean,
 // and every helper falls back to the web behaviour in a normal browser.
@@ -25,6 +25,7 @@ export async function nativeInit() {
     if (b.matches('[aria-pressed], [role=switch], [role=radio], [aria-checked]') || /\bbg-amethyst\b/.test(b.className)) haptic()
   }, { passive: true })
   try { const { LocalNotifications } = await import('@capacitor/local-notifications')
+    if (platformName === 'android') { try { await LocalNotifications.createChannel({ id: CHANNEL_ID, name: tx("Softflow notes"), description: tx("Your welcome note, daily check-ins and cycle reminders"), importance: 4, visibility: 1, vibration: true, lights: true, lightColor: '#6633D1' }) } catch {} }
     LocalNotifications.addListener('localNotificationActionPerformed', a => { const r = a?.notification?.extra?.route; if (r) dispatchEvent(new CustomEvent('sf-go', { detail: r })) }) } catch {}
   App.addListener('backButton', ({ canGoBack }) => { if (canGoBack && location.pathname !== '/') history.back(); else App.minimizeApp() })
 }
