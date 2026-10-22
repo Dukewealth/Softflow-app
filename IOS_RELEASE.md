@@ -2,6 +2,9 @@
 
 The iOS project lives in `ios/` (Capacitor 8, Swift Package Manager). Bundle ID `app.softflow.cycle` (same as Android), name **Softflow**, version **1.0.14**, build **15**. CI (`.github/workflows/ios.yml`) builds an unsigned simulator build on every push to `main` to prove it compiles. The signed TestFlight job runs only when you start it by hand with **testflight = true** and the Apple secrets exist.
 
+## 0. Turn on the iOS workflow (one time, 1 minute)
+The box's GitHub token can't create workflow files (it lacks the `workflow` scope), so the workflow is saved at `ci/ios.yml`. On github.com open Dukewealth/Softflow-app → **Add file → Create new file**, name it `.github/workflows/ios.yml`, paste the contents of `ci/ios.yml`, and commit to `main`. That first commit starts the unsigned compile check automatically. (Alternatively give the token the `workflow` scope and ask Grok Bot to push it.)
+
 ## 1. Enroll in the Apple Developer Program (organization) — $99/year
 1. Get a free **D-U-N-S number** for your organization: https://developer.apple.com/enroll/duns-lookup/ (can take up to ~5 business days). The legal entity name must match your business registration.
 2. Create/sign in with an Apple Account that has two-factor authentication on.
