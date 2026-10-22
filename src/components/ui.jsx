@@ -1,7 +1,7 @@
 import { tx, LOCALE, LANG, LANGS, setLang } from '../i18n.js'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Component, useEffect, useRef, useState, useId } from 'react'
-import { Volume2, VolumeX, Square, Languages, Check } from 'lucide-react'
+import { Volume2, VolumeX, Square, Languages, Check, Play, Pause } from 'lucide-react'
 import { speak, stop as voiceStop, useVoiceOn } from '../voice'
 // unique, url()-safe ids for inline SVG defs (screens stay mounted, so fixed ids would collide)
 export const useSvgId = p => p + useId().replace(/[^a-zA-Z0-9_-]/g, '')
@@ -150,6 +150,14 @@ export const VoiceToggle = ({ className = '' }) => { const [on, set] = useVoiceO
   return <button type="button" onClick={() => set(!on)} aria-pressed={on} aria-label={on ? tx("Voice guidance on. Tap to mute") : tx("Voice guidance off. Tap to turn on")}
     className={`min-h-[36px] px-3 rounded-full border border-white text-[11px] font-bold inline-flex items-center gap-1.5 ${on ? 'bg-white/90 text-amethyst' : 'bg-white/60 text-muted'} ${className}`}>
     {on ? <Volume2 size={14} /> : <VolumeX size={14} />}{on ? tx("Voice on") : tx("Voice off")}</button> }
+// Gentle one-tap fallback when the browser blocked hands-free audio (no tap yet on this page).
+export const TapToHear = ({ show, onTap, className = '' }) => { const [on] = useVoiceOn(); if (!show || !on) return null
+  return <button type="button" onClick={onTap} data-tap-hear className={`min-h-[36px] px-3 rounded-full bg-white border border-amethyst/40 text-amethyst text-[11px] font-bold inline-flex items-center gap-1.5 shadow-sm ${className}`}>
+    <Volume2 size={14} />{tx("Tap to hear")}</button> }
+// Pause / play for hands-free card flows (voice + auto-advance)
+export const AutoToggle = ({ paused, onToggle, className = '' }) => <button type="button" onClick={onToggle} aria-pressed={!paused} aria-label={paused ? tx("Resume guided play") : tx("Pause guided play")}
+  className={`min-h-[36px] px-3 rounded-full bg-white/90 border border-white text-plum text-[11px] font-bold inline-flex items-center gap-1.5 ${className}`}>
+  {paused ? <><Play size={12} />{tx("Resume")}</> : <><Pause size={12} />{tx("Pause")}</>}</button>
 // Listen: reads one card aloud (for cards without a timer). Stops when unmounted or the text changes.
 export const ListenButton = ({ text, className = '' }) => { const [on] = useVoiceOn(); const [playing, setPlaying] = useState(false)
   useEffect(() => { setPlaying(false); return () => { voiceStop() } }, [text])

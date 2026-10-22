@@ -3,7 +3,8 @@ import { tx } from '../i18n.js'
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronLeft, ChevronRight, BookOpen, RotateCw, Check } from 'lucide-react'
-import { Card, SectionHeader, Tag, Chip, TINT, MoreButton, VoiceToggle, ListenButton } from './ui'
+import { Card, SectionHeader, Tag, Chip, TINT, MoreButton, VoiceToggle, TapToHear, AutoToggle } from './ui'
+import { useAutoFlow } from '../useAutoFlow.js'
 import { px, PX } from '../data'
 
 // Period education. Sources: NHS, ACOG, WHO, Mayo Clinic, FDA (see CREDITS.md)
@@ -61,6 +62,9 @@ function Flip({ m, f }) {
 export default function PeriodEd() {
   const [i, setI] = useState(0); const [dir, setDir] = useState(1); const l = L[i]; const [all, setAll] = useState(false)
   const go = n => { if (n < 0 || n >= L.length) return; setDir(n > i ? 1 : -1); setI(n) }
+  // hands-free: each lesson reads itself as it appears, then the next one follows after a short pause (stops on the last)
+  const [paused, setPaused] = useState(false)
+  const auto = useAutoFlow({ active: true, cardKey: i, text: lessonLine(l), paused, onNext: () => { if (i < L.length - 1) go(i + 1); else setPaused(true) } })
   return <>
     <SectionHeader title={tx("Your period, explained")} sub={tx("Nine short lessons. Swipe through, or jump to what you need.")} />
     <div role="group" aria-label={tx("Period lessons")} className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 pb-3">
@@ -79,7 +83,7 @@ export default function PeriodEd() {
       <div className="p-4" style={{ background: l.tint + '99' }}>
         <AnimatePresence mode="wait" initial={false}><motion.div key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .2 }}>
           <h3 className="font-extrabold text-plum text-[17px] leading-tight">{l.t}</h3>
-          <div className="flex items-center gap-2 mt-2"><ListenButton text={lessonLine(l)} /><VoiceToggle /></div>
+          <div className="flex flex-wrap items-center gap-2 mt-2"><AutoToggle paused={paused} onToggle={() => setPaused(p => !p)} /><VoiceToggle /><TapToHear show={auto.blocked && !paused} onTap={auto.hear} /></div>
           <ul className="mt-2 space-y-1.5">{l.b.map(x => <li key={x} className="flex gap-2 text-[13px] text-plum leading-snug"><span className="mt-[7px] w-1.5 h-1.5 rounded-full bg-amethyst shrink-0" />{x}</li>)}</ul>
           {l.doctor && <button onClick={() => dispatchEvent(new Event('sf-doctor'))} className="mt-2 min-h-[44px] text-xs font-bold text-amethyst">{tx("See all signs in “When to see a doctor” ↓")}</button>}
           <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted"><BookOpen size={12} />{tx("Sources:")}{" "}{l.src.map(([n, u]) => <a key={u} href={u} target="_blank" rel="noopener" className="font-bold text-amethyst underline">{n}</a>)}</p>

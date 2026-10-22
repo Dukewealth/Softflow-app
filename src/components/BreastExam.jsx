@@ -8,7 +8,9 @@ import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Check, ChevronLeft, ChevronRight, Heart, BellRing, BellPlus, RotateCw, ListChecks, Scale, X } from 'lucide-react'
 import { IMG } from '../data'
-import { Card, SectionHeader, PhotoCard, PrimaryButton, Disclosure, IconMark, Clock, Tag, TINT, rise, VoiceToggle, ListenButton } from './ui'
+import { Card, SectionHeader, PhotoCard, PrimaryButton, Disclosure, IconMark, Clock, Tag, TINT, rise, VoiceToggle, TapToHear, AutoToggle } from './ui'
+import { useAutoFlow } from '../useAutoFlow.js'
+import { minsToSecs } from '../autoFlow.js'
 
 export const STEPS = [
   { k: 'mirror', t: tx("Mirror Check"), time: tx("1 min"), img: '/images/bse-mirror.webp', alt: tx("Line drawing: woman standing with hands on hips, looking ahead as in a mirror"), tint: '#F5CFF0', d: tx("Stand relaxed, shoulders straight, hands on hips. Look for changes in size, shape, skin dimpling, redness or swelling.") },
@@ -32,6 +34,10 @@ export default function BreastExam() {
   const go = n => { if (n < 0 || n >= STEPS.length) return; setDir(n > i ? 1 : -1); setI(n) }
   const mark = k => setDone(d => d.includes(k) ? d.filter(x => x !== k) : [...d, k])
   const complete = done.length === STEPS.length, s = STEPS[i]
+  // hands-free: each step speaks as it appears; when its minutes are up it is marked done and the next one slides in
+  const [paused, setPaused] = useState(false)
+  const auto = useAutoFlow({ active: started && !complete, cardKey: i, text: examLine(s), secs: minsToSecs(s.time), paused,
+    onNext: () => { if (!done.includes(s.k)) mark(s.k); if (i < STEPS.length - 1) go(i + 1) } })
   useEffect(() => { if (!msg) return; const t = setTimeout(() => setMsg(''), 2600); return () => clearTimeout(t) }, [msg])
   async function reminder() {
     const next = !rem; setRem(next)
@@ -68,7 +74,8 @@ export default function BreastExam() {
       <div className="p-4" style={{ background: s.tint + '99' }}>
         <div className="flex items-center justify-between gap-2"><h3 className="font-extrabold text-plum text-[16px] leading-tight">{s.t}</h3><Clock>{s.time}</Clock></div>
         <p className="text-[12px] text-plum/75 mt-1 leading-snug">{s.d}</p>
-        <div className="flex items-center gap-2 mt-2"><ListenButton text={examLine(s)} /><VoiceToggle /></div>
+        <div className="flex flex-wrap items-center gap-2 mt-2">{!complete && <AutoToggle paused={paused} onToggle={() => setPaused(p => !p)} />}<VoiceToggle /><TapToHear show={auto.blocked && !paused} onTap={auto.hear} />
+          {!complete && !paused && <span className="text-[11px] font-bold text-plum/70 tabular-nums" aria-live="off">{`${Math.floor(auto.left / 60)}:${String(auto.left % 60).padStart(2, '0')}`}</span>}</div>
         <div className="flex items-center gap-2 mt-3">
           <button onClick={() => go(i - 1)} disabled={!i} aria-label={tx("Previous step")} className="w-11 h-11 rounded-full bg-white/80 border border-white text-plum grid place-items-center disabled:opacity-30"><ChevronLeft size={18} /></button>
           <PrimaryButton onClick={() => { if (!done.includes(s.k)) mark(s.k); if (i < STEPS.length - 1) go(i + 1) }} className={`flex-1 flex items-center justify-center gap-2 ${done.includes(s.k) ? '!bg-[#D7F2E1] !text-plum !shadow-none' : ''}`}>

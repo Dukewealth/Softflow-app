@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from 'react'
 import { track } from '../analytics'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { Check, ChevronLeft, ChevronRight, Play, Pause, RotateCcw, AlertCircle, Timer, BookOpen } from 'lucide-react'
-import { Card, PrimaryButton, Tag, Clock, TINT, VoiceToggle } from './ui'
-import { speak, stop as voiceStop, preloadClips } from '../voice'
+import { Card, PrimaryButton, Tag, Clock, TINT, VoiceToggle, TapToHear } from './ui'
+import { speak, stop as voiceStop, preloadClips, audioUnlocked, unlockAudio, voiceOn } from '../voice'
 import StepArt from './StepArt'
 import { px, PX } from '../data'
 import { tick, ends as flowEnds, startStep as flowStep, startSession as flowSession } from '../reliefFlow.js'
@@ -90,14 +90,17 @@ export default function ReliefGuide({ sym }) {
   const i = st.i, setI = n => setSt(x => ({ ...x, i: typeof n === 'function' ? n(x.i) : n }))
   const ends = flowEnds(steps), TOTAL = ends.at(-1)
   // speak a slide right away (call from the tap itself so mobile browsers allow it)
-  const say = n => { const t = steps[n]; if (t) speak(stepLine(t)); else if (n === steps.length) speak(flagsLine(tx("When to see a doctor"), g.flags)) }
+  const [blocked, setBlocked] = useState(false), onBlk = () => setBlocked(true)
+  const say = n => { setBlocked(false); const t = steps[n]; if (t) speak(stepLine(t), null, onBlk); else if (n === steps.length) speak(flagsLine(tx("When to see a doctor"), g.flags), null, onBlk) }
   useEffect(() => { setSt({ mode: null, i: 0, left: 0, run: false }); voiceStop(); preloadClips([...steps.map(stepLine), flagsLine(tx("When to see a doctor"), g.flags)]); track('feature_used', { feature: 'relief_guide_opened', id: String(sym).toLowerCase().replace(/[^a-z0-9]+/g, '_') }) }, [sym])
+  // the first card speaks the moment the guide appears (after any tap on the page; otherwise a gentle "Tap to hear")
+  useEffect(() => { if (audioUnlocked()) say(0); else if (voiceOn()) setBlocked(true) }, [sym])
   useEffect(() => { if (!run) return; const t = setInterval(() => setSt(x => tick(x, steps)), 1000); return () => clearInterval(t) }, [run])
   // the timer moved on by itself: mark the finished step, slide forward, buzz and read the new step
   const prevI = useRef(i)
   useEffect(() => { const from = prevI.current; prevI.current = i; if (!mode || i <= from) return
     if (from < steps.length) setMine(m => m.includes(steps[from][0]) ? m : [...m, steps[from][0]]); setDir(1); try { navigator.vibrate?.(150) } catch {}
-    if (i < steps.length) say(i) }, [i, mode])
+    say(i) }, [i, mode])
   const go = n => { if (n < 0 || n >= N) return; setDir(n > i ? 1 : -1); setSt(x => ({ ...x, i: n, mode: null, run: false })); prevI.current = n; say(n) }
   const startSession = () => { setSt(x => flowSession(x, steps)); say(i < steps.length ? i : 0) }
   const startStep = () => { setSt(x => flowStep(x, steps)); say(i) }
@@ -110,6 +113,7 @@ export default function ReliefGuide({ sym }) {
     {g.img && <div className="relative h-[120px] tab:h-[200px] wide:h-[240px]"><img src={g.img} alt={g.alt} style={{ objectPosition: g.pos }} decoding="async" className="absolute inset-0 w-full h-full object-cover" /></div>}
     <div className="px-4 pt-4 pb-3" style={{ background: g.tint }}>
       <div className="flex items-center justify-between gap-2"><Tag className="truncate min-w-0">{tx("For {0}", [tx(sym).toLowerCase()])}</Tag><span className="flex items-center gap-2"><Clock>{tx("{0} min", [mins])}</Clock><VoiceToggle /></span></div>
+      <TapToHear show={blocked} onTap={() => { unlockAudio(); say(i) }} className="mt-2" />
       <p className="text-[12px] text-plum mt-2 leading-snug">{g.why}</p>
       <div className="mt-3 rounded-2xl bg-white/80 p-2.5 flex items-center gap-2.5">
         <div className="flex-1 min-w-0"><p className="text-[20px] font-extrabold text-plum tabular-nums leading-none">{mode === 'session' ? fmt(left) : fmt(TOTAL)}</p>

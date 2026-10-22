@@ -29,6 +29,11 @@ const core = createVoice({ isNative: () => isNative, getNative: () => (tts ||= i
   getWeb: () => web() ? { synth: speechSynthesis, Utterance: SpeechSynthesisUtterance } : null, lang: () => BCP[LANG] || 'en-US', isOn: voiceOn, pickVoice,
   getClip: clipUrl, Audio: typeof Audio !== 'undefined' ? Audio : null })
 // speak() starts speech synchronously when called from a tap (no await before it). Returns true when speech was started.
-export const speak = (text, onEnd) => core.speak(text, onEnd)
+export const speak = (text, onEnd, onBlocked) => core.speak(text, onEnd, onBlocked)
+// true once the user has tapped anywhere (audio unlocked), so cards may start their clip by themselves. The Android app has no autoplay gate.
+let unlocked = !!isNative
+export const audioUnlocked = () => unlocked
+export const unlockAudio = () => { unlocked = true; if (voiceOn()) core.prime() }
 export const stop = () => core.stop()
-if (typeof window !== 'undefined' && web()) { try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices() } catch {} addEventListener('pagehide', () => stop()); addEventListener('pointerdown', () => { if (voiceOn()) core.prime() }, { once: true, capture: true }) }
+if (typeof window !== 'undefined' && web()) { try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices() } catch {} addEventListener('pagehide', () => stop()) }
+if (typeof window !== 'undefined') addEventListener('pointerdown', () => unlockAudio(), { once: true, capture: true })

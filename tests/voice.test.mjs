@@ -40,3 +40,12 @@ test('clip: stop() pauses audio and the stale clip never fires onEnd', () => { c
   const v = base({ getClip: () => '/x.webm', Audio: fakeAudio(al) }); v.speak('a', () => ended++); const a = fakeAudio.last; v.stop()
   assert.ok(al.includes('pause')); a.onended?.(); assert.equal(ended, 0) })
 test('clip: off switch means no clip either', () => { const al = []; const v = base({ isOn: () => false, getClip: () => '/x.webm', Audio: fakeAudio(al) }); assert.equal(v.speak('a'), false); assert.equal(al.length, 0) })
+test('clip: one audio element is reused for later clips (stays unlocked)', () => { const al = []
+  const v = base({ getClip: t => '/' + t + '.webm', Audio: fakeAudio(al) }); v.speak('a'); const a = fakeAudio.last; v.speak('b')
+  assert.equal(fakeAudio.last, a); assert.equal(a.src, '/b.webm'); assert.equal(al.filter(x => x.startsWith('new:')).length, 1) })
+test('clip: autoplay refusal reports blocked instead of falling back', async () => { const { log, W } = fakeWeb(); let blk = 0
+  const A = class { play() { const e = new Error('no'); e.name = 'NotAllowedError'; return Promise.reject(e) } pause() {} }
+  const v = base({ getWeb: () => W, getClip: () => '/x.webm', Audio: A }); v.speak('Hola', null, () => blk++)
+  await new Promise(r => setTimeout(r, 5)); assert.equal(blk, 1); assert.ok(!log.includes('speak:Hola')) })
+test('prime unlocks the shared element with a silent clip', () => { const al = []; const v = base({ getClip: () => '/x.webm', Audio: fakeAudio(al) }); v.prime()
+  assert.ok(al[0].startsWith('new:data:audio/wav')); v.speak('a'); assert.equal(al.filter(x => x.startsWith('new:')).length, 1) })
