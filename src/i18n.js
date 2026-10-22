@@ -1,17 +1,18 @@
 // Lightweight i18n. English source strings are the keys; src/locales/<lang>.js map them to translations.
 // The language is read once at start-up, so module-level content can be translated too.
 // Changing language saves it and reloads the app (see setLang).
-import fr from './locales/fr.js'
-import es from './locales/es.js'
+// Only the active language's dictionary is loaded: src/main.jsx fetches it into globalThis.__sfDicts before the app starts
+// (the SEO prerender sets all of them). English needs none.
 export const LANGS = [{ id: 'en', name: 'English' }, { id: 'fr', name: 'Français' }, { id: 'es', name: 'Español' }]
-const DICTS = { fr, es }
+const IDS = ['fr', 'es']
+const DICTS = globalThis.__sfDicts || (globalThis.__sfDicts = {})
 const ls = (() => { try { return globalThis.localStorage } catch { return null } })()
 const detect = () => {
   const q = (() => { try { return new URLSearchParams(globalThis.location?.search || '').get('lang') } catch { return null } })() // ?lang=fr from the /learn pages and hreflang links
-  if (q && (q === 'en' || DICTS[q])) { ls?.setItem('sf-lang', q); return q }
-  const saved = ls?.getItem('sf-lang'); if (saved && (saved === 'en' || DICTS[saved])) return saved
+  if (q && (q === 'en' || IDS.includes(q))) { ls?.setItem('sf-lang', q); return q }
+  const saved = ls?.getItem('sf-lang'); if (saved && (saved === 'en' || IDS.includes(saved))) return saved
   const nav = [].concat(globalThis.navigator?.languages || globalThis.navigator?.language || [])
-  for (const l of nav) { const b = String(l).slice(0, 2).toLowerCase(); if (b === 'en' || DICTS[b]) return b }
+  for (const l of nav) { const b = String(l).slice(0, 2).toLowerCase(); if (b === 'en' || IDS.includes(b)) return b }
   return 'en'
 }
 export const LANG = detect()

@@ -23,12 +23,12 @@ export function LogoMark({ size = 96, draw = true }) {
 export default function Intro() {
   const [on, setOn] = useState(shouldShow); const reduce = useReducedMotion(); const name = useName()
   const done = () => { try { sessionStorage.setItem('sf-intro', '1') } catch {} setOn(false) }
-  useEffect(() => { if (!on) return; const t = setTimeout(done, reduce ? 900 : 2200); return () => clearTimeout(t) }, [on])
+  useEffect(() => { if (!on) return; const t = setTimeout(done, reduce ? 600 : 1300); return () => clearTimeout(t) }, [on])
   const h = new Date().getHours(), hello = h < 12 ? tx("Good morning") : h < 18 ? tx("Good afternoon") : tx("Good evening")
   const word = 'Softflow'.split('')
   return <AnimatePresence>{on && <motion.div key="intro" role="dialog" aria-label={tx("Welcome to Softflow")} onClick={done}
     className="fixed inset-0 z-[200] grid place-items-center bg-base overflow-hidden cursor-pointer select-none"
-    initial={false} exit={reduce ? { opacity: 0, transition: { duration: .2 } } : { opacity: 0, scale: 1.04, filter: 'blur(8px)', transition: { duration: .45, ease: [.4, 0, .2, 1] } }}>
+    initial={false} exit={reduce ? { opacity: 0, transition: { duration: .2 } } : { opacity: 0, scale: 1.04, filter: 'blur(8px)', transition: { duration: .3, ease: [.4, 0, .2, 1] } }}>
     {/* aurora backdrop: the same soft blobs as Home, drifting */}
     {BLOBS.map(([c, x, y, s], i) =>
       <motion.span key={c} className="absolute rounded-full" style={{ filter: 'blur(64px)', background: c, left: x, top: y, width: s, height: s }}

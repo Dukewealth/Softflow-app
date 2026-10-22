@@ -23,9 +23,10 @@ export default defineConfig({
       ]
     },
     workbox: {
-      globPatterns: ['**/*.{js,css,html,svg,woff2}', '*.png', 'images/*.webp', 'books/*.webp'], globIgnores: ['**/splash-*.png', '**/screenshots/**'],
+      globPatterns: ['**/*.{js,css,html,svg,woff2}', 'icon-192.png', 'favicon-32.png', 'images/hero-women-800.webp'], globIgnores: ['**/splash-*.png', '**/screenshots/**', '**/*.map'], // app shell only: images, books and voice are cached as they are used
       importScripts: ['/sw-notify.js'], navigateFallback: null, skipWaiting: true, clientsClaim: true, cleanupOutdatedCaches: true,
-      runtimeCaching: [{ urlPattern: /\/voice\/(en|fr|es)\/[0-9a-f]{8}\.webm$/, handler: 'CacheFirst', options: { cacheName: 'voice', expiration: { maxEntries: 400 }, cacheableResponse: { statuses: [200] }, rangeRequests: true } },
+      runtimeCaching: [{ urlPattern: /\/(images|books)\/[\w.-]+\.(webp|avif|png|jpe?g)$/, handler: 'CacheFirst', options: { cacheName: 'images', expiration: { maxEntries: 200, maxAgeSeconds: 31536000 }, cacheableResponse: { statuses: [200] } } },
+        { urlPattern: /\/voice\/(en|fr|es)\/[0-9a-f]{8}\.webm$/, handler: 'CacheFirst', options: { cacheName: 'voice', expiration: { maxEntries: 400 }, cacheableResponse: { statuses: [200] }, rangeRequests: true } },
         { urlPattern: /\/books\/[\w-]+\.json$/, handler: 'CacheFirst', options: { cacheName: 'books', cacheableResponse: { statuses: [200] } } },
         { urlPattern: ({ request }) => request.mode === 'navigate', handler: 'NetworkFirst',
         options: { cacheName: 'pages', networkTimeoutSeconds: 3, precacheFallback: { fallbackURL: '/index.html' }, cacheableResponse: { statuses: [200] } } },
