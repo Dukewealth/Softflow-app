@@ -25,3 +25,18 @@ test('a newer line cancels the older one', async () => {
   const v = base({ isNative: () => true, getNative: () => Promise.resolve(T) }); v.speak('one'); v.speak('two')
   await new Promise(r => setTimeout(r, 5)); assert.deepEqual(said, ['two'])
 })
+// pre-rendered clips
+const fakeAudio = (log, { reject = false } = {}) => class { constructor(u) { this.src = u; log.push('new:' + u); fakeAudio.last = this } play() { log.push('play:' + this.src); return reject ? Promise.reject(new Error('blocked')) : Promise.resolve() } pause() { log.push('pause') } }
+test('clip: plays the pre-rendered file synchronously in the tap, onEnd after it ends', () => {
+  const log = []; let ended = 0; const v = base({ getClip: t => t === 'a' ? '/voice/fr/a.webm' : null, Audio: fakeAudio(log) })
+  assert.equal(v.speak('a', () => ended++), true); assert.deepEqual(log, ['new:/voice/fr/a.webm', 'play:/voice/fr/a.webm'])
+  fakeAudio.last.onended(); assert.equal(ended, 1) })
+test('clip: missing clip falls back to device TTS', () => { const { log, W } = fakeWeb(); const al = []
+  const v = base({ getWeb: () => W, getClip: () => null, Audio: fakeAudio(al) }); v.speak('Hola'); assert.deepEqual(al, []); assert.ok(log.includes('speak:Hola')) })
+test('clip: play() rejected falls back to device TTS', async () => { const { log, W } = fakeWeb(); const al = []
+  const v = base({ getWeb: () => W, getClip: () => '/x.webm', Audio: fakeAudio(al, { reject: true }) }); v.speak('Hola')
+  await new Promise(r => setTimeout(r, 5)); assert.ok(log.includes('speak:Hola')) })
+test('clip: stop() pauses audio and the stale clip never fires onEnd', () => { const al = []; let ended = 0
+  const v = base({ getClip: () => '/x.webm', Audio: fakeAudio(al) }); v.speak('a', () => ended++); const a = fakeAudio.last; v.stop()
+  assert.ok(al.includes('pause')); a.onended?.(); assert.equal(ended, 0) })
+test('clip: off switch means no clip either', () => { const al = []; const v = base({ isOn: () => false, getClip: () => '/x.webm', Audio: fakeAudio(al) }); assert.equal(v.speak('a'), false); assert.equal(al.length, 0) })

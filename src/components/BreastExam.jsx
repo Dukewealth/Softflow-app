@@ -1,3 +1,4 @@
+import { examLine } from '../voiceText.js'
 import { WEB_ICON } from '../notifyIcon.js'
 import { tx } from '../i18n.js'
 import { askNotify } from '../screens/Profile'
@@ -67,7 +68,7 @@ export default function BreastExam() {
       <div className="p-4" style={{ background: s.tint + '99' }}>
         <div className="flex items-center justify-between gap-2"><h3 className="font-extrabold text-plum text-[16px] leading-tight">{s.t}</h3><Clock>{s.time}</Clock></div>
         <p className="text-[12px] text-plum/75 mt-1 leading-snug">{s.d}</p>
-        <div className="flex items-center gap-2 mt-2"><ListenButton text={`${s.t}. ${s.d}`} /><VoiceToggle /></div>
+        <div className="flex items-center gap-2 mt-2"><ListenButton text={examLine(s)} /><VoiceToggle /></div>
         <div className="flex items-center gap-2 mt-3">
           <button onClick={() => go(i - 1)} disabled={!i} aria-label={tx("Previous step")} className="w-11 h-11 rounded-full bg-white/80 border border-white text-plum grid place-items-center disabled:opacity-30"><ChevronLeft size={18} /></button>
           <PrimaryButton onClick={() => { if (!done.includes(s.k)) mark(s.k); if (i < STEPS.length - 1) go(i + 1) }} className={`flex-1 flex items-center justify-center gap-2 ${done.includes(s.k) ? '!bg-[#D7F2E1] !text-plum !shadow-none' : ''}`}>

@@ -1,4 +1,4 @@
-// Voice guidance regression: mocks speechSynthesis, checks speak/stop timing and the toggle. Also runs with TTS absent.
+// Voice guidance regression: mocks audio clips + speechSynthesis, checks speak/stop timing and the toggle. Also runs with TTS absent.
 import { chromium } from 'playwright-core'
 import { seed } from './i18n/seed.mjs'
 const U = process.argv[2] || 'http://localhost:4173'
@@ -10,13 +10,16 @@ for (const mode of ['mock', 'absent']) for (const lang of ['en', 'fr', 'es']) {
     if (m === 'absent') { delete window.speechSynthesis; delete window.SpeechSynthesisUtterance; return }
     window.__said = []; window.__cancel = 0
     window.SpeechSynthesisUtterance = function (t) { this.text = t }
+    // pre-rendered clips: record what plays (real audio is not needed headless) and count pauses as cancels
+    HTMLMediaElement.prototype.play = function () { __said.push(['clip:' + this.src, this.src, 0]); return Promise.resolve() }
+    HTMLMediaElement.prototype.pause = function () { __cancel++ }
     Object.defineProperty(window, 'speechSynthesis', { value: { speak: u => { if (u.text.trim()) __said.push([u.text, u.lang, u.rate]) }, cancel: () => { __cancel++ }, getVoices: () => [], onvoiceschanged: null } }) }, [seed, lang, mode])
   const p = await c.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message))
   await p.goto(U + '/?tab=relief&view=relief', { waitUntil: 'networkidle' }); await p.waitForTimeout(3500)
   const card = p.locator('[data-shot=protocol]')
   await card.locator('button.bg-amethyst').first().click(); await p.waitForTimeout(600) // Start session
   if (mode === 'mock') {
-    const said = await p.evaluate(() => __said); ok(said.length === 1 && said[0][1].startsWith(lang) && said[0][2] < 1, `${lang}: session start speaks step 1 in ${said[0]?.[1]} (“${said[0]?.[0].slice(0, 40)}…”)`)
+    const said = await p.evaluate(() => __said); ok(said.length === 1 && said[0][1].includes(`/voice/${lang}/`), `${lang}: session start plays the pre-rendered step 1 clip ${said[0]?.[1]} (“${said[0]?.[0].slice(0, 40)}…”)`)
     const c0 = await p.evaluate(() => __cancel); await card.locator('button.bg-amethyst').first().click(); await p.waitForTimeout(300)
     ok(await p.evaluate(c0 => __cancel > c0, c0), `${lang}: pause cancels speech`)
     await card.locator('[aria-pressed]').first().click(); await p.waitForTimeout(200)

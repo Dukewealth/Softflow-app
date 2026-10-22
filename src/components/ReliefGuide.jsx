@@ -1,10 +1,11 @@
+import { stepLine, flagsLine } from '../voiceText.js'
 import { tx } from '../i18n.js'
 import { useEffect, useRef, useState } from 'react'
 import { track } from '../analytics'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { Check, ChevronLeft, ChevronRight, Play, Pause, RotateCcw, AlertCircle, Timer, BookOpen } from 'lucide-react'
 import { Card, PrimaryButton, Tag, Clock, TINT, VoiceToggle } from './ui'
-import { speak, stop as voiceStop } from '../voice'
+import { speak, stop as voiceStop, preloadClips } from '../voice'
 import StepArt from './StepArt'
 import { px, PX } from '../data'
 import { tick, ends as flowEnds, startStep as flowStep, startSession as flowSession } from '../reliefFlow.js'
@@ -89,8 +90,8 @@ export default function ReliefGuide({ sym }) {
   const i = st.i, setI = n => setSt(x => ({ ...x, i: typeof n === 'function' ? n(x.i) : n }))
   const ends = flowEnds(steps), TOTAL = ends.at(-1)
   // speak a slide right away (call from the tap itself so mobile browsers allow it)
-  const say = n => { const t = steps[n]; if (t) speak(`${t[1]}. ${t[2]}`); else if (n === steps.length) speak(`${tx("When to see a doctor")}. ${g.flags.join('. ')}`) }
-  useEffect(() => { setSt({ mode: null, i: 0, left: 0, run: false }); voiceStop(); track('feature_used', { feature: 'relief_guide_opened', id: String(sym).toLowerCase().replace(/[^a-z0-9]+/g, '_') }) }, [sym])
+  const say = n => { const t = steps[n]; if (t) speak(stepLine(t)); else if (n === steps.length) speak(flagsLine(tx("When to see a doctor"), g.flags)) }
+  useEffect(() => { setSt({ mode: null, i: 0, left: 0, run: false }); voiceStop(); preloadClips([...steps.map(stepLine), flagsLine(tx("When to see a doctor"), g.flags)]); track('feature_used', { feature: 'relief_guide_opened', id: String(sym).toLowerCase().replace(/[^a-z0-9]+/g, '_') }) }, [sym])
   useEffect(() => { if (!run) return; const t = setInterval(() => setSt(x => tick(x, steps)), 1000); return () => clearInterval(t) }, [run])
   // the timer moved on by itself: mark the finished step, slide forward, buzz and read the new step
   const prevI = useRef(i)

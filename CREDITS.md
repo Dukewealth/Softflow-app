@@ -92,3 +92,6 @@ Files: `/workspace/softflow-video/` (not shipped in the app).
 - **Music:** "Heartwarming" by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Heartwarming.mp3. Credit shown on the end card; keep it in ad/post descriptions too.
 - **Voice:** synthesised with Kokoro-82M (Apache-2.0), voice "af_heart", generated locally on the box.
 - **App footage:** screen recordings of the live app (softflow-olive.vercel.app) with demo data for a sample user "Amara"; logo and wordmark are Softflow's own.
+
+## Voice guidance (1.0.13)
+Spoken guide steps, red flags, Learn lessons and Breast check lines are pre-rendered with **Kokoro-82M** (hexgrad, Apache-2.0), run locally: voices `af_heart` (EN), `ff_siwis` (FR), `ef_dora` (ES) at 0.9× speed. Rendered by `scripts/voice/render.py`; files in `public/voice/`.

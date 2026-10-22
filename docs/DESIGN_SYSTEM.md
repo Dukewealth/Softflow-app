@@ -130,3 +130,8 @@ Panes under a `Segmented` control mount immediately and fade in with the CSS cla
 
 ## Notification icons (`src/notifyIcon.js`)
 Native: `ic_stat_softflow` (white silhouette vector, tinted #6633D1) + `ic_notify_large` (colour logo); both are listed in `res/raw/keep_notification_icons.xml` so resource shrinking keeps them. Web: `icon: /icon-192.png`, `badge: /badge-96.png`. Every notification call spreads `NATIVE_ICON` / `WEB_ICON`.
+
+## Voice clips
+Anything read aloud goes through `speak(text)` (src/voice.js). Build the text with the helpers in `src/voiceText.js` so the app and the renderer agree; the clip id is a hash of `lang|text`.
+After changing any spoken text: `node scripts/voice/texts.mjs` (writes /tmp/voice-texts.json) then `/home/box/tts312/bin/python scripts/voice/render.py /tmp/voice-texts.json`. Only changed lines re-render; stale clips are removed. A line with no clip falls back to device TTS, so nothing breaks in between.
+Clips: Opus 32 kbps mono WebM, −18 LUFS, 0.25 s lead / 0.5 s tail. Service worker caches them on first play (CacheFirst `voice`); opening a relief guide prefetches its clips.
