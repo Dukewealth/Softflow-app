@@ -7,7 +7,7 @@ export default defineConfig({
   define: { 'import.meta.env.VITE_APP_VERSION': JSON.stringify(pkg.version) },
   plugins: [react(), VitePWA({
     registerType: 'autoUpdate',
-    includeAssets: ['icon-192.png','icon-512.png','apple-touch-icon.png','maskable-512.png'],
+    includeAssets: ['icon-192.png','icon-512.png','apple-touch-icon.png','apple-touch-icon-precomposed.png','apple-touch-icon-v2.png','apple-touch-icon-v2-180.png','apple-touch-icon-v2-167.png','apple-touch-icon-v2-152.png','apple-touch-icon-v2-120.png','maskable-512.png','maskable-192.png','favicon-32.png'],
     manifest: {
       id: '/', name: 'Softflow — Cycle & Wellness', short_name: 'Softflow',
       description: 'Gentle menstrual, ovulation and reproductive wellness companion.',
@@ -16,8 +16,9 @@ export default defineConfig({
       categories: ['health', 'lifestyle'],
       screenshots: ['pulse', 'rhythm', 'relief', 'haven', 'install'].map(n => ({ src: `screenshots/${n}.png`, sizes: '860x1864', type: 'image/png', form_factor: 'narrow', label: n })),
       icons: [
-        { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
-        { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
+        { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+        { src: 'maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+        { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
         { src: 'maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
       ]
     },
