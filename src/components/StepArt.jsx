@@ -1,4 +1,5 @@
 import { tx } from '../i18n.js'
+import { useLayoutEffect, useRef, useState } from 'react'
 // Demo illustrations for the relief guides, drawn in code (original to Softflow).
 // Each figure is drawn from joint points: h=head, n=neck, p=hip, k/f=knee/foot, e/w=elbow/wrist. "1" = near side, "2" = far side.
 const B = '#6633D1', F = '#A58BE8', PINK = '#F4A6C0', SAGE = '#9ED9B5', SAND = '#F2C98B', W = '#FFFFFF'
@@ -96,6 +97,15 @@ export const ART = {
   chestOpen: [<Floor />, <Fig h="120,30" n="120,48" p="120,98" k1="132,118" f1="134,136" k2="108,118" f2="106,136" e1="98,48" w1="88,30" e2="142,48" w2="152,30" />, <Arrow d="M84 60q-12 10 0 22" />, <Arrow d="M156 60q12 10 0 22" />],
   sleepSupport: [<Bed />, <Pillow x={30} y={98} w={30} h={14} />, <Fig h="50,96" n="66,102" p="122,104" k1="150,94" f1="176,110" k2="150,100" f2="176,114" e1="78,112" w1="96,110" />, <Pillow x={70} y={110} w={26} h={14} />, <Moon x={186} y={30} />],
 }
+// Frame each drawing to its own content: the scenes sit low in a 240x160 canvas, which left the figure small
+// and bottom-heavy on the step card. We measure the drawing and fit the viewBox to it (with breathing room),
+// so the action fills and centres the stage at every breakpoint. Aspect is kept between 4:3 and 2:1.
 export default function StepArt({ k, title }) {
-  return <svg viewBox="0 0 240 160" role="img" aria-label={title} className="w-full h-full">{(ART[k] || []).map((el, i) => <g key={i}>{el}</g>)}</svg>
+  const ref = useRef(null), [vb, setVb] = useState('0 0 240 160')
+  useLayoutEffect(() => { const g = ref.current; if (!g?.getBBox) return; try {
+    const b = g.getBBox(); if (!b.width || !b.height) return
+    const pad = 14; let x = b.x - pad, y = b.y - pad, w = b.width + pad * 2, h = b.height + pad * 2
+    if (w / h > 2) { const nh = w / 2; y -= (nh - h) / 2; h = nh } else if (w / h < 4 / 3) { const nw = h * 4 / 3; x -= (nw - w) / 2; w = nw }
+    setVb(`${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`) } catch {} }, [k])
+  return <svg viewBox={vb} preserveAspectRatio="xMidYMid meet" role="img" aria-label={title} className="block w-full h-full"><g ref={ref}>{(ART[k] || []).map((el, i) => <g key={i}>{el}</g>)}</g></svg>
 }

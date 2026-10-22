@@ -13,7 +13,7 @@ import { isNative } from '../native'
 import { NotifyInvite } from '../notifyClient'
 import { WelcomeCard } from '../welcomeClient'
 import { BackupNudge } from '../components/Backup'
-import { useSvgId, Card, Avatars, SectionTitle, SectionHeader, StatTile, PhotoCard, TINT as T, WeekStrip, Clock, ArrowBtn, stagger, rise, press, CycleRing, DropFill, Spark, CardAction } from '../components/ui'
+import { useSvgId, Card, Avatars, SectionTitle, SectionHeader, StatTile, PhotoCard, TINT as T, WeekStrip, Clock, ArrowBtn, stagger, rise, press, CycleRing, DropFill, Spark, CardAction, LanguageButton } from '../components/ui'
 
 const PH = ['Menstrual', 'Follicular', 'Ovulatory', 'Luteal']
 const windowLine = c => { const [a, b] = c.fertile; if (c.day < a) return tx("Fertile window in {0} day{1}", [a - c.day, a - c.day > 1 ? 's' : '']); if (c.day <= b) { const l = b - c.day; return l ? tx("Fertile window · {0} day{1} left", [l, l > 1 ? 's' : '']) : tx("Fertile window · last day") } return tx("Period in about {0} day{1}", [c.toPeriod, c.toPeriod > 1 ? 's' : '']) }
@@ -38,15 +38,16 @@ export default function Pulse({ go, active = true }) {
         <motion.button whileTap={{ scale: .92 }} onClick={() => { history.pushState({ sfIn: 1 }, '', '/profile'); dispatchEvent(new PopStateEvent('popstate')); scrollTo(0, 0) }} aria-label={tx("Open your profile")} className="shrink-0 rounded-full"><Avatar size={48} ring="ring-[3px] ring-white shadow-sm" /></motion.button>
         <div className="min-w-0"><p className="text-xs text-muted">{tx("{0}, love", [part])}</p><p className="font-extrabold text-plum text-[17px] leading-tight">{tx("So glad you’re here{0}", [name === tx('love') ? '' : `, ${name}`])}</p></div>
       </div>
+      <div className="flex items-center gap-2 shrink-0"><LanguageButton />
       <motion.button whileTap={{ scale: .9 }} aria-label={tx("Notifications")} className="relative w-12 h-12 rounded-full glass grid place-items-center text-plum shrink-0">
         <Bell size={20} /><span className="absolute top-3 right-3.5 w-2 h-2 rounded-full bg-amethyst ring-2 ring-white" />
-      </motion.button>
+      </motion.button></div>
     </header>
     <WeekStrip />
 
     <motion.div variants={rise} className="mt-4 relative h-[212px] tab:h-[300px] wide:h-[340px] rounded-[32px] overflow-hidden shadow-sm" style={{ background: 'linear-gradient(135deg,#B8A2F0,#9C82EA)' }}>
       <div className="absolute -right-14 -top-10 w-64 h-64 rounded-full bg-white/15" />
-      <img decoding="async" fetchpriority="high" src={IMG.hero} alt={tx("Smiling woman")} className="absolute right-0 bottom-0 h-full w-[46%] object-cover object-top [mask-image:linear-gradient(to_right,transparent,black_30%)]" />
+      <img decoding="async" fetchpriority="high" src={IMG.hero} srcSet={`${IMG.hero800} 800w, ${IMG.hero} 1600w`} sizes="(min-width: 768px) 360px, 46vw" alt={tx("Women embracing and smiling together")} className="absolute right-0 bottom-0 h-full w-[46%] object-cover object-[50%_22%] [mask-image:linear-gradient(to_right,transparent,black_30%)]" />
       <div className="relative p-5 flex flex-col h-full w-[60%] min-w-0">
         <span className="self-start bg-white/80 text-plum text-[11px] font-bold px-3 py-1.5 rounded-full whitespace-nowrap">{tx("Day {0} · {1}", [c.day, tx(PH[c.phase])])}</span>
         <Affirm active={active} />

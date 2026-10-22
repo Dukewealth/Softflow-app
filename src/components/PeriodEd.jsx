@@ -2,7 +2,7 @@ import { tx } from '../i18n.js'
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronLeft, ChevronRight, BookOpen, RotateCw, Check } from 'lucide-react'
-import { Card, SectionHeader, Tag, Chip, TINT, MoreButton } from './ui'
+import { Card, SectionHeader, Tag, Chip, TINT, MoreButton, VoiceToggle, ListenButton } from './ui'
 import { px, PX } from '../data'
 
 // Period education. Sources: NHS, ACOG, WHO, Mayo Clinic, FDA (see CREDITS.md)
@@ -78,6 +78,7 @@ export default function PeriodEd() {
       <div className="p-4" style={{ background: l.tint + '99' }}>
         <AnimatePresence mode="wait" initial={false}><motion.div key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .2 }}>
           <h3 className="font-extrabold text-plum text-[17px] leading-tight">{l.t}</h3>
+          <div className="flex items-center gap-2 mt-2"><ListenButton text={[l.t, ...l.b].join('. ')} /><VoiceToggle /></div>
           <ul className="mt-2 space-y-1.5">{l.b.map(x => <li key={x} className="flex gap-2 text-[13px] text-plum leading-snug"><span className="mt-[7px] w-1.5 h-1.5 rounded-full bg-amethyst shrink-0" />{x}</li>)}</ul>
           {l.doctor && <button onClick={() => dispatchEvent(new Event('sf-doctor'))} className="mt-2 min-h-[44px] text-xs font-bold text-amethyst">{tx("See all signs in “When to see a doctor” ↓")}</button>}
           <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted"><BookOpen size={12} />{tx("Sources:")}{" "}{l.src.map(([n, u]) => <a key={u} href={u} target="_blank" rel="noopener" className="font-bold text-amethyst underline">{n}</a>)}</p>

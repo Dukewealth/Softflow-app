@@ -109,3 +109,18 @@ No new colours, type sizes or spacing values.
 ## Card heights and card actions (tablet fix, Oct 2026)
 - **`PhotoCard fixed`**: cards in a carousel or grid share one height, `PHOTO_CARD_H` = 272px on phones and 302px from `tab`. The height grows by the same 30px as the photo (140 → 170px), so the body text and the action keep their space. Don't set heights on a PhotoCard by hand.
 - **`CardAction`**: the 40px pill toggle at the foot of a card (icon dot + label, white/90 → amethyst when on), pinned with `mt-auto` and never shrinking. Used by Home → Rituals ("Add to my day" / "In my day").
+
+## Voice guidance (1.0.10)
+- One helper, `src/voice.js`: `speak(text)`, `stop()`, `useVoiceOn()`. Device TTS only (Android: `@capacitor-community/text-to-speech`; web/PWA: Web Speech API). App language (en-US/fr-FR/es-ES), calm rate (~0.85–0.88), female voice preferred when the device lists one. No TTS → silent, nothing breaks.
+- `VoiceToggle` (ui.jsx): frosted pill, `Volume2`/`VolumeX`, "Voice on/off", `aria-pressed`. One shared setting (`localStorage['sf-voice']`, default on) for every guide.
+- `ListenButton` (ui.jsx): frosted pill "Listen"/"Stop" for cards without a timer (Learn lessons, Breast check steps, Body literacy facts). Hidden when voice is off.
+- Relief guides speak the shown step (title + instruction) while the session or single-step timer runs; voice stops on pause, reset, manual step change, symptom switch, leaving the section or tab, and page hide.
+
+## Step illustrations framing (1.0.10)
+- `StepArt` fits its viewBox to the drawing's own bounds (aspect clamped 4:3–2:1), so the figure fills and centres the stage. The stage child is `absolute inset-0` with padding (top room for the step Tag) so the SVG never overflows the card at phone, tablet or wide.
+
+## Language button (1.0.10)
+- `LanguageButton` (ui.jsx) lives in the Home header next to Notifications: 48px frosted `glass` round button, lucide `Languages` glyph, current code as a tiny amethyst badge. Opens a frosted popover (`role="menu"`, `menuitemradio`, 44px rows, native names, check on current). Esc / outside tap closes; choosing fades the page and reloads in that language (saved in `sf-lang`). Replaces the Profile language chips.
+
+## Home hero
+- Real photo (Pexels 9167344), `srcSet` 800/1600, `object-[50%_22%]` keeps all three faces in the right-hand 46% slot at phone and tablet.

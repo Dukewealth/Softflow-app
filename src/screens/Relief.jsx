@@ -40,7 +40,7 @@ export default function Relief() {
       {view === 'relief' && <>
         <SectionHeader title={tx("How are you feeling?")} sub={tx("Tap what hurts. We’ll pick what helps right now.")} />
         <div role="radiogroup" aria-label={tx("How are you feeling")} className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 pb-3">
-          {SYMPTOMS.map(k => <Chip key={k} group="sym" active={sym === k} onClick={() => setSym(k)} role="radio" aria-checked={sym === k}>{k}</Chip>)}
+          {SYMPTOMS.map(k => <Chip key={k} group="sym" active={sym === k} onClick={() => setSym(k)} role="radio" aria-checked={sym === k}>{tx(k)}</Chip>)}
         </div>
         <ReliefGuide key={sym} sym={sym} />
       </>}

@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react'
 import { track } from '../analytics'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { Check, ChevronLeft, ChevronRight, Play, Pause, RotateCcw, AlertCircle, Timer, BookOpen } from 'lucide-react'
-import { Card, PrimaryButton, Tag, Clock, TINT } from './ui'
+import { Card, PrimaryButton, Tag, Clock, TINT, VoiceToggle } from './ui'
+import { speak, stop as voiceStop } from '../voice'
 import StepArt from './StepArt'
 import { px, PX } from '../data'
 
@@ -92,16 +93,21 @@ export default function ReliefGuide({ sym }) {
   const go = n => { if (n < 0 || n >= N) return; setDir(n > i ? 1 : -1); setI(n); if (mode) { setMode(null); setRun(false) } }
   const startSession = () => { setMode('session'); setLeft(TOTAL - (i < steps.length && i ? ends[i - 1] : 0)); setRun(true) }
   const startStep = () => { setMode('step'); setLeft(steps[i][3] * 60); setRun(true) }
+  // voice: read the shown step while a timer runs; silence on pause, reset, step change by hand, symptom switch or leaving
+  useEffect(() => { if (!run || !mode) return; const st = steps[i]; if (st) speak(`${st[1]}. ${st[2]}`) }, [i, mode, run])
+  useEffect(() => { if (!run) voiceStop() }, [run])
+  useEffect(() => () => { voiceStop() }, [])
+  const mins = Math.round(TOTAL / 60)
   const flagSlide = i === steps.length, s = steps[i]
   const isDone = s && mine.includes(s[0])
   return <Card className="overflow-hidden" data-shot="protocol">
     {g.img && <div className="relative h-[120px] tab:h-[200px] wide:h-[240px]"><img src={g.img} alt={g.alt} style={{ objectPosition: g.pos }} decoding="async" className="absolute inset-0 w-full h-full object-cover" /></div>}
     <div className="px-4 pt-4 pb-3" style={{ background: g.tint }}>
-      <div className="flex items-center justify-between gap-2"><Tag>{tx("For {0}", [tx(sym).toLowerCase()])}</Tag><Clock>{tx("15 min")}</Clock></div>
+      <div className="flex items-center justify-between gap-2"><Tag className="truncate min-w-0">{tx("For {0}", [tx(sym).toLowerCase()])}</Tag><span className="flex items-center gap-2"><Clock>{tx("{0} min", [mins])}</Clock><VoiceToggle /></span></div>
       <p className="text-[12px] text-plum mt-2 leading-snug">{g.why}</p>
       <div className="mt-3 rounded-2xl bg-white/80 p-2.5 flex items-center gap-2.5">
         <div className="flex-1 min-w-0"><p className="text-[20px] font-extrabold text-plum tabular-nums leading-none">{mode === 'session' ? fmt(left) : fmt(TOTAL)}</p>
-          <p className="text-[11px] text-muted truncate mt-1">{mode === 'session' ? (left ? tx("Step {0} of {1} · follow along", [Math.min(i + 1, steps.length), steps.length]) : tx("Beautifully done, love")) : tx("15-minute guided session")}</p></div>
+          <p className="text-[11px] text-muted truncate mt-1">{mode === 'session' ? (left ? tx("Step {0} of {1} · follow along", [Math.min(i + 1, steps.length), steps.length]) : tx("Beautifully done, love")) : tx("{0}-minute guided session", [mins])}</p></div>
         {mode === 'session' && <button onClick={() => { setMode(null); setRun(false); setI(0) }} aria-label={tx("Reset session")} className="w-11 h-11 rounded-full bg-white border border-white grid place-items-center text-plum"><RotateCcw size={16} /></button>}
         <motion.button whileTap={{ scale: .95 }} onClick={() => mode === 'session' && left ? setRun(r => !r) : startSession()} className="h-11 px-4 rounded-full bg-amethyst text-white font-bold text-sm flex items-center gap-1.5 shadow-md shadow-violet-300">
           {mode === 'session' && run ? <><Pause size={15} />{tx("Pause")}</> : <><Play size={15} />{mode === 'session' && left ? tx("Resume") : tx("Start")}</>}</motion.button>
@@ -113,7 +119,7 @@ export default function ReliefGuide({ sym }) {
           onDragEnd={(_, { offset }) => { if (offset.x < -60) go(i + 1); else if (offset.x > 60) go(i - 1) }}
           initial={reduce ? { opacity: 0 } : { x: `${dir * 100}%`, opacity: .4 }} animate={{ x: 0, opacity: 1 }} exit={reduce ? { opacity: 0 } : { x: `${-dir * 100}%`, opacity: .4 }} transition={{ type: 'spring', stiffness: 260, damping: 30 }}>
           {flagSlide ? <div className="text-center px-6"><AlertCircle size={40} className="mx-auto text-[#C2416B]" /><p className="font-extrabold text-plum text-[18px] mt-2">{tx("When to see a doctor")}</p><p className="text-[12px] text-plum mt-1">{tx("Please don’t push through these. You deserve care.")}</p></div>
-            : <div className="w-full h-full px-6 pt-9 pb-4"><StepArt k={s[4]} title={tx("Illustration: {0}", [s[1]])} /></div>}
+            : <div className="absolute inset-0 px-4 pt-11 pb-5"><StepArt k={s[4]} title={tx("Illustration: {0}", [s[1]])} /></div>}
         </motion.div>
       </AnimatePresence>
       <div className="absolute top-3 left-3"><Tag>{flagSlide ? tx("Red flags") : tx("Step {0} of {1}", [i + 1, steps.length])}</Tag></div>

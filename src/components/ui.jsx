@@ -1,6 +1,8 @@
 import { tx, LOCALE, LANG, LANGS, setLang } from '../i18n.js'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useEffect, useRef, useState, useId } from 'react'
+import { Volume2, VolumeX, Square, Languages, Check } from 'lucide-react'
+import { speak, stop as voiceStop, useVoiceOn } from '../voice'
 // unique, url()-safe ids for inline SVG defs (screens stay mounted, so fixed ids would collide)
 export const useSvgId = p => p + useId().replace(/[^a-zA-Z0-9_-]/g, '')
 export const stagger = { hidden: {}, show: { transition: { staggerChildren: .07 } } }
@@ -133,3 +135,34 @@ export const MoreButton = ({ open, onClick, more, less = tx("Show less"), contro
 /* Language picker: the shared Chip in a radio row. Changing language saves it and reloads (see src/i18n.js). */
 export const LanguagePicker = ({ className = '' }) => <div role="radiogroup" aria-label={tx("Language")} className={`flex gap-2 flex-wrap ${className}`}>
   {LANGS.map(l => <Chip key={l.id} group="lang" active={LANG === l.id} role="radio" aria-checked={LANG === l.id} lang={l.id} onClick={() => LANG !== l.id && setLang(l.id)}>{l.name}</Chip>)}</div>
+
+// Voice guidance controls (see src/voice.js, DESIGN_SYSTEM.md "Voice guidance"). Pill toggle shared by every step player.
+export const VoiceToggle = ({ className = '' }) => { const [on, set] = useVoiceOn()
+  return <button type="button" onClick={() => set(!on)} aria-pressed={on} aria-label={on ? tx("Voice guidance on. Tap to mute") : tx("Voice guidance off. Tap to turn on")}
+    className={`min-h-[36px] px-3 rounded-full border border-white text-[11px] font-bold inline-flex items-center gap-1.5 ${on ? 'bg-white/90 text-amethyst' : 'bg-white/60 text-muted'} ${className}`}>
+    {on ? <Volume2 size={14} /> : <VolumeX size={14} />}{on ? tx("Voice on") : tx("Voice off")}</button> }
+// Listen: reads one card aloud (for cards without a timer). Stops when unmounted or the text changes.
+export const ListenButton = ({ text, className = '' }) => { const [on] = useVoiceOn(); const [playing, setPlaying] = useState(false)
+  useEffect(() => { setPlaying(false); return () => { voiceStop() } }, [text])
+  if (!on) return null
+  return <button type="button" onClick={() => { if (playing) { voiceStop(); setPlaying(false) } else { speak(text, () => setPlaying(false)); setPlaying(true) } }} aria-pressed={playing}
+    className={`min-h-[36px] px-3 rounded-full bg-white/90 border border-white text-plum text-[11px] font-bold inline-flex items-center gap-1.5 ${className}`}>
+    {playing ? <Square size={12} /> : <Volume2 size={14} />}{playing ? tx("Stop") : tx("Listen")}</button> }
+
+/* Language button (Home header): frosted round icon button with the current code as a tiny badge.
+   Opens a small popover of native language names; choosing one fades the page and reloads in that language. */
+export const LanguageButton = () => { const [open, setOpen] = useState(false), ref = useRef(null), first = useRef(null)
+  useEffect(() => { if (!open) return; first.current?.focus()
+    const k = e => { if (e.key === 'Escape') setOpen(false) }, c = e => { if (!ref.current?.contains(e.target)) setOpen(false) }
+    addEventListener('keydown', k); addEventListener('pointerdown', c); return () => { removeEventListener('keydown', k); removeEventListener('pointerdown', c) } }, [open])
+  const pick = id => { setOpen(false); if (id === LANG) return; document.documentElement.style.transition = 'opacity .25s'; document.documentElement.style.opacity = '0'; setTimeout(() => setLang(id), 220) }
+  return <div ref={ref} className="relative shrink-0">
+    <motion.button whileTap={{ scale: .9 }} onClick={() => setOpen(o => !o)} aria-label={tx("Change language")} aria-haspopup="menu" aria-expanded={open} className="relative w-12 h-12 rounded-full glass grid place-items-center text-plum">
+      <Languages size={20} /><span className="absolute -bottom-0.5 -right-0.5 min-w-[22px] h-[18px] px-1 rounded-full bg-amethyst text-white text-[9px] font-extrabold grid place-items-center ring-2 ring-white uppercase">{LANG}</span>
+    </motion.button>
+    <AnimatePresence>{open && <motion.div role="menu" aria-label={tx("Change language")} initial={{ opacity: 0, y: -6, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6, scale: .96 }} transition={{ duration: .16 }}
+      className="absolute right-0 top-14 z-40 w-48 glass !bg-white/95 rounded-3xl p-1.5 shadow-lg origin-top-right">
+      {LANGS.map((l, n) => <button key={l.id} ref={n === 0 ? first : null} role="menuitemradio" aria-checked={LANG === l.id} lang={l.id} onClick={() => pick(l.id)}
+        className={`w-full min-h-[44px] px-3 rounded-2xl flex items-center justify-between text-sm font-bold text-left ${LANG === l.id ? 'bg-[#F1ECFB] text-amethyst' : 'text-plum'}`}>
+        <span>{l.name}</span>{LANG === l.id && <Check size={16} />}</button>)}
+    </motion.div>}</AnimatePresence></div> }

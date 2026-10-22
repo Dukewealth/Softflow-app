@@ -1,4 +1,5 @@
 import { tx } from './i18n.js'
+import { stop as voiceStop } from './voice'
 import { useEffect, useLayoutEffect, useState, useCallback, lazy, Suspense } from 'react'
 import { hideSplash } from './native'
 import { motion } from 'framer-motion'
@@ -38,6 +39,7 @@ export default function App() {
   const scrolls = useState(() => ({}))[0]
   // anonymous usage (no-op without a key or consent): one app_open per launch, a pageview per tab shown
   useEffect(() => { const pwa = matchMedia?.('(display-mode: standalone)').matches || navigator.standalone; track('app_open', { platform: isNative ? platformName : pwa ? 'pwa' : 'web', language: LANG, app_version: APP_VERSION }) }, [])
+  useEffect(() => { voiceStop() }, [tab]) // leaving a screen silences voice guidance
   useEffect(() => { const h = () => { if (location.pathname.startsWith('/profile')) { history.replaceState(null, '', '/?tab=profile'); setPath('/'); setTab('profile'); return } setPath(location.pathname) }; addEventListener('popstate', h); return () => removeEventListener('popstate', h) }, [])
   // sf-go: a notification tap (or in-app link) like /?tab=relief&view=learn → switch tab, then let the screen open its section
   useEffect(() => { const h = e => { const q = new URL(e.detail, location.origin).searchParams, t = q.get('tab'); if (!ORDER.includes(t)) return; setTab(t)

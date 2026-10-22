@@ -1730,4 +1730,13 @@ export default {
  "Softflow is officially on your team. Your body called, it says thanks. Come say hi!": "Softflow est officiellement dans ton équipe. Ton corps a appelé, il dit merci. Viens dire coucou !",
  "Come say hi": "Viens dire coucou",
  "superstar": "championne",
+ "{0}-minute guided session": "Séance guidée de {0} minutes",
+ "Voice on": "Voix activée",
+ "Voice off": "Voix coupée",
+ "Voice guidance on. Tap to mute": "Guidage vocal activé. Touche pour couper",
+ "Voice guidance off. Tap to turn on": "Guidage vocal coupé. Touche pour l’activer",
+ "Listen": "Écouter",
+ "Women embracing and smiling together": "Des femmes enlacées qui sourient ensemble",
+ "Change language": "Changer de langue",
+ "Five women walking arm in arm through a sunny park": "Cinq femmes marchant bras dessus bras dessous dans un parc ensoleillé",
 }

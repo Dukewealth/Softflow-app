@@ -53,7 +53,7 @@ Generated for Softflow, several as edited/re-imagined versions of the Pexels pho
 | exam-intro.webp | Breast check cover (`IMG.examIntro`) | Generated photo (breastcheck-cover-option3-photo) |
 | care-cramps.webp, care-back.webp, care-fatigue.webp, care-bloating.webp | Care relief cards and guides | Pexels 5938354, 7298685, 5591897, 3807733 (photographers above) |
 | lesson-sex.webp, lesson-pmdd.webp, lesson-checked.webp | Period lessons: Sex, PMS vs PMDD, Get checked | Pexels 3756450, 6382615, 4266944 |
-| hero.webp | Home hero (`IMG.hero`) | Generated (user-3) |
+| hero-women.webp, hero-women-800.webp | Home hero (`IMG.hero`) | Darina Belonogova, Pexels, “Happy Women Hugging Each Other”, https://www.pexels.com/photo/happy-women-hugging-each-other-9167344/ (Pexels License) |
 | onboard-hello.webp | Onboarding welcome photo | Generated (user-2) |
 | breast-shapes.webp | Body literacy: "Every breast shape is normal" | Original illustration (user-4); a modest variant (user-4-modest) is kept as a fallback and not deployed |
 | cover-9781984818324/9780062870483/9781592858491/9781592408412.webp | Book covers: Burnout, In the FLO, The Gifts of Imperfection, Daring Greatly | Original typographic covers made for Softflow (not the publishers' covers) |

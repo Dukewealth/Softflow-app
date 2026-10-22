@@ -19,7 +19,7 @@ export const PX = { cramps: 5938354, back: 7298685, tired: 5591897, bloat: 38077
 export const LOCAL = { [PX.cramps]: '/images/care-cramps.webp', [PX.back]: '/images/care-back.webp', [PX.tired]: '/images/care-fatigue.webp', [PX.bloat]: '/images/care-bloating.webp', [PX.pSex]: '/images/lesson-sex.webp', [PX.pPms]: '/images/lesson-pmdd.webp', [PX.pDoctor]: '/images/lesson-checked.webp', [PX.obHello]: '/images/onboard-hello.webp' }
 export const px = (id, w = 600) => LOCAL[id] || `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`
 export const IMG = {
-  hero: '/images/hero.webp', vinyl: u(ID.forest, 500), examIntro: '/images/exam-intro.webp', breastShapes: '/images/breast-shapes.webp',
+  hero: '/images/hero-women.webp', hero800: '/images/hero-women-800.webp', vinyl: u(ID.forest, 500), examIntro: '/images/exam-intro.webp', breastShapes: '/images/breast-shapes.webp',
   avatars: [ID.curls, ID.denimCurls, ID.glasses].map(i => u(i, 80, 80)),
 }
 export const RITUALS = [

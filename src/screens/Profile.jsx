@@ -3,7 +3,7 @@ import { tx } from '../i18n.js'
 import { useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Pencil, Check, Minus, Plus, CalendarHeart, Droplet, BellRing, BellPlus, HeartHandshake, ShieldCheck, Stethoscope, Image as ImageIcon, ArrowUpRight, LifeBuoy, DatabaseBackup, MessageCircleQuestion, Sparkles, UserRound } from 'lucide-react'
-import { Card, SectionHeader, StatTile, IconMark, Disclosure, LanguagePicker, TINT, stagger, rise } from '../components/ui'
+import { Card, SectionHeader, StatTile, IconMark, Disclosure, TINT, stagger, rise } from '../components/ui'
 import { BackupData, RestoreData } from '../components/Backup'
 import { DeleteData } from '../components/DeleteData'
 import { useCycle, fmt, parseKey, SIGNS } from '../cycle'
@@ -88,8 +88,6 @@ export default function Profile({ go }) {
         right={<span className="text-xs font-bold text-amethyst shrink-0 min-h-[44px] flex items-center">{tx("Edit in Cycle →")}</span>} /></motion.button>
     </div>
 
-    <SectionHeader title={tx("Language")} sub={tx("Softflow speaks English, French and Spanish.")} />
-    <motion.div variants={rise}><LanguagePicker /></motion.div>
     <SectionHeader title={tx("Reminders")} sub={tx("Gentle nudges, sent from your phone, never from a server.")} />
     <div className="flex flex-col gap-2.5 tab:grid tab:grid-cols-2 tab:items-start">
       <Row tint={TINT.sand} icon={profile.examReminder ? <BellRing size={22} className="text-amethyst" /> : <BellPlus size={22} className="text-amethyst" />} title={tx("Breast check reminder")} sub={profile.examReminder ? tx("On · 3–5 days after your period") : tx("A gentle nudge each month")}

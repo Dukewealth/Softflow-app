@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Check, ChevronLeft, ChevronRight, Heart, BellRing, BellPlus, RotateCw, ListChecks, Scale, X } from 'lucide-react'
 import { IMG } from '../data'
-import { Card, SectionHeader, PhotoCard, PrimaryButton, Disclosure, IconMark, Clock, Tag, TINT, rise } from './ui'
+import { Card, SectionHeader, PhotoCard, PrimaryButton, Disclosure, IconMark, Clock, Tag, TINT, rise, VoiceToggle, ListenButton } from './ui'
 
 export const STEPS = [
   { k: 'mirror', t: tx("Mirror Check"), time: tx("1 min"), img: '/images/bse-mirror.webp', alt: tx("Line drawing: woman standing with hands on hips, looking ahead as in a mirror"), tint: '#F5CFF0', d: tx("Stand relaxed, shoulders straight, hands on hips. Look for changes in size, shape, skin dimpling, redness or swelling.") },
@@ -54,7 +54,7 @@ export default function BreastExam() {
           <motion.div key={i} custom={dir} className="absolute inset-0" drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={.25}
             onDragEnd={(_, { offset }) => { if (offset.x < -60) go(i + 1); else if (offset.x > 60) go(i - 1) }}
             initial={{ x: `${dir * 100}%`, opacity: .4 }} animate={{ x: 0, opacity: 1 }} exit={{ x: `${-dir * 100}%`, opacity: .4 }} transition={{ type: 'spring', stiffness: 260, damping: 30 }}>
-            <div className="absolute inset-0" style={{ background: s.tint }} /><img decoding="async" src={s.img} alt={s.alt} width="720" height="600" draggable={false} className="absolute inset-0 w-full h-full object-cover mix-blend-multiply" />
+            <div className="absolute inset-0" style={{ background: s.tint }} /><img decoding="async" src={s.img} alt={s.alt} width="720" height="600" draggable={false} className="absolute inset-0 w-full h-full object-contain mix-blend-multiply" />
           </motion.div>
         </AnimatePresence>
         <div className="absolute top-3 left-3 right-3 flex justify-between items-center">
@@ -66,6 +66,7 @@ export default function BreastExam() {
       <div className="p-4" style={{ background: s.tint + '99' }}>
         <div className="flex items-center justify-between gap-2"><h3 className="font-extrabold text-plum text-[16px] leading-tight">{s.t}</h3><Clock>{s.time}</Clock></div>
         <p className="text-[12px] text-plum/75 mt-1 leading-snug">{s.d}</p>
+        <div className="flex items-center gap-2 mt-2"><ListenButton text={`${s.t}. ${s.d}`} /><VoiceToggle /></div>
         <div className="flex items-center gap-2 mt-3">
           <button onClick={() => go(i - 1)} disabled={!i} aria-label={tx("Previous step")} className="w-11 h-11 rounded-full bg-white/80 border border-white text-plum grid place-items-center disabled:opacity-30"><ChevronLeft size={18} /></button>
           <PrimaryButton onClick={() => { if (!done.includes(s.k)) mark(s.k); if (i < STEPS.length - 1) go(i + 1) }} className={`flex-1 flex items-center justify-center gap-2 ${done.includes(s.k) ? '!bg-[#D7F2E1] !text-plum !shadow-none' : ''}`}>
