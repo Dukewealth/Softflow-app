@@ -88,3 +88,8 @@ With a Mac: `npx cap open ios`, then archive in Xcode (see `store/README_STORES.
 
 ## 7. Finish
 Commit, push (step 3), and note the version, the header check and test results in the release notes.
+
+## 1.0.7 (versionCode 8), Oct 22, 2026
+- Daily check-ins for everyone: three notes a day (08:00, 13:30, 19:30 local), phase-matched, deep-linked, on by default (explicit "off" kept). Per-slot on/off and times in Profile.
+- Inexact scheduling (`isExactNotification: false`): never opens "Alarms & reminders"; 30 days ahead, rescheduled on open/resume/changes.
+- APK SHA-256 613ef1b08a5332b4987c4ca7a5539dd7771ab799de328920c4620da773cca594 (v1+v2+v3, cert d9c4fbc2…0de421).

@@ -48,11 +48,12 @@ export async function scheduleNative({ profile, c }) {
   if (c.sample) return
   const p = await LocalNotifications.checkPermissions(); if (p.display !== 'granted') return
   const now = new Date(), list = []
-  if (profile.periodReminder) { const d = at(addD(c.nextPeriod, -2), 9); if (d > now) list.push({ id: 101, title: tx("Softflow"), body: tx("Your period may start in about 2 days. Pack something soft for you, love 💜"), schedule: { at: d, allowWhileIdle: true } }) }
-  if (profile.ovulationReminder) { let d = at(addD(c.ovDate, -5), 9); if (d < now) d = at(addD(c.nextPeriod, c.len - c.luteal - 5), 9); list.push({ id: 102, title: tx("Softflow"), body: tx("Your fertile window may begin around today. Gentle reminder from your cycle."), schedule: { at: d, allowWhileIdle: true } }) }
+  if (profile.periodReminder) { const d = at(addD(c.nextPeriod, -2), 9); if (d > now) list.push({ id: 101, title: tx("Softflow"), body: tx("Your period may start in about 2 days. Pack something soft for you, love 💜"), schedule: { at: d, allowWhileIdle: true }, isExactNotification: false }) }
+  if (profile.ovulationReminder) { let d = at(addD(c.ovDate, -5), 9); if (d < now) d = at(addD(c.nextPeriod, c.len - c.luteal - 5), 9); list.push({ id: 102, title: tx("Softflow"), body: tx("Your fertile window may begin around today. Gentle reminder from your cycle."), schedule: { at: d, allowWhileIdle: true }, isExactNotification: false }) }
   if (profile.examReminder) { const last = c.periods.at(-1); let d = at(addD(last ? last.end || last.start : c.start, 4), 10); if (d < now) d = at(addD(c.nextPeriod, c.periodLen + 3), 10)
-    list.push({ id: 103, title: tx("Softflow"), body: tx("Time for your monthly breast self-check. Eight loving minutes for you."), schedule: { at: d, allowWhileIdle: true } }) }
-  if (list.length) await LocalNotifications.schedule({ notifications: list })
+    list.push({ id: 103, title: tx("Softflow"), body: tx("Time for your monthly breast self-check. Eight loving minutes for you."), schedule: { at: d, allowWhileIdle: true }, isExactNotification: false }) }
+  // inexact on purpose: we never ask for the exact-alarm permission, so Android may shift a note by a few minutes (and Doze/battery savers may batch them)
+  if (list.length) { try { await LocalNotifications.schedule({ notifications: list.map(n => ({ ...n, isExactNotification: false })) }) } catch {} }
 }
 export async function shareNative({ title, text, url }) {
   if (isNative) { const { Share } = await import('@capacitor/share'); try { await Share.share({ title, text, url, dialogTitle: title }) } catch {} return true }
@@ -68,10 +69,24 @@ export async function saveFileNative(name, text) {
 
 // daily cycle notes (ids 2000+), planned by src/notify.js; replaces the previous schedule each time
 export async function scheduleDailyNative(list) {
-  if (!isNative) return
+  if (!isNative) return { ok: false, reason: 'web' }
   const { LocalNotifications } = await import('@capacitor/local-notifications')
   try { const pend = await LocalNotifications.getPending(); const old = pend.notifications.filter(n => n.id >= 2000 && n.id < 2200).map(n => ({ id: n.id })); if (old.length) await LocalNotifications.cancel({ notifications: old }) } catch {}
-  if (!list.length) return
-  const p = await LocalNotifications.checkPermissions(); if (p.display !== 'granted') return
-  await LocalNotifications.schedule({ notifications: list.slice(0, 55).map(n => ({ id: n.id, title: n.title, body: n.body, extra: { route: n.route }, schedule: { at: n.at, allowWhileIdle: true } })) })
+  if (!list.length) return { ok: true, count: 0 }
+  try { const p = await LocalNotifications.checkPermissions(); if (p.display !== 'granted') return { ok: false, reason: 'permission' } } catch { return { ok: false, reason: 'error' } }
+  // inexact + allowWhileIdle: no exact-alarm permission needed (never opens "Alarms & reminders"); Doze may delay a note a little
+  // iOS keeps at most 64 pending per app: the planner sends ≤ 54 there, leaving room for the 3 cycle reminders
+  const items = list.slice(0, platformName === 'ios' ? 54 : 90).filter(n => n.id >= 2000 && n.id < 2200)
+    .map(n => ({ id: n.id, title: n.title, body: n.body, extra: { route: n.route }, schedule: { at: n.at, allowWhileIdle: true }, isExactNotification: false }))
+  try { await LocalNotifications.schedule({ notifications: items }); return { ok: true, count: items.length } }
+  catch { try { for (let i = 0; i < items.length; i += 15) await LocalNotifications.schedule({ notifications: items.slice(i, i + 15) }); return { ok: true, count: items.length } } catch { return { ok: false, reason: 'error' } } }
+}
+export async function notifyPermission() {
+  if (!isNative) return typeof Notification === 'undefined' ? 'unsupported' : Notification.permission === 'default' ? 'prompt' : Notification.permission
+  try { const { LocalNotifications } = await import('@capacitor/local-notifications'); return (await LocalNotifications.checkPermissions()).display } catch { return 'unsupported' }
+}
+// re-plan when the app comes back to the foreground (the schedule is always rolled forward from "now")
+export async function onResume(fn) {
+  if (!isNative) { const h = () => { if (document.visibilityState === 'visible') fn() }; document.addEventListener('visibilitychange', h); return () => document.removeEventListener('visibilitychange', h) }
+  const { App } = await import('@capacitor/app'); const l = await App.addListener('resume', fn); return () => l.remove()
 }

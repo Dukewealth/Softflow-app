@@ -47,12 +47,15 @@ All content is plain JavaScript data or JSX text inside the components. Nothing 
 - Keep "not medical advice" framing. Anything that might need care should point to a healthcare provider, and emergencies to local emergency services.
 - Never present predictions as contraception.
 
-## Daily notes (notifications)
-- Messages: `src/notifyMessages.js`. Each note is **greeting** (`GREET`, with her name or "love") + **one kind line** (`LINES[phase or period-slot]`) + **check-in** (`CHECKINS`) + **invite** (`INVITES.relief` on period days, `INVITES.cycle` otherwise).
-- Pools: `period-morning`, `period-afternoon`, `period-evening`, `follicular`, `ovulation`, `luteal`, `pre` (1–2 days before the predicted period). Keep at least 7 lines per pool, under 70 characters, warm, and free of medical claims. Rotation is by calendar day, so consecutive days never repeat.
-- Logic: `src/notify.js` (`phaseOn`, `compose`, `plan`), tested by `tests/notify.test.mjs` (runs in `npm run build`).
-- Tapping a note opens Care → Relief on period days, or Cycle otherwise.
-- Native: scheduled for the next 21 days (ids 2000+) and rescheduled whenever logs, name or settings change. Web: best effort (shown when Softflow is opened, or while it's open); true web push would need a server.
+## Daily check-ins (notifications)
+- **Who and when:** everyone with the Android app gets three a day, every day: morning (08:00), afternoon (13:30), evening (19:30), local time. On by default (also for existing users), except anyone who had explicitly turned notes off or answered "Not now" (prefs v2 migration in `migratePrefs`). Profile → Daily check-ins turns each slot on/off and changes its time; "Period days only" stays as an option.
+- **Source of truth:** `scripts/notify/pool.py` → run `python3 scripts/notify/pool.py` to regenerate `src/notifyMessages.js` and merge the French and Spanish lines into `src/locales/fr.js` / `es.js`. Never hand-edit `notifyMessages.js`.
+- **Shape:** title = `GREET[slot]` with her name (or "love"); body = one line from `LINES[phase][slot]` + `CHECKINS[slot]` + `INVITES[route]`. Each line carries a route key: `relief`, `learn`, `breast`, `haven`, `grow`, `cycle`, `log` (see `ROUTES`; a tap opens that screen, e.g. `/?tab=relief&view=learn`, `/?tab=haven&section=grow`).
+- **Pools:** 14 lines per phase (period, follicular, ovulation, luteal; the 1–2 "pre" days use luteal) per slot = 56 per slot, 168 in all. Each line nudges one kind act of body care (water, rest, movement, nourishment, breathing, sleep). Rotation is `dayNum % 14`, so a line never repeats within 14 days. Once a cycle (cycle day period+3, afternoon) the line is the monthly breast-check invite. With no period logged yet, notes rotate through phase-neutral care lines and invite her to log.
+- **Tone rules (tested):** calm, no guilt, nothing alarming, no medical claims, no emoji; body ≤ 240 characters.
+- **Scheduling:** `src/notify.js` (`plan`, `compose`, `phaseOn` via `src/predict.js`), `src/native.js` (`scheduleDailyNative`, ids 2000–2199). Android: 30 days ahead (90 notes); iOS: 18 days (54, under the 64-pending limit with the 3 cycle reminders). Rescheduled on app open, on resume, and whenever logs, name or settings change. Notes are inexact (`isExactNotification: false`, `allowWhileIdle`), so no exact-alarm permission is needed and Doze/battery savers may delay one by a few minutes.
+- **Web:** a PWA can't schedule background local notifications; notes only show while Softflow is open, and Settings says daily check-ins need the Android app.
+- Tests: `tests/notify.test.mjs` (3/day × 14 days, phase match, no repeats within 14 days, FR/ES coverage, migration).
 
 ## Translations
 All text above is written in English in the code and translated in `src/locales/fr.js` and `src/locales/es.js`. When you edit or add an English string, add the French and Spanish versions too, or `npm run build` will stop and list them. See [I18N.md](I18N.md).

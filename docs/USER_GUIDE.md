@@ -165,8 +165,11 @@ Yes, and there's no account to make. Everything is free while we're testing. Lat
 **Does Softflow remember this device?**  
 Only a tiny, anonymous marker: when Softflow was first opened and whether a free trial was used, so trials stay fair. It holds no name, logs or personal data.
 
-**What are daily notes?**  
-Short, kind check-ins that follow your cycle: three on period days (morning, afternoon and evening) and one good-morning note on other days. Each one asks how you're doing and invites you in — tapping it opens relief tips on period days, or what's happening in your cycle otherwise. Turn them on, choose the times, or pick "period days only" in Profile → Reminders. In the Android app they arrive on time; on the web they're best effort and show when Softflow is open.
+**What are daily check-ins?**  
+Every day, three short, kind check-ins (morning, afternoon and evening) that follow your phase. Each asks how you are, offers one small way to care for your body (water, rest, movement, food, breathing, sleep) and links to a lesson, relief guide, Haven or Grow. They're on by default in the Android app; turn each one on or off, change its time or choose period days only in Profile → Daily check-ins. On the web they can only show while Softflow is open, so daily check-ins need the Android app.
+
+**My check-ins arrive late or stop**  
+Android may delay a note a few minutes to save battery. If they stop, open Softflow once (it plans the next weeks again) and allow Softflow in your phone's battery settings.
 
 **9. Why do reminders work differently on the web?**  
 In the Softflow app, reminders are scheduled on your phone and arrive even when the app is closed. On the web, they can only show while Softflow is open or installed on your home screen.

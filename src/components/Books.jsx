@@ -62,6 +62,7 @@ export default function GrowBooks() {
   const [list, setList] = useList(); const [open, setOpen] = useState(null); const [reading, setReading] = useState(null); const [, tick] = useState(0)
   const saved = BOOKS.filter(b => list.includes(b.id))
   return <>
+    <div id="grow" className="scroll-mt-4" />
     <SectionHeader title={tx("Grow")} sub={tx("Books that help you understand yourself, plus free classics to read right here.")} />
     <Shelf items={[...CLASSICS.map(b => ({ ...b, kind: 'classic' })), ...BOOKS.map(b => ({ ...b, kind: 'book' }))]} onOpen={b => setOpen(b)} badge={b => b.kind === 'classic' ? <>
       <Tag className="absolute left-2 top-2">{tx("Free to read")}</Tag>

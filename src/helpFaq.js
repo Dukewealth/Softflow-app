@@ -15,7 +15,8 @@ export const HELP = [
   ] },
   { g: tx("Reminders"), qs: [
     [tx("Reminders don’t arrive"), tx("Turn the reminder on in Profile and allow notifications when asked. If you said no before, allow Softflow under your phone’s Settings → Notifications. Reminders are planned from your last logged period, so keep it up to date.")],
-    [tx("What are daily notes?"), tx("Short, kind check-ins that follow your cycle: three on period days (morning, afternoon, evening) and one good-morning note on other days. Each asks how you are and links to relief tips or your phase. Turn them on, pick the times or choose period days only in Profile → Reminders.")],
+    [tx("What are daily check-ins?"), tx("Every day, three short, kind check-ins (morning, afternoon and evening) that follow your phase. Each asks how you are, offers one small way to care for your body (water, rest, movement, food, breathing, sleep) and links to a lesson, relief guide, Haven or Grow. They’re on by default in the Android app; turn each one on or off, change its time or choose period days only in Profile → Daily check-ins.")],
+    [tx("My check-ins arrive late or stop"), tx("Android may delay a note a few minutes to save battery. If they stop, open Softflow once (it plans the next weeks again) and allow Softflow in your phone’s battery settings.")],
     [tx("Why do reminders work differently on the web?"), tx("In the Softflow app, reminders are scheduled on your phone and arrive even when the app is closed. On the web, they can only show while Softflow is open or installed on your home screen.")],
   ] },
   { g: tx("Your data"), qs: [

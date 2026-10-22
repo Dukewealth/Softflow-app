@@ -28,7 +28,8 @@ const FLAGS = [
 
 export default function Relief() {
   const name = useName()
-  const [sym, setSym] = useState('Cramps'); const [view, setView] = useState('relief'); useEffect(() => { if (view !== 'relief') track('feature_used', { feature: view === 'breast' ? 'breast_check_opened' : 'lessons_opened' }) }, [view]); const [doc, setDoc] = useState(false)
+  const [sym, setSym] = useState('Cramps'); const [view, setView] = useState(() => { const v = new URLSearchParams(location.search).get('view'); return ['relief', 'learn', 'breast'].includes(v) ? v : 'relief' })
+  useEffect(() => { const h = e => { const v = e.detail?.view; if (e.detail?.tab === 'relief' && ['relief', 'learn', 'breast'].includes(v)) setView(v) }; addEventListener('sf-section', h); return () => removeEventListener('sf-section', h) }, []); useEffect(() => { if (view !== 'relief') track('feature_used', { feature: view === 'breast' ? 'breast_check_opened' : 'lessons_opened' }) }, [view]); const [doc, setDoc] = useState(false)
   useEffect(() => { const h = () => setDoc(true); addEventListener('sf-doctor', h); return () => removeEventListener('sf-doctor', h) }, [])
   return (<motion.div variants={stagger} initial="hidden" animate="show">
     <header><p className="text-xs text-muted">{tx("Care for you, {0}", [name])}</p>
