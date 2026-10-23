@@ -2,8 +2,7 @@
 // Privacy: a subscription record holds only the push endpoint + keys, an id derived from the endpoint, time zone, language and the
 // hour of each enabled check-in. No name, no cycle or health data. Names are filled in on her device by the service worker.
 import { createHash } from 'node:crypto'
-import { createRequire } from 'node:module'
-const MSG = createRequire(import.meta.url)('./pushMessages.json')
+import MSG from './pushMessages.js'
 export const SLOTS = ['morning', 'afternoon', 'evening']
 export const DEFAULT_HOURS = { morning: 8, afternoon: 13, evening: 19 }
 export const LANGS = ['en', 'fr', 'es']
