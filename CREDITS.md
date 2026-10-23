@@ -95,3 +95,6 @@ Files: `/workspace/softflow-video/` (not shipped in the app).
 
 ## Voice guidance (1.0.13)
 Spoken guide steps, red flags, Learn lessons and Breast check lines are pre-rendered with **Kokoro-82M** (hexgrad, Apache-2.0), run locally: voices `af_heart` (EN), `ff_siwis` (FR), `ef_dora` (ES) at 0.9× speed. Rendered by `scripts/voice/render.py`; files in `public/voice/`.
+
+## Recommended reads (Haven → Grow)
+Ten copyrighted books by Michelle Obama, Oprah Winfrey (one with Dr. Bruce D. Perry), Pastor Chris Oyakhilome and Dr. Myles Munroe are listed as "Recommended reads" only: no book text, no quotes, just original Softflow descriptions and a link to each Open Library work page. Covers for Becoming, The Light We Carry, What I Know For Sure, What Happened to You?, The Path Made Clear, The Power of Your Mind, Understanding Your Potential and In Pursuit of Purpose come from the Open Library Covers API (https://covers.openlibrary.org, cover ids 8824664, 12983461, 7414838, 10880114, 9171500, 12592051, 790173, 790183), downloaded and resized to WebP (`public/images/cover-*.webp`). The covers belong to their publishers and identify each book. Understanding the Purpose and Power of Woman and The Principles and Power of Vision had no usable cover, so they use Softflow's typographic placeholder.

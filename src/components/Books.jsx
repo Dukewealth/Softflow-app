@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom'
 import { ArrowUpRight, Bookmark, BookmarkCheck, BookOpen, Download, Leaf, Check } from 'lucide-react'
 import { Sheet } from './LogSheets'
 import { SectionHeader, PrimaryButton, Tag, Clock, TINT } from './ui'
-import { BOOKS, CLASSICS } from './BookData'
+import { BOOKS, CLASSICS, RECS } from './BookData'
 import { isNative } from '../native'
 async function saveEpubNative(b) {
   const [{ Filesystem, Directory }, { Share }] = await Promise.all([import('@capacitor/filesystem'), import('@capacitor/share')])
@@ -58,6 +58,15 @@ function ClassicSheet({ b, onClose, onRead }) {
   </Sheet>
 }
 
+function RecSheet({ b, onClose }) {
+  return <Sheet title={b.t} sub={`${b.a} · ${b.year}`} onClose={onClose} footer={<a href={b.url} target="_blank" rel="noopener" className="w-full min-h-[48px] rounded-full bg-amethyst text-white font-bold text-sm flex items-center justify-center gap-2">{tx("Find the book on Open Library")}<ArrowUpRight size={16} /></a>}>
+    <div className="flex gap-4 items-end"><div className="w-[110px] h-[165px] shrink-0 shadow-lg shadow-violet-200 rounded-2xl"><Cover b={b} layout={`cover-${b.id}`} /></div>
+      <div className="pb-1 flex flex-col gap-2 items-start"><Tag>{tx("Recommended read")}</Tag><p className="text-[12px] text-muted">{b.why}</p></div></div>
+    <p className="text-[14px] text-plum leading-relaxed mt-4">{b.desc}</p>
+    <p className="text-[11px] text-muted mt-3 leading-relaxed">{tx("A recommended read, not available in the app. Our description, in our own words.")}</p>
+  </Sheet>
+}
+
 export default function GrowBooks() {
   const [list, setList] = useList(); const [open, setOpen] = useState(null); const [reading, setReading] = useState(null); const [, tick] = useState(0)
   const saved = BOOKS.filter(b => list.includes(b.id))
@@ -68,8 +77,11 @@ export default function GrowBooks() {
       <Tag className="absolute left-2 top-2">{tx("Free to read")}</Tag>
       {(() => { const p = readProgress(b.id); return p && <span className="absolute left-2 right-2 bottom-2 h-1.5 rounded-full bg-white/80 overflow-hidden"><span className="block h-full bg-amethyst" style={{ width: `${Math.max(4, p.pct * 100)}%` }} /></span> })()}</>
       : list.includes(b.id) && <span className="absolute top-2 right-2 w-7 h-7 rounded-full bg-amethyst text-white grid place-items-center" role="img" aria-label={tx("Saved")}><Check size={14} /></span>} />
+    <p className="text-sm font-bold text-plum mt-4 mb-2 px-1">{tx("Recommended reads")}</p>
+    <Shelf items={RECS.map(b => ({ ...b, kind: 'rec' }))} onOpen={b => setOpen(b)} badge={() => <Tag className="absolute left-2 bottom-2">{tx("Recommended read")}</Tag>} />
     {saved.length > 0 && <p className="text-[12px] text-muted mt-1 px-1">{tx("My list: {0}", [saved.map(b => b.t).join(' · ')])}</p>}
     {createPortal(<><AnimatePresence>{open?.kind === 'book' && <BookSheet key="b" b={open} onClose={() => setOpen(null)} list={list} setList={setList} />}
+      {open?.kind === 'rec' && <RecSheet key="r" b={open} onClose={() => setOpen(null)} />}
       {open?.kind === 'classic' && <ClassicSheet key="c" b={open} onClose={() => setOpen(null)} onRead={() => { setReading(open); setOpen(null) }} />}</AnimatePresence>
     <AnimatePresence>{reading && <Suspense fallback={null}><Reader key="r" b={reading} onClose={() => { setReading(null); tick(x => x + 1) }} /></Suspense>}</AnimatePresence></>, document.body)}
   </>
