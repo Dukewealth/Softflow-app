@@ -1,0 +1,659 @@
+{
+ "en": {
+  "love": "love",
+  "morning": [
+   {
+    "t": "Good morning, {name}",
+    "b": "Start with a glass of water and a bit of daylight. How are you feeling this morning? Tap to log how you feel.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Morning, {name}",
+    "b": "Energy rising? A brisk walk or a dance could feel great. What do you need today? Tap for a short lesson.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Hello, {name}",
+    "b": "Ideas may flow easily now. Jot one down. Anything feeling tender today? Tap to check in with Softflow.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Good morning, {name}",
+    "b": "Log your last period so these notes can follow your cycle. How did you sleep? Tap to log how you feel.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Morning, {name}",
+    "b": "Good sleep keeps this energy going. A steady bedtime helps. How’s your energy? Tap for a breathing break.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Hello, {name}",
+    "b": "Movement may feel strong today. Enjoy it gently. How’s your mood this morning? Tap to learn a little more.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Good morning, {name}",
+    "b": "Noting signs today helps your predictions learn. How is your body today? Tap to log how you feel.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Morning, {name}",
+    "b": "Start the day with a few slow breaths and a stretch. How are you, really? Tap for a breathing break.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Hello, {name}",
+    "b": "A nourishing breakfast for a steady day. How are you feeling this morning? Tap to learn a little more.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Good morning, {name}",
+    "b": "Nuts, seeds and greens bring magnesium your body may welcome. What do you need today? Tap to learn what’s happening in your body.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Morning, {name}",
+    "b": "Note your mood today. It helps you see patterns. Anything feeling tender today? Tap to add a quick note.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Hello, {name}",
+    "b": "Breathe in slowly, pause, then breathe out a little longer. How did you sleep? Tap for something soothing.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Good morning, {name}",
+    "b": "A breakfast with protein keeps energy steadier. How’s your energy? Tap to learn what’s happening in your body.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Morning, {name}",
+    "b": "You deserve patience today, especially from yourself. How’s your mood this morning? Tap for a breathing break.",
+    "r": "/?tab=haven"
+   }
+  ],
+  "afternoon": [
+   {
+    "t": "A little pause, {name}",
+    "b": "A quick water break keeps the afternoon bright. How are you holding up? Tap to add a quick note.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Good afternoon, {name}",
+    "b": "Moving your body today might feel especially good. How is your body feeling? Tap to learn a little more.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Hi {name}, just checking in",
+    "b": "A few deep breaths between tasks can keep you centred. How’s your mood? Tap for a calm moment in Haven.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "A little pause, {name}",
+    "b": "A snack with some protein helps steady afternoon energy. How’s your energy now? Tap for a short lesson.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Good afternoon, {name}",
+    "b": "Step outside for a few minutes of daylight. Have you eaten something nourishing? Tap for something soothing.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Hi {name}, just checking in",
+    "b": "A great time for a chapter of something inspiring. How’s your day going? Tap to open the Grow library.",
+    "r": "/?tab=haven&section=grow"
+   },
+   {
+    "t": "A little pause, {name}",
+    "b": "Notice your energy today. It helps you learn your rhythm. Have you had some water? Tap to add a quick note.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Good afternoon, {name}",
+    "b": "A kind pause in a busy day counts. Need a little pause? Tap for something soothing.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Hi {name}, just checking in",
+    "b": "How does your body feel compared with last week? How are you holding up? Tap to log how you feel.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "A little pause, {name}",
+    "b": "Pause for some water and a stretch. How is your body feeling? Tap to add a quick note.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Good afternoon, {name}",
+    "b": "Breathe out slowly, three times. Feel lighter? How’s your mood? Tap for something soothing.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Hi {name}, just checking in",
+    "b": "A crunchy, colourful snack fuels your afternoon. How’s your energy now? Tap to learn what’s happening in your body.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "A little pause, {name}",
+    "b": "Need a quick reset? Two calm minutes can help. Have you eaten something nourishing? Tap for a breathing break.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Good afternoon, {name}",
+    "b": "Something inspiring to read could be nice right now. How’s your day going? Tap to read a few pages.",
+    "r": "/?tab=haven&section=grow"
+   }
+  ],
+  "evening": [
+   {
+    "t": "Winding down, {name}?",
+    "b": "Wind down with something calm. You’ve earned it. How’s your body this evening? Tap for something soothing.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Good evening, {name}",
+    "b": "A screen-free half hour before bed can deepen sleep. What went well today? Tap for a calm moment in Haven.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Evening, {name}",
+    "b": "A warm, balanced dinner helps tomorrow’s energy. How was your day? Tap for a short lesson.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Winding down, {name}?",
+    "b": "Read a few pages before sleep. Did you get a moment for yourself? Tap to read a few pages.",
+    "r": "/?tab=haven&section=grow"
+   },
+   {
+    "t": "Good evening, {name}",
+    "b": "Note one good thing from today. How’s your mood tonight? Tap to log how you feel.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Evening, {name}",
+    "b": "A little water before bed, then rest well. How are you feeling tonight? Tap for a breathing break.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Winding down, {name}?",
+    "b": "Tomorrow’s plans can wait. Tonight is for rest. Ready to rest? Tap for something soothing.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Good evening, {name}",
+    "b": "Think about what gave you energy today. Anything you’d like to note? Tap to log how you feel.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Evening, {name}",
+    "b": "A slow breathing exercise can help you settle. How’s your body this evening? Tap for a breathing break.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Winding down, {name}?",
+    "b": "Your body repairs and renews while you sleep. What went well today? Tap to learn a little more.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Good evening, {name}",
+    "b": "Dim the lights and let your mind slow down. How was your day? Tap for a calm moment in Haven.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Evening, {name}",
+    "b": "Sleep well. Fresh energy tomorrow. Did you get a moment for yourself? Tap for a breathing break.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Winding down, {name}?",
+    "b": "Slow down for the evening. You did well today. How’s your mood tonight? Tap for something soothing.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Good evening, {name}",
+    "b": "Log any signs you noticed today. How are you feeling tonight? Tap to log how you feel.",
+    "r": "/?tab=pulse"
+   }
+  ]
+ },
+ "fr": {
+  "love": "ma belle",
+  "morning": [
+   {
+    "t": "Bonjour, {name}",
+    "b": "Commence par un verre d’eau et un peu de lumière du jour. Comment te sens-tu ce matin ? Touche pour noter comment tu te sens.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Bien le bonjour, {name}",
+    "b": "L’énergie remonte ? Une marche rapide ou une danse pourrait faire du bien. De quoi as-tu besoin aujourd’hui ? Touche pour une courte leçon.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Coucou, {name}",
+    "b": "Les idées viennent peut-être facilement. Notes-en une. Quelque chose de sensible aujourd’hui ? Touche pour faire le point avec Softflow.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Bonjour, {name}",
+    "b": "Note tes dernières règles pour que ces messages suivent ton cycle. Comment as-tu dormi ? Touche pour noter comment tu te sens.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Bien le bonjour, {name}",
+    "b": "Étire-toi deux minutes et observe comment ton corps se sent. Comment est ton énergie ? Touche pour une pause respiration.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Coucou, {name}",
+    "b": "Un bon sommeil entretient cette énergie. Une heure de coucher régulière aide. Comment est ton humeur ce matin ? Touche pour quelque chose d’apaisant.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Bonjour, {name}",
+    "b": "Apprendre quelque chose de nouveau peut sembler plus facile cette semaine. Comment va ton corps aujourd’hui ? Touche pour ouvrir la bibliothèque Grandir.",
+    "r": "/?tab=haven&section=grow"
+   },
+   {
+    "t": "Bien le bonjour, {name}",
+    "b": "Certaines remarquent des pertes claires et filantes. C’est normal. Comment vas-tu, vraiment ? Touche pour une courte leçon.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Coucou, {name}",
+    "b": "Bouger peut sembler facile aujourd’hui. Profites-en en douceur. Comment te sens-tu ce matin ? Touche pour en apprendre un peu plus.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Bonjour, {name}",
+    "b": "Noter tes signes aujourd’hui aide tes prévisions à apprendre. De quoi as-tu besoin aujourd’hui ? Touche pour noter comment tu te sens.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Bien le bonjour, {name}",
+    "b": "Commence la journée par quelques respirations lentes et un étirement. Quelque chose de sensible aujourd’hui ? Touche pour une pause respiration.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Coucou, {name}",
+    "b": "Un petit-déjeuner nourrissant pour une journée stable. Comment as-tu dormi ? Touche pour en apprendre un peu plus.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Bonjour, {name}",
+    "b": "Des repas réguliers avec protéines et fibres peuvent calmer les envies. Comment est ton énergie ? Touche pour découvrir ce qui se passe dans ton corps.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Bien le bonjour, {name}",
+    "b": "Une routine matinale calme peut soutenir ton humeur cette semaine. Comment est ton humeur ce matin ? Touche pour une pause respiration.",
+    "r": "/?tab=haven"
+   }
+  ],
+  "afternoon": [
+   {
+    "t": "Une petite pause, {name}",
+    "b": "Une petite pause eau garde l’après-midi lumineux. Comment tu tiens le coup ? Touche pour ajouter une petite note.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Bon après-midi, {name}",
+    "b": "Bouger aujourd’hui pourrait te faire particulièrement du bien. Comment se sent ton corps ? Touche pour en apprendre un peu plus.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Coucou {name}, je prends de tes nouvelles",
+    "b": "Quelques respirations profondes entre deux tâches peuvent te recentrer. Comment est ton humeur ? Touche pour un moment de calme dans Refuge.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Une petite pause, {name}",
+    "b": "Une collation avec un peu de protéines stabilise l’énergie de l’après-midi. Comment est ton énergie maintenant ? Touche pour une courte leçon.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Bon après-midi, {name}",
+    "b": "Sors quelques minutes à la lumière du jour. As-tu mangé quelque chose de nourrissant ? Touche pour quelque chose d’apaisant.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Coucou {name}, je prends de tes nouvelles",
+    "b": "Un bon moment pour un chapitre de quelque chose d’inspirant. Comment se passe ta journée ? Touche pour ouvrir la bibliothèque Grandir.",
+    "r": "/?tab=haven&section=grow"
+   },
+   {
+    "t": "Une petite pause, {name}",
+    "b": "Observe ton énergie aujourd’hui. Ça t’aide à connaître ton rythme. As-tu bu un peu d’eau ? Touche pour ajouter une petite note.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Bon après-midi, {name}",
+    "b": "Une pause douce dans une journée chargée, ça compte. Besoin d’une petite pause ? Touche pour quelque chose d’apaisant.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Coucou {name}, je prends de tes nouvelles",
+    "b": "Comment se sent ton corps par rapport à la semaine dernière ? Comment tu tiens le coup ? Touche pour noter comment tu te sens.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Une petite pause, {name}",
+    "b": "Fais une pause pour boire un peu d’eau et t’étirer. Comment se sent ton corps ? Touche pour ajouter une petite note.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Bon après-midi, {name}",
+    "b": "Observe les petits tiraillements ou changements aujourd’hui. Comment est ton humeur ? Touche pour faire le point avec Softflow.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Coucou {name}, je prends de tes nouvelles",
+    "b": "Expire lentement, trois fois. Plus légère ? Comment est ton énergie maintenant ? Touche pour un moment de calme dans Refuge.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Une petite pause, {name}",
+    "b": "Une collation croquante et colorée nourrit ton après-midi. As-tu mangé quelque chose de nourrissant ? Touche pour une courte leçon.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Bon après-midi, {name}",
+    "b": "Besoin de souffler ? Deux minutes de calme peuvent aider. Comment se passe ta journée ? Touche pour quelque chose d’apaisant.",
+    "r": "/?tab=haven"
+   }
+  ],
+  "evening": [
+   {
+    "t": "On ralentit, {name} ?",
+    "b": "Ralentis avec quelque chose de calme. Tu l’as bien mérité. Comment va ton corps ce soir ? Touche pour quelque chose d’apaisant.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Bonsoir, {name}",
+    "b": "Une demi-heure sans écran avant de dormir peut approfondir le sommeil. Qu’est-ce qui s’est bien passé aujourd’hui ? Touche pour un moment de calme dans Refuge.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Doux soir, {name}",
+    "b": "Un dîner chaud et équilibré soutient l’énergie de demain. Comment s’est passée ta journée ? Touche pour une courte leçon.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "On ralentit, {name} ?",
+    "b": "Lis quelques pages avant de dormir. As-tu eu un moment pour toi ? Touche pour lire quelques pages.",
+    "r": "/?tab=haven&section=grow"
+   },
+   {
+    "t": "Bonsoir, {name}",
+    "b": "Note une bonne chose de ta journée. Comment est ton humeur ce soir ? Touche pour noter comment tu te sens.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Doux soir, {name}",
+    "b": "Un peu d’eau avant de dormir, puis repose-toi bien. Comment te sens-tu ce soir ? Touche pour une pause respiration.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "On ralentit, {name} ?",
+    "b": "Les projets de demain peuvent attendre. Ce soir, c’est repos. Prête à te reposer ? Touche pour quelque chose d’apaisant.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Bonsoir, {name}",
+    "b": "Pense à ce qui t’a donné de l’énergie aujourd’hui. Quelque chose que tu aimerais noter ? Touche pour noter comment tu te sens.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Doux soir, {name}",
+    "b": "Un exercice de respiration lente peut t’aider à te poser. Comment va ton corps ce soir ? Touche pour une pause respiration.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "On ralentit, {name} ?",
+    "b": "Ton corps se répare et se renouvelle pendant ton sommeil. Qu’est-ce qui s’est bien passé aujourd’hui ? Touche pour en apprendre un peu plus.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Bonsoir, {name}",
+    "b": "Baisse la lumière et laisse ton esprit ralentir. Comment s’est passée ta journée ? Touche pour un moment de calme dans Refuge.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Doux soir, {name}",
+    "b": "Dors bien. De l’énergie nouvelle demain. As-tu eu un moment pour toi ? Touche pour une pause respiration.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "On ralentit, {name} ?",
+    "b": "Ralentis pour la soirée. Tu as bien géré aujourd’hui. Comment est ton humeur ce soir ? Touche pour quelque chose d’apaisant.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Bonsoir, {name}",
+    "b": "Note les signes que tu as remarqués aujourd’hui. Comment te sens-tu ce soir ? Touche pour noter comment tu te sens.",
+    "r": "/?tab=pulse"
+   }
+  ]
+ },
+ "es": {
+  "love": "cariño",
+  "morning": [
+   {
+    "t": "Buenos días, {name}",
+    "b": "Empieza con un vaso de agua y un poco de luz del día. ¿Cómo te sientes esta mañana? Toca para registrar cómo te sientes.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Hola, {name}, buen día",
+    "b": "¿Sube la energía? Una caminata rápida o un baile pueden sentar genial. ¿Qué necesitas hoy? Toca para una lección breve.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Hola, {name}",
+    "b": "Frutas y verduras de colores nutren bien esta fase. ¿Algo se siente sensible hoy? Toca para aprender un poco más.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Buenos días, {name}",
+    "b": "Registra tu último periodo para que estos mensajes sigan tu ciclo. ¿Cómo dormiste? Toca para registrar cómo te sientes.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Hola, {name}, buen día",
+    "b": "Tu cuerpo se prepara para liberar un óvulo. ¿Curiosidad por saber cómo? ¿Qué tal tu energía? Toca para una lección breve.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Hola, {name}",
+    "b": "Estírate dos minutos y nota cómo se siente tu cuerpo. ¿Qué tal tu ánimo esta mañana? Toca para algo relajante.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Buenos días, {name}",
+    "b": "Dormir bien mantiene esta energía. Acostarte a la misma hora ayuda. ¿Cómo está tu cuerpo hoy? Toca para un momento de calma en Refugio.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Hola, {name}, buen día",
+    "b": "Aprender algo nuevo puede resultar más fácil esta semana. ¿Cómo estás, de verdad? Toca para algo bueno que leer.",
+    "r": "/?tab=haven&section=grow"
+   },
+   {
+    "t": "Hola, {name}",
+    "b": "Tu cuerpo puede estar cerca de ovular. Esto es lo que significa. ¿Cómo te sientes esta mañana? Toca para aprender un poco más.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Buenos días, {name}",
+    "b": "Un vaso de agua es una forma preciosa de empezar los días de mitad de ciclo. ¿Qué necesitas hoy? Toca para registrar cómo te sientes.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Hola, {name}, buen día",
+    "b": "Algunas notan un flujo claro y elástico ahora. Es normal. ¿Algo se siente sensible hoy? Toca para una lección breve.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Hola, {name}",
+    "b": "Moverte puede sentirse fuerte hoy. Disfrútalo con suavidad. ¿Cómo dormiste? Toca para aprender un poco más.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Buenos días, {name}",
+    "b": "Una punzada de un lado a mitad de ciclo puede ser normal para algunas. ¿Qué tal tu energía? Toca para saber qué pasa en tu cuerpo.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Hola, {name}, buen día",
+    "b": "Anotar tus señales hoy ayuda a que tus predicciones aprendan. ¿Qué tal tu ánimo esta mañana? Toca para añadir una nota rápida.",
+    "r": "/?tab=pulse"
+   }
+  ],
+  "afternoon": [
+   {
+    "t": "Una pequeña pausa, {name}",
+    "b": "Una pausa rápida para beber agua mantiene la tarde luminosa. ¿Cómo lo llevas? Toca para añadir una nota rápida.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Buenas tardes, {name}",
+    "b": "Mover el cuerpo hoy puede sentarte especialmente bien. ¿Cómo se siente tu cuerpo? Toca para aprender un poco más.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Hola {name}, solo para saber de ti",
+    "b": "Unas respiraciones profundas entre tareas pueden centrarte. ¿Qué tal tu ánimo? Toca para un momento de calma en Refugio.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Una pequeña pausa, {name}",
+    "b": "Un tentempié con algo de proteína estabiliza la energía de la tarde. ¿Qué tal tu energía ahora? Toca para una lección breve.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Buenas tardes, {name}",
+    "b": "Sal unos minutos a la luz del día. ¿Has comido algo nutritivo? Toca para algo relajante.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Hola {name}, solo para saber de ti",
+    "b": "Un gran momento para un capítulo de algo inspirador. ¿Cómo va tu día? Toca para abrir la biblioteca Crecer.",
+    "r": "/?tab=haven&section=grow"
+   },
+   {
+    "t": "Una pequeña pausa, {name}",
+    "b": "Observa tu energía hoy. Te ayuda a conocer tu ritmo. ¿Has bebido algo de agua? Toca para añadir una nota rápida.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Buenas tardes, {name}",
+    "b": "Una pausa amable en un día ajetreado cuenta. ¿Necesitas una pequeña pausa? Toca para algo relajante.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Hola {name}, solo para saber de ti",
+    "b": "¿Cómo se siente tu cuerpo comparado con la semana pasada? ¿Cómo lo llevas? Toca para registrar cómo te sientes.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Una pequeña pausa, {name}",
+    "b": "Los pequeños hábitos de ahora suman a lo largo de tu ciclo. ¿Cómo se siente tu cuerpo? Toca para una lección breve.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Buenas tardes, {name}",
+    "b": "Haz una pausa para beber agua y estirarte. ¿Qué tal tu ánimo? Toca para hacer tu registro en Softflow.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Hola {name}, solo para saber de ti",
+    "b": "Una caminata a mitad de ciclo puede sentar especialmente bien. ¿Qué tal tu energía ahora? Toca para saber qué pasa en tu cuerpo.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Una pequeña pausa, {name}",
+    "b": "Nota cualquier punzada o cambio hoy. ¿Has comido algo nutritivo? Toca para añadir una nota rápida.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Buenas tardes, {name}",
+    "b": "Exhala despacio, tres veces. ¿Más ligera? ¿Cómo va tu día? Toca para algo relajante.",
+    "r": "/?tab=haven"
+   }
+  ],
+  "evening": [
+   {
+    "t": "¿Bajando el ritmo, {name}?",
+    "b": "Baja el ritmo con algo tranquilo. Te lo has ganado. ¿Cómo está tu cuerpo esta noche? Toca para algo relajante.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Buenas noches, {name}",
+    "b": "Media hora sin pantallas antes de dormir puede hacer el sueño más profundo. ¿Qué salió bien hoy? Toca para un momento de calma en Refugio.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Hola, {name}, ya es de noche",
+    "b": "Una cena caliente y equilibrada ayuda a la energía de mañana. ¿Cómo fue tu día? Toca para una lección breve.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "¿Bajando el ritmo, {name}?",
+    "b": "Lee unas páginas antes de dormir. ¿Tuviste un momento para ti? Toca para leer unas páginas.",
+    "r": "/?tab=haven&section=grow"
+   },
+   {
+    "t": "Buenas noches, {name}",
+    "b": "Anota una cosa buena de hoy. ¿Qué tal tu ánimo esta noche? Toca para registrar cómo te sientes.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Hola, {name}, ya es de noche",
+    "b": "Un poco de agua antes de dormir y luego descansa bien. ¿Cómo te sientes esta noche? Toca para una pausa de respiración.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "¿Bajando el ritmo, {name}?",
+    "b": "Los planes de mañana pueden esperar. Esta noche es para descansar. ¿Lista para descansar? Toca para algo relajante.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Buenas noches, {name}",
+    "b": "Piensa en lo que te dio energía hoy. ¿Algo que te gustaría anotar? Toca para registrar cómo te sientes.",
+    "r": "/?tab=pulse"
+   },
+   {
+    "t": "Hola, {name}, ya es de noche",
+    "b": "Un ejercicio de respiración lenta puede ayudarte a calmarte. ¿Cómo está tu cuerpo esta noche? Toca para una pausa de respiración.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "¿Bajando el ritmo, {name}?",
+    "b": "Tu cuerpo se repara y se renueva mientras duermes. ¿Qué salió bien hoy? Toca para aprender un poco más.",
+    "r": "/?tab=relief&view=learn"
+   },
+   {
+    "t": "Buenas noches, {name}",
+    "b": "Baja las luces y deja que tu mente vaya más despacio. ¿Cómo fue tu día? Toca para un momento de calma en Refugio.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Hola, {name}, ya es de noche",
+    "b": "Que duermas bien. Energía nueva mañana. ¿Tuviste un momento para ti? Toca para una pausa de respiración.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "¿Bajando el ritmo, {name}?",
+    "b": "Baja el ritmo esta noche. Lo hiciste bien hoy. ¿Qué tal tu ánimo esta noche? Toca para algo relajante.",
+    "r": "/?tab=haven"
+   },
+   {
+    "t": "Buenas noches, {name}",
+    "b": "Registra las señales que notaste hoy. ¿Cómo te sientes esta noche? Toca para registrar cómo te sientes.",
+    "r": "/?tab=pulse"
+   }
+  ]
+ }
+}

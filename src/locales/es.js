@@ -1,5 +1,6 @@
 // Español translations. Keys are the English source strings (see docs/I18N.md).
 export default {
+ "Check-ins now reach this phone even when Softflow is closed. Only a delivery address, your time zone and language are sent, never your name or cycle.": "Ahora los mensajes llegan a este teléfono aunque Softflow esté cerrado. Solo se envían una dirección de entrega, tu zona horaria y tu idioma, nunca tu nombre ni tu ciclo.",
  " · +{0} petals 🌸": " · +{0} pétalos 🌸",
  " · first day": " · primer día",
  " · LH-confirmed": " · confirmada por LH",

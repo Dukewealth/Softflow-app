@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node --test tests/notify.test.mjs tests/pricing.test.mjs tests/name.test.mjs tests/analytics.test.mjs tests/predict.test.mjs tests/welcome.test.mjs && node scripts/i18n/check.mjs && vite build && node scripts/seo/prerender.mjs && node scripts/security-headers.mjs",
-    "test": "node --test tests/notify.test.mjs tests/pricing.test.mjs tests/name.test.mjs tests/analytics.test.mjs tests/predict.test.mjs tests/welcome.test.mjs tests/reliefFlow.test.mjs tests/voice.test.mjs tests/autoFlow.test.mjs",
+    "build": "node --test tests/notify.test.mjs tests/pricing.test.mjs tests/name.test.mjs tests/analytics.test.mjs tests/predict.test.mjs tests/welcome.test.mjs tests/push.test.mjs && node scripts/i18n/check.mjs && vite build && node scripts/seo/prerender.mjs && node scripts/security-headers.mjs",
+    "test": "node --test tests/notify.test.mjs tests/pricing.test.mjs tests/name.test.mjs tests/analytics.test.mjs tests/predict.test.mjs tests/welcome.test.mjs tests/reliefFlow.test.mjs tests/voice.test.mjs tests/autoFlow.test.mjs tests/push.test.mjs",
     "preview": "vite preview --port 4173"
   },
   "dependencies": {
@@ -23,13 +23,15 @@
     "@capacitor/share": "^8.0.3",
     "@capacitor/splash-screen": "^8.0.2",
     "@capacitor/status-bar": "^8.0.4",
+    "@vercel/blob": "^2.8.2",
     "dompurify": "^3.4.17",
     "framer-motion": "^11.11.0",
     "lucide-react": "^0.453.0",
     "posthog-js": "^1.438.13",
     "qrcode": "^1.5.4",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "web-push": "^3.6.7"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.5.3",

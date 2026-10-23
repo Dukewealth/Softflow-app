@@ -9,6 +9,7 @@ import { plan, compose, phaseOn, dayNum, migratePrefs, DAYS_AHEAD, DEFAULT_PREFS
 import { isNative, platformName, scheduleDailyNative, askNotifyNative, notifyPermission, onResume } from './native'
 import { readWelcome } from './welcomeClient'
 import { welcomeAvoid } from './welcome.js'
+import { syncPush, pushActive, pushSupported } from './pushClient.js'
 import { Card, IconMark, PrimaryButton, TINT, rise } from './components/ui'
 const KEY = 'sf-notify', SHOWN = 'sf-notify-shown'
 const read = () => { let raw = null; try { raw = JSON.parse(localStorage.getItem(KEY) || 'null') } catch {}
@@ -46,12 +47,15 @@ export function NotifyManager() {
   useEffect(() => {
     if (isNative) { if (perm === 'unknown') return; scheduleDailyNative(plan({ cycle: cy, prefs: p, name: profile.name, days: DAYS_AHEAD[platformName] || 18, avoid })); return }
     // web can't schedule background notes: show today's latest due one (within 3 h) and time the rest of today while Softflow is open
-    if (!p.on || perm !== 'granted') return
+    if (perm !== 'granted') return
+    let live = true; const timers = []
+    // push on: the server sends the three notes even when Softflow is closed, so no local notes for the same slots (no duplicates)
+    syncPush(p, profile.name).then(on => { if (!live || on || pushActive() || !p.on) return
     const now = new Date(), today = keyOf(now), list = plan({ cycle: cy, prefs: p, name: profile.name, now: new Date(now.getFullYear(), now.getMonth(), now.getDate()), days: 1 })
     const due = list.filter(n => n.at <= now && now - n.at < 3 * 36e5).at(-1)
     if (due && localStorage.getItem(SHOWN) !== `${today}-${due.slot}`) { localStorage.setItem(SHOWN, `${today}-${due.slot}`); showWeb(due) }
-    const timers = list.filter(n => n.at > now).map(n => setTimeout(() => { localStorage.setItem(SHOWN, `${today}-${n.slot}`); showWeb(n) }, n.at - now))
-    return () => timers.forEach(clearTimeout)
+    timers.push(...list.filter(n => n.at > now).map(n => setTimeout(() => { if (pushActive()) return; localStorage.setItem(SHOWN, `${today}-${n.slot}`); showWeb(n) }, n.at - now))) })
+    return () => { live = false; timers.forEach(clearTimeout) }
   }, [sig])
   return null
 }
@@ -77,7 +81,9 @@ export function DailyNotesCard({ say }) {
       <div className="flex-1"><p className="font-bold text-plum text-sm">{tx("Daily check-ins")}</p><p className="text-[11px] text-muted">{p.on ? (p.quiet ? tx("On · period days only") : tx("On · three a day, fitted to your phase")) : tx("Three kind notes a day that follow your cycle")}</p></div>
       <Switch label={tx("Daily check-ins")} on={p.on} onClick={() => p.on ? set({ on: false, off: true }) : turnOn()} /></div>
     <p className="text-[12px] text-muted mt-2 px-1 leading-snug">{tx("Morning, afternoon and evening, a short note asks how you are, offers one small way to care for your body and links to a lesson or tool that fits your phase. Made on your phone; nothing goes to a server.")}</p>
-    {!isNative && <div className="mt-2 rounded-2xl p-3 flex gap-2 items-start" style={{ background: TINT.sand }}><Smartphone size={16} className="text-amethyst shrink-0 mt-0.5" />
+    {!isNative && pushSupported() && perm === 'granted' && p.on && !p.quiet && <div className="mt-2 rounded-2xl p-3 flex gap-2 items-start" style={{ background: TINT.sand }}><BellRing size={16} className="text-amethyst shrink-0 mt-0.5" />
+      <p className="text-[12px] text-plum leading-snug">{tx("Check-ins now reach this phone even when Softflow is closed. Only a delivery address, your time zone and language are sent, never your name or cycle.")}</p></div>}
+    {!isNative && !(pushSupported() && perm === 'granted') && <div className="mt-2 rounded-2xl p-3 flex gap-2 items-start" style={{ background: TINT.sand }}><Smartphone size={16} className="text-amethyst shrink-0 mt-0.5" />
       <p className="text-[12px] text-plum leading-snug">{tx("Daily check-ins need the Softflow Android app. A web app can’t send scheduled notes when it’s closed, so here they only appear while Softflow is open.")}</p></div>}
     {blocked && <div className="mt-2 rounded-2xl p-3" style={{ background: TINT.sand }}><p className="text-[12px] text-plum leading-snug">{tx("Notifications are off for Softflow on this phone, so check-ins can’t arrive yet.")}</p>
       <PrimaryButton onClick={turnOn} className="!h-11 w-full mt-2">{tx("Allow notifications")}</PrimaryButton></div>}
