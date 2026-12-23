@@ -38,7 +38,7 @@ Notes:
 
 ## Checks (run before every deploy)
 1. **Build + header check:** `npm run build` must end with `Security headers OK`. If you changed an inline `<script>` in `index.html`, its CSP hash changes; regenerate with `node scripts/security-headers.mjs --write` and commit `vercel.json`.
-2. **Image check:** `node scripts-check-images.mjs` must print `OK: no duplicates` (each Unsplash photo is used once).
+2. **Image check:** `node scripts/check-images.mjs` must print `OK: no duplicates` (each Unsplash photo is used once).
 3. **Accessibility:** Lighthouse accessibility must stay **100** on every tab, e.g.
    `npx lighthouse "http://localhost:4173/?tab=rhythm" --only-categories=accessibility --chrome-flags="--headless --no-sandbox"`
 4. **No console errors** on any tab (load each `?tab=` in Chrome DevTools or a Playwright script and watch `console` / `pageerror`).
@@ -46,7 +46,7 @@ Notes:
 6. **Design check:** compare new UI side by side with Home (see [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)).
 7. **Mobile size:** test at 390×844. Each tab should stay within about 2.5 screens before opening anything.
 
-The root `*.mjs` files (`shoot*.mjs`, `perf.mjs`, `obaudit.mjs`, …) are one-off Playwright scripts used for screenshots and audits; most expect `npm run preview` on port 4173.
+The `scripts/qa/*.mjs` files (`shoot*.mjs`, `perf.mjs`, `obaudit.mjs`, …) are one-off Playwright scripts used for screenshots and audits; most expect `npm run preview` on port 4173.
 
 ## Native development
 ```bash

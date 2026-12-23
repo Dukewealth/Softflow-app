@@ -40,7 +40,7 @@ All content is plain JavaScript data or JSX text inside the components. Nothing 
 1. Pick an Unsplash or Pexels photo that isn't used yet. Add it to `ID` / `PX` in `data.js` and use `u()` / `px()`.
 2. Write warm, descriptive alt text.
 3. Credit the photographer in `CREDITS.md` (Pexels names also go in Profile → credits).
-4. Run `node scripts-check-images.mjs`.
+4. Run `node scripts/check-images.mjs`.
 
 ## Health content rules
 - Base facts on the NHS, ACOG, WHO, Mayo Clinic or the FDA (the sources credited in-app).

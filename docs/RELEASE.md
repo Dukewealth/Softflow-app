@@ -19,7 +19,7 @@ Web-only changes don't need a bump.
 ## 2. Web deploy (Vercel)
 ```bash
 npm run build                 # must print "Security headers OK"
-node scripts-check-images.mjs
+node scripts/check-images.mjs
 npx vercel --prod --yes       # production: https://softflow-olive.vercel.app
 ```
 Verify:

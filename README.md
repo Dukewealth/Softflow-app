@@ -4,7 +4,7 @@ A gentle, private cycle and wellness companion: period and ovulation tracking, r
 
 - Live: https://softflow-olive.vercel.app
 - Android download: https://softflow-download.vercel.app
-- Version: 1.0.2
+- Version: 1.0.16
 
 ## Quick start
 ```bash
@@ -12,6 +12,8 @@ npm install
 npm run dev                         # http://localhost:5173
 npm run build && npm run preview    # production build on http://localhost:4173
 ```
+
+`npm run build` runs the Node test suite and the translation check before building, then pre-renders the SEO pages and writes the security headers.
 
 ## Documentation
 | Doc | For |
@@ -31,4 +33,10 @@ npm run build && npm run preview    # production build on http://localhost:4173
 | [CREDITS.md](CREDITS.md) | Photo, illustration and book credits |
 | [store/README_STORES.md](store/README_STORES.md) | App Store and Google Play submission checklist |
 
-PDF exports live outside the repo in `/workspace/softflow-docs/`.
+## Repository layout
+- `src/`, `api/`, `public/`: app code, serverless functions, and static assets
+- `android/`, `ios/`, `resources/`: Capacitor native projects and app icons/splash sources
+- `scripts/`: build, i18n, SEO, push, and voice scripts
+- `scripts/qa/`: one-off Playwright scripts for screenshots and audits (run from the repository root; most expect `npm run preview` on port 4173)
+- `tests/`: Node test suite
+- `store/`: store listing assets and submission checklist

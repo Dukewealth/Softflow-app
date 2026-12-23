@@ -71,7 +71,7 @@ Sheets: `components/SoftSheet.jsx` (portal, Escape closes, "Done" button) for co
 
 ## Image rules
 - **Sources:** Unsplash (`u()` / `ID` in `data.js`, max width 600, q70) and Pexels (`px()` / `PX`, compressed, `w=600`). Medical drawings are local `.webp` in `public/images/`. Book covers come from Open Library.
-- **Each Unsplash photo is used once.** `node scripts-check-images.mjs` fails the build check on duplicates.
+- **Each Unsplash photo is used once.** `node scripts/check-images.mjs` fails the build check on duplicates.
 - **Every photo is credited** in `CREDITS.md` and in Profile → Medical note & credits. Use only Unsplash License, Pexels License, public-domain or CC images with attribution.
 - **Alt text:** describe the photo warmly and briefly ("Woman breathing peacefully outdoors with her eyes closed"); decorative images use `alt=""`.
 - `loading="lazy"` and `decoding="async"` on images below the fold; PhotoCard images crop `object-cover` at `50% 25%` so faces stay in frame.
