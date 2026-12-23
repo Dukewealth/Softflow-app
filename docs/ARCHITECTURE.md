@@ -46,13 +46,13 @@ softflow/
 │  └─ components/             shared UI and feature blocks
 ├─ public/                    icons, splash images, images/ (exam drawings, cycle diagram), books/ (free classics)
 ├─ scripts/security-headers.mjs   builds the CSP and writes/checks vercel.json headers
-├─ scripts-check-images.mjs   fails if an Unsplash photo is used twice
+├─ scripts/check-images.mjs   fails if an Unsplash photo is used twice
 ├─ android/  ios/             Capacitor native projects
 ├─ codemagic.yaml             iOS cloud build (Codemagic)
 ├─ store/                     store listing copy, privacy answers, screenshots, store/ci/ios.yml (GitHub Actions iOS workflow)
 ├─ resources/                 icon and splash sources
 ├─ docs/                      this documentation
-└─ *.mjs (root)               one-off Playwright screenshot / audit scripts used during development
+└─ scripts/qa/*.mjs           one-off Playwright screenshot / audit scripts used during development
 ```
 
 ## Navigation and routing
